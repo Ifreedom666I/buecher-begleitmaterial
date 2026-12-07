@@ -2,7 +2,7 @@
   "name": "datenbanken-richtig-entwerfen-begleitpaket",
   "version": "1.1.0",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LIZENZ.md",
   "engines": {
     "node": ">=24 <25"
   },

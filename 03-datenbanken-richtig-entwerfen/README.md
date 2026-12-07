@@ -6,7 +6,7 @@ vom 5.12.2026
 **Stand:** öffentlich unter <https://github.com/Ifreedom666I/buecher-begleitmaterial>. Die Musterlösungen stehen
 im Buch und sind hier nicht enthalten.
 
-**Nutzungsrechte:** noch keine Lizenz gewählt, alle Rechte vorbehalten ([LIZENZ.md](LIZENZ.md)).
+**Nutzungsrechte:** Programmcode unter MIT-Lizenz, alles Übrige vorbehalten ([LIZENZ.md](LIZENZ.md)).
 
 ## Schnellstart
 
