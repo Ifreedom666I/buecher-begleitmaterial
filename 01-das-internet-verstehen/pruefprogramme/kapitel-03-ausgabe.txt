@@ -1,0 +1,21 @@
+Python 3.14.4, Windows
+ok   A1 eine IPv4-Adresse ist vier Byte lang, also 32 Bit
+ok   A2 192.168.178.20 binär: 11000000.10101000.10110010.00010100
+ok   A3 Stellenwerte 128 64 32 16 8 4 2 1: 192 = 128 + 64, 178 = 128 + 32 + 16 + 2
+ok   A4 es gibt 4.294.967.296 Adressen
+ok   A5 /24 ist die Maske 255.255.255.0, /16 ist 255.255.0.0
+ok   A6 Netzadresse von 192.168.178.20/24 ist 192.168.178.0
+ok   A7 256 Adressen, davon 254 für Geräte; Rundruf 192.168.178.255
+ok   A8 Router 192.168.178.1 liegt im Heimnetz, 203.0.113.10 nicht
+ok   A9 192.168.179.5 ist bei /24 fremd, bei /16 im selben Netz
+ok   A10 Entscheidung wie in RFC 1122: beide Adressen mit der Maske verknüpfen, vergleichen
+ok   A11 Lösungen der fünf Adresspaare: ja, nein, ja, nein, nein
+ok   A12 vier Teile: .0/26, .64/26, .128/26, .192/26, je 62 Geräte
+ok   A13 erste und letzte Adresse der privaten, geteilten, Loopback- und Link-local-Bereiche
+ok   A14 172.31.0.1 ist noch privat, 172.32.0.1 nicht mehr
+ok   A15 drei Dokumentationsblöcke mit je 256 Adressen; keiner gilt als öffentlich erreichbar
+ok   A16 100.64.0.1 ist weder privat im Sinne von RFC 1918 noch weltweit erreichbar
+ok   A17 ein /8 sind 16.777.216 Adressen, es gibt 256 davon
+ok   A18 ein Datagramm an 127.0.0.1 kommt beim eigenen Rechner an
+
+0 Fehler

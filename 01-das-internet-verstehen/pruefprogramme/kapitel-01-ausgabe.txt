@@ -1,0 +1,13 @@
+Python 3.14.4, Windows, OpenSSL 3.0.19 27 Jan 2026
+ok   I1 Schema ist https
+ok   I2 Name ist www.buecherei.example
+ok   I3 ohne Angabe kein Port in der Adresse (https meint dann 443)
+ok   I4 Pfad /katalog, Abfrage titel=garten, Fragment neu
+ok   I5 192.0.2.1 liegt in einem Dokumentationsbereich
+ok   I6 ein Name unter .invalid wird nicht aufgelöst
+ok   I7 Schritt 4: der Name liefert 2 Adresse(n)
+ok   I8 Schritt 9: TCP-Verbindung zu Port 443 steht
+ok   I9 Schritt 10: TLSv1.3, Zertifikat und Name geprüft
+ok   I10 Schritt 11: Antwort beginnt mit „HTTP/1.1 200 OK“
+ok   I11 Schritt 12: die Seite verweist auf eine weitere Datei (src=)
+0 Fehler

@@ -1,0 +1,87 @@
+% Auszug aus kapitel-04.tex (Buch „Datenbanken richtig entwerfen“, B.Eng. Arthur Hardy Kotsch),
+% Begleitpaket 1.1.0 vom 5.12.2026: nur die Listings, unverändert, in der Reihenfolge des Buchs.
+
+\begin{lstlisting}[language=SQL,caption={Werke, Personen und ihre Mitwirkung},label={lst:k04-werk},float=htb]
+CREATE TABLE werk (
+  werk_id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  titel   text NOT NULL,
+  isbn    text UNIQUE,
+  jahr    int
+);
+CREATE TABLE person (
+  person_id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name      text NOT NULL
+);
+CREATE TABLE werk_person (
+  werk_id   int  NOT NULL REFERENCES werk,
+  person_id int  NOT NULL REFERENCES person,
+  rolle     text NOT NULL,
+  PRIMARY KEY (werk_id, person_id, rolle)
+);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Exemplare, Mitglieder, Ausleihen und Gebühren},label={lst:k04-verleih},float=htb]
+CREATE TABLE exemplar (
+  exemplar_id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  werk_id     int NOT NULL REFERENCES werk,
+  signatur    text NOT NULL UNIQUE
+);
+CREATE TABLE mitglied (
+  mitglied_id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name        text NOT NULL,
+  anschrift   text NOT NULL,
+  eintritt    date NOT NULL
+);
+CREATE TABLE ausleihe (
+  ausleihe_id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  exemplar_id int  NOT NULL REFERENCES exemplar,
+  mitglied_id int  NOT NULL REFERENCES mitglied,
+  von         date NOT NULL,
+  faellig     date NOT NULL,
+  rueckgabe   date
+);
+CREATE TABLE gebuehr (
+  gebuehr_id  int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  ausleihe_id int NOT NULL REFERENCES ausleihe,
+  betrag      numeric(8,2) NOT NULL,
+  entstanden  date NOT NULL,
+  bezahlt     date
+);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Die Vorlage einer Übersetzung},label={lst:k04-original},float=htb]
+ALTER TABLE werk
+  ADD COLUMN original_id int REFERENCES werk,
+  ADD CONSTRAINT keine_selbstvorlage
+    CHECK (original_id <> werk_id);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Exemplare im Regal, berechnet statt gespeichert},label={lst:k04-frei},float=htb]
+SELECT e.signatur
+FROM exemplar e
+WHERE NOT EXISTS (
+  SELECT 1 FROM ausleihe a
+  WHERE a.exemplar_id = e.exemplar_id AND a.rueckgabe IS NULL
+)
+ORDER BY e.signatur;
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Eine Notiz mit genau einem von zwei Zielen},label={lst:k04-notiz},float=htb]
+CREATE TABLE notiz (
+  notiz_id    int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  werk_id     int REFERENCES werk,
+  exemplar_id int REFERENCES exemplar,
+  inhalt      text NOT NULL,
+  CHECK ((werk_id IS NULL) <> (exemplar_id IS NULL))
+);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Die Tabelle der Vormerkungen},label={lst:k04-vormerkung},float=htb]
+CREATE TABLE vormerkung (
+  vormerkung_id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  werk_id       int NOT NULL REFERENCES werk,
+  mitglied_id   int NOT NULL REFERENCES mitglied,
+  erfasst       timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (werk_id, mitglied_id)
+);
+\end{lstlisting}

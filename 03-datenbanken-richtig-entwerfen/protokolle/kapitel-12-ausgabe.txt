@@ -1,0 +1,30 @@
+==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 23 bestanden, 0 übersprungen ====
+PostgreSQL 19.0 (PGlite), SQLite 3.51.3, Node v24.15.0
+M1 bestanden: SQLite ohne Einschalten: Waise angenommen und bleibt; je Verbindung, nicht in offener Transaktion; node:sqlite schaltet selbst ein
+M2 bestanden: SQLite (WAL): lesen neben dem Schreiber; zweiter Schreiber erhält "database is locked"
+   zweiter Server: PostgreSQL 19.0
+M3 bestanden: PostgreSQL: zwei Schreiber an zwei Zeilen zugleich; dieselbe Zeile wartet; Lesen geht weiter
+M16 bestanden: UNLOGGED: nach geordnetem Neustart noch da, nach hartem Abbruch (immediate) leer
+M4 bestanden: PostgreSQL vergibt Rechte an Rollen; SQLite kennt GRANT und REVOKE nicht
+M5 bestanden: Listing jsonb: Tippfehler "sprahce" wird angenommen; die Abfrage übergeht den Datensatz ohne Meldung
+M6 bestanden: Listing jsonb: CHECK erst nach Korrektur und Altbestand; lehnt Fehlendes ab, prüft den Wert nicht
+M20 bestanden: ? allein trifft Zeichenkette und Liste; die Regel mit jsonb_typeof weist beide ab
+M21 bestanden: || ersetzt das gleichnamige Feld samt Inhalt (hoehe ist weg), andere Felder bleiben
+M7 bestanden: eingebettete Anschrift: nach einer Teiländerung hat ein Mitglied zwei Anschriften
+M8 bestanden: nachgestellt: über den Schlüssel ein Zugriff, über den Inhalt muss das Programm alles lesen
+   to_tsvector('german', 'Die Gärten am Meer') = 'gart':2 'meer':4
+M9 bestanden: LIKE findet nur "Der Garten"; deutsche Volltextsuche auch "Gärten", nicht "Gärtnern"
+M10 bestanden: FTS5 (unicode61): "Garten" trifft "Gärten" durch Entfernen der Punkte; "Meere" trifft nichts
+   Tippfehler "Gaten": Der Garten 0.44; Die Gärten am Meer 0.33
+M11 bestanden: Tippfehler: Volltext findet nichts, Trigramm-Ähnlichkeit stellt "Der Garten" voran
+   Kosinusabstand zur Anfrage (0.9; 0.3): Der Garten 0.005; Beete anlegen 0.010; Das Meer 0.581
+M12 bestanden: Ähnlichkeit als Rechnung: nächste Nachbarn nach Kosinusabstand
+M22 bestanden: Listing Suche: der GIN-Index wird nur bei to_tsvector('german', titel) benutzt (enable_seqscan = off)
+M23 bestanden: Partitionierung: PRIMARY KEY (nr) abgewiesen; mit (nr, von) ist nr nicht mehr allein eindeutig; ein Jahr lässt sich abtrennen
+M18 bestanden: SQLite mit Rollback-Journal: COMMIT scheitert neben einem Leser; während exklusiver Sperre liest niemand
+M19 bestanden: WAL: Lesetransaktion kann nach fremdem COMMIT nicht schreiben, ohne die Wartezeit von 2 s auszuschöpfen; mit BEGIN IMMEDIATE gelingt es
+M13 bestanden: Listing Entscheidung: ab dem Stichtag in der Abfrage; kein Eintrag ersetzt sich selbst
+M17 bestanden: Listing Entscheidung: Ersetzen nur durch höhere Nummer, kein Ring; mit "nicht sich selbst" fiele ein Ring aus der Wiedervorlage
+M14 bestanden: SQLite ohne STRICT nimmt Text in eine integer-Spalte, mit STRICT nicht
+M15 bestanden: eindeutiger Teilindex gegen eine zweite offene Ausleihe in SQLite und PostgreSQL

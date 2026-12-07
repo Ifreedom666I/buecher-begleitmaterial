@@ -1,0 +1,59 @@
+Funktionsproben und Ersatzformulierungen vom 5.12.2026
+PostgreSQL 19.0; Node.js v24.15.0; Windows_NT 10.0.26300, x64
+
+PROBEN (Ergebnis: angenommen oder SQLSTATE)
+PROBE | GENERATED ALWAYS AS IDENTITY | angenommen
+PROBE | EXCLUDE USING gist mit btree_gist | angenommen
+PROBE | NULLS NOT DISTINCT | angenommen
+PROBE | MERGE | angenommen
+PROBE | security_invoker-Sicht | angenommen
+PROBE | Spalte GENERATED ... STORED | angenommen
+PROBE | transaction_timeout | angenommen
+PROBE | uuid_extract_version() | angenommen
+PROBE | MERGE ... RETURNING | angenommen
+PROBE | MAINTAIN-Recht | angenommen
+PROBE | uuidv7() | angenommen
+PROBE | uuidv4() | angenommen
+PROBE | casefold() | angenommen
+PROBE | Kollation pg_unicode_fast | angenommen
+PROBE | WITHOUT OVERLAPS | angenommen
+PROBE | PERIOD-Fremdschlüssel | angenommen
+PROBE | CHECK ... NOT ENFORCED | angenommen
+PROBE | NOT NULL ... NOT VALID | angenommen
+PROBE | Spalte GENERATED ... VIRTUAL | angenommen
+PROBE | berechnete Spalte ohne STORED/VIRTUAL | angenommen
+PROBE | OLD/NEW in RETURNING | angenommen
+PROBE | autovacuum_vacuum_max_threshold | angenommen
+PROBE | ON CONFLICT DO SELECT | angenommen
+PROBE | REPACK | angenommen
+PROBE | COPY ... ON_ERROR ignore | angenommen
+PROBE | COPY ... ON_ERROR set_null | angenommen
+PROBE | pg_stat_statements-Modul vorhanden | angenommen
+PROBE | SKIP LOCKED | angenommen
+PROBE | uuid_extract_timestamp() zu Version 7 (nicht NULL) | angenommen
+PROBE | RESTRICT beim Löschen (Code 23001 oder 23503) | 23001
+PROBE | Wert all für log_connections | angenommen
+PROBE | IGNORE NULLS | angenommen
+
+ERSATZFORMULIERUNGEN
+A1 bestanden: statt WITHOUT OVERLAPS: EXCLUDE (btree_gist) und CHECK (NOT isempty)
+A2 bestanden: statt PERIOD-Fremdschlüssel: Trigger mit range_agg (ohne TRUNCATE; geprüft in READ COMMITTED)
+A3 bestanden: wie A2 mit zwei Sitzungen: Löschen zuerst, Einfügen wartet und scheitert; umgekehrt scheitert das Löschen
+A4 bestanden: statt uuidv7(): SQL-Funktion uuid7() (Version 7, Variante RFC, nach Millisekunden aufsteigend; innerhalb einer Millisekunde ungeordnet)
+A5 bestanden: statt uuidv4(): gen_random_uuid(); statt uuid_extract_version(): 15. Zeichen des Textes
+A6 bestanden: statt NULLS NOT DISTINCT: zwei eindeutige Teilindizes (Spaltenpaar a NOT NULL, b nullbar)
+A7 bestanden: statt UNIQUE NULLS NOT DISTINCT auf einer Spalte: eindeutiger Index über (spalte IS NULL), coalesce(spalte, '')
+A8 bestanden: statt ON CONFLICT DO SELECT: DO NOTHING RETURNING, bei leerem Ergebnis eigenes SELECT (READ COMMITTED)
+A9 bestanden: wie A8 mit zwei Sitzungen: der zweite wartet, fügt nichts ein und liest danach die Zeile des ersten
+A10 bestanden: statt REPACK: VACUUM FULL bzw. CLUSTER (beide sperren ACCESS EXCLUSIVE) und REINDEX CONCURRENTLY (nur Indizes)
+A11 bestanden: statt virtueller berechneter Spalte: STORED-Spalte oder Sicht
+A12 bestanden: statt NOT NULL ... NOT VALID: CHECK NOT VALID, VALIDATE, SET NOT NULL, CHECK entfernen
+A13 bestanden: EXPLAIN: BUFFERS ausdrücklich angeben
+A14 bestanden: statt transaction_timeout (nur annähernd): statement_timeout und idle_in_transaction_session_timeout begrenzen Einzelschritte, nicht die ganze Transaktion
+A15 bestanden: statt casefold(): lower() mit ICU-Kollation; Abweichung: ß wird nicht zu ss
+A16 bestanden: statt COPY ... ON_ERROR ignore: Zwischentabelle mit Textspalten und pg_input_is_valid() (ab 16)
+A17 bestanden: RESTRICT versionsunabhängig prüfen: Fehlerklasse 23, Code 23001 ab 18, davor 23503
+A18 bestanden: statt COPY ... ON_ERROR set_null: Zwischentabelle und CASE mit pg_input_is_valid() (ab 16)
+A19 bestanden: statt uuid_extract_timestamp() für Version 7: die ersten 48 Bit als Millisekunden lesen
+
+Ersatzformulierungen gescheitert: 0

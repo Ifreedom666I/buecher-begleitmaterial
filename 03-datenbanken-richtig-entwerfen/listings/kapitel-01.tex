@@ -1,0 +1,108 @@
+% Auszug aus kapitel-01.tex (Buch „Datenbanken richtig entwerfen“, B.Eng. Arthur Hardy Kotsch),
+% Begleitpaket 1.1.0 vom 5.12.2026: nur die Listings, unverändert, in der Reihenfolge des Buchs.
+
+\begin{lstlisting}[language=SQL,caption={Zwei Tabellen mit Schlüsseln und ihr erster Inhalt},label={lst:k01-schema},float=htb]
+CREATE TABLE mitglied (
+  mitglied_id integer PRIMARY KEY,
+  name        text,
+  ort         text,
+  ausweis     text NOT NULL UNIQUE
+);
+
+CREATE TABLE ausleihe (
+  ausleihe_id integer PRIMARY KEY,
+  mitglied_id integer NOT NULL REFERENCES mitglied(mitglied_id),
+  titel       text
+);
+
+INSERT INTO mitglied VALUES
+  (1, 'Ada Berg', 'Mittweida', 'A-1'),
+  (2, 'Ben Roth', 'Mittweida', 'A-2');
+INSERT INTO ausleihe VALUES
+  (10, 1, 'Der Garten'), (11, 1, 'Das Meer');
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Drei abgelehnte Einfügungen und die Meldungen von PostgreSQL~19},label={lst:k01-abgelehnt},float=htb]
+-- Mitgliedsnummer 1 ist schon vergeben
+duplicate key value violates unique constraint "mitglied_pkey"
+
+-- Ausweis A-1 ist schon vergeben
+duplicate key value violates unique constraint
+  "mitglied_ausweis_key"
+
+-- Mitglied 99 gibt es nicht
+insert or update on table "ausleihe" violates foreign key
+  constraint "ausleihe_mitglied_id_fkey"
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Die drei Grundoperationen; ORDER BY sortiert die Ausgabe},label={lst:k01-abfragen},float=htb]
+SELECT titel FROM ausleihe WHERE mitglied_id = 1
+ORDER BY ausleihe_id;
+-- Der Garten
+-- Das Meer
+
+SELECT ort FROM mitglied;
+-- Mittweida
+-- Mittweida
+
+SELECT DISTINCT ort FROM mitglied;
+-- Mittweida
+
+SELECT name, titel
+FROM ausleihe
+JOIN mitglied ON mitglied.mitglied_id = ausleihe.mitglied_id
+ORDER BY ausleihe_id;
+-- Ada Berg | Der Garten
+-- Ada Berg | Das Meer
+\end{lstlisting}
+
+\begin{lstlisting}[caption={PGlite einrichten (im Hauptordner des Begleitpakets)},label={lst:k01-einrichten},float=htb]
+npm pack @electric-sql/pglite@0.6.1
+tar -xf electric-sql-pglite-0.6.1.tgz
+xcopy /E /I package\dist vendor\pglite
+mkdir -p vendor && cp -r package/dist vendor/pglite
+node pruefprogramme/einstieg.mjs
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Einstiegslabor: fünf Schritte nach Listing~\ref{lst:k01-schema}},label={lst:k01-labor}]
+-- 1. Ein Mitglied ohne Wohnort
+INSERT INTO mitglied VALUES (3, 'Dora Lang', NULL, 'A-3');
+--> (1 Zeile betroffen)
+SELECT * FROM mitglied ORDER BY mitglied_id;
+--> 1 | Ada Berg | Mittweida | A-1
+--> 2 | Ben Roth | Mittweida | A-2
+--> 3 | Dora Lang | NULL | A-3
+-- 2. Zeilen wählen: Wer fehlt?
+SELECT name FROM mitglied WHERE ort <> 'Chemnitz'
+ORDER BY mitglied_id;
+--> Ada Berg
+--> Ben Roth
+-- 3. Zwei Regeln greifen
+INSERT INTO mitglied VALUES (4, 'Eva Kern', 'Chemnitz', 'A-1');
+--> Fehler 23505: duplicate key value violates unique ...
+INSERT INTO ausleihe VALUES (12, 9, 'Der Berg');
+--> Fehler 23503: insert or update on table "ausleihe" ...
+-- 4. Tabellen verbinden
+SELECT name, titel FROM ausleihe
+JOIN mitglied ON mitglied.mitglied_id = ausleihe.mitglied_id
+ORDER BY ausleihe_id;
+--> Ada Berg | Der Garten
+--> Ada Berg | Das Meer
+-- 5. Ganz oder gar nicht
+BEGIN;
+--> (ausgeführt)
+DELETE FROM ausleihe;
+--> (2 Zeilen betroffen)
+ROLLBACK;
+--> (ausgeführt)
+SELECT count(*) FROM ausleihe;
+--> 2
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Lösung zu Aufgabe 3},label={lst:k01-loesung}]
+SELECT name, ausweis, titel
+FROM ausleihe
+JOIN mitglied ON mitglied.mitglied_id = ausleihe.mitglied_id
+WHERE ort = 'Mittweida'
+ORDER BY ausleihe_id;
+\end{lstlisting}

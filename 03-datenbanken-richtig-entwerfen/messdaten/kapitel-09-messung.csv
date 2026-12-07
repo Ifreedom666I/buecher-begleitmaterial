@@ -1,0 +1,1069 @@
+reihe;variante;parameter;phase;lauf;wert;einheit
+wachstum;ohne Index;10000;aufwaermen;1;0.516;ms
+wachstum;ohne Index;10000;aufwaermen;2;0.595;ms
+wachstum;ohne Index;10000;aufwaermen;3;0.587;ms
+wachstum;ohne Index;10000;gewertet;4;0.489;ms
+wachstum;ohne Index;10000;gewertet;5;0.272;ms
+wachstum;ohne Index;10000;gewertet;6;0.285;ms
+wachstum;ohne Index;10000;gewertet;7;0.502;ms
+wachstum;ohne Index;10000;gewertet;8;0.327;ms
+wachstum;ohne Index;10000;gewertet;9;0.467;ms
+wachstum;ohne Index;10000;gewertet;10;0.5;ms
+wachstum;ohne Index;10000;gewertet;11;0.491;ms
+wachstum;ohne Index;10000;gewertet;12;0.57;ms
+wachstum;ohne Index;10000;gewertet;13;0.553;ms
+wachstum;ohne Index;10000;gewertet;14;0.495;ms
+wachstum;ohne Index;10000;gewertet;15;0.503;ms
+wachstum;ohne Index;10000;gewertet;16;0.875;ms
+wachstum;ohne Index;10000;gewertet;17;0.555;ms
+wachstum;ohne Index;10000;gewertet;18;0.369;ms
+wachstum;mit Index;10000;aufwaermen;1;0.091;ms
+wachstum;mit Index;10000;aufwaermen;2;0.046;ms
+wachstum;mit Index;10000;aufwaermen;3;0.036;ms
+wachstum;mit Index;10000;gewertet;4;0.032;ms
+wachstum;mit Index;10000;gewertet;5;0.033;ms
+wachstum;mit Index;10000;gewertet;6;0.051;ms
+wachstum;mit Index;10000;gewertet;7;0.034;ms
+wachstum;mit Index;10000;gewertet;8;0.031;ms
+wachstum;mit Index;10000;gewertet;9;0.035;ms
+wachstum;mit Index;10000;gewertet;10;0.032;ms
+wachstum;mit Index;10000;gewertet;11;0.087;ms
+wachstum;mit Index;10000;gewertet;12;0.025;ms
+wachstum;mit Index;10000;gewertet;13;0.034;ms
+wachstum;mit Index;10000;gewertet;14;0.026;ms
+wachstum;mit Index;10000;gewertet;15;0.022;ms
+wachstum;mit Index;10000;gewertet;16;0.03;ms
+wachstum;mit Index;10000;gewertet;17;0.033;ms
+wachstum;mit Index;10000;gewertet;18;0.029;ms
+wachstum;ohne Index;50000;aufwaermen;1;1.418;ms
+wachstum;ohne Index;50000;aufwaermen;2;2.327;ms
+wachstum;ohne Index;50000;aufwaermen;3;2.5;ms
+wachstum;ohne Index;50000;gewertet;4;3.303;ms
+wachstum;ohne Index;50000;gewertet;5;2.166;ms
+wachstum;ohne Index;50000;gewertet;6;2.289;ms
+wachstum;ohne Index;50000;gewertet;7;2.267;ms
+wachstum;ohne Index;50000;gewertet;8;1.802;ms
+wachstum;ohne Index;50000;gewertet;9;2.577;ms
+wachstum;ohne Index;50000;gewertet;10;2.517;ms
+wachstum;ohne Index;50000;gewertet;11;2.947;ms
+wachstum;ohne Index;50000;gewertet;12;2.449;ms
+wachstum;ohne Index;50000;gewertet;13;2.797;ms
+wachstum;ohne Index;50000;gewertet;14;2.847;ms
+wachstum;ohne Index;50000;gewertet;15;1.58;ms
+wachstum;ohne Index;50000;gewertet;16;1.787;ms
+wachstum;ohne Index;50000;gewertet;17;2.692;ms
+wachstum;ohne Index;50000;gewertet;18;2.72;ms
+wachstum;mit Index;50000;aufwaermen;1;0.152;ms
+wachstum;mit Index;50000;aufwaermen;2;0.04;ms
+wachstum;mit Index;50000;aufwaermen;3;0.03;ms
+wachstum;mit Index;50000;gewertet;4;0.026;ms
+wachstum;mit Index;50000;gewertet;5;0.025;ms
+wachstum;mit Index;50000;gewertet;6;0.057;ms
+wachstum;mit Index;50000;gewertet;7;0.054;ms
+wachstum;mit Index;50000;gewertet;8;0.049;ms
+wachstum;mit Index;50000;gewertet;9;0.04;ms
+wachstum;mit Index;50000;gewertet;10;0.023;ms
+wachstum;mit Index;50000;gewertet;11;0.022;ms
+wachstum;mit Index;50000;gewertet;12;0.022;ms
+wachstum;mit Index;50000;gewertet;13;0.021;ms
+wachstum;mit Index;50000;gewertet;14;0.02;ms
+wachstum;mit Index;50000;gewertet;15;0.047;ms
+wachstum;mit Index;50000;gewertet;16;0.049;ms
+wachstum;mit Index;50000;gewertet;17;0.045;ms
+wachstum;mit Index;50000;gewertet;18;0.047;ms
+wachstum;ohne Index;100000;aufwaermen;1;2.736;ms
+wachstum;ohne Index;100000;aufwaermen;2;4.653;ms
+wachstum;ohne Index;100000;aufwaermen;3;2.629;ms
+wachstum;ohne Index;100000;gewertet;4;3.349;ms
+wachstum;ohne Index;100000;gewertet;5;2.803;ms
+wachstum;ohne Index;100000;gewertet;6;3.176;ms
+wachstum;ohne Index;100000;gewertet;7;4.574;ms
+wachstum;ohne Index;100000;gewertet;8;5.139;ms
+wachstum;ohne Index;100000;gewertet;9;2.817;ms
+wachstum;ohne Index;100000;gewertet;10;3.535;ms
+wachstum;ohne Index;100000;gewertet;11;2.566;ms
+wachstum;ohne Index;100000;gewertet;12;3.816;ms
+wachstum;ohne Index;100000;gewertet;13;2.533;ms
+wachstum;ohne Index;100000;gewertet;14;2.649;ms
+wachstum;ohne Index;100000;gewertet;15;4.916;ms
+wachstum;ohne Index;100000;gewertet;16;3.338;ms
+wachstum;ohne Index;100000;gewertet;17;2.743;ms
+wachstum;ohne Index;100000;gewertet;18;2.569;ms
+wachstum;mit Index;100000;aufwaermen;1;0.092;ms
+wachstum;mit Index;100000;aufwaermen;2;0.049;ms
+wachstum;mit Index;100000;aufwaermen;3;0.042;ms
+wachstum;mit Index;100000;gewertet;4;0.074;ms
+wachstum;mit Index;100000;gewertet;5;0.048;ms
+wachstum;mit Index;100000;gewertet;6;0.038;ms
+wachstum;mit Index;100000;gewertet;7;0.057;ms
+wachstum;mit Index;100000;gewertet;8;0.05;ms
+wachstum;mit Index;100000;gewertet;9;0.038;ms
+wachstum;mit Index;100000;gewertet;10;0.035;ms
+wachstum;mit Index;100000;gewertet;11;0.035;ms
+wachstum;mit Index;100000;gewertet;12;0.049;ms
+wachstum;mit Index;100000;gewertet;13;0.034;ms
+wachstum;mit Index;100000;gewertet;14;0.032;ms
+wachstum;mit Index;100000;gewertet;15;0.032;ms
+wachstum;mit Index;100000;gewertet;16;0.053;ms
+wachstum;mit Index;100000;gewertet;17;0.049;ms
+wachstum;mit Index;100000;gewertet;18;0.053;ms
+wachstum;ohne Index;500000;aufwaermen;1;20.91;ms
+wachstum;ohne Index;500000;aufwaermen;2;36.865;ms
+wachstum;ohne Index;500000;aufwaermen;3;23.399;ms
+wachstum;ohne Index;500000;gewertet;4;26.268;ms
+wachstum;ohne Index;500000;gewertet;5;37.07;ms
+wachstum;ohne Index;500000;gewertet;6;27.297;ms
+wachstum;ohne Index;500000;gewertet;7;16.323;ms
+wachstum;ohne Index;500000;gewertet;8;21.766;ms
+wachstum;ohne Index;500000;gewertet;9;27.693;ms
+wachstum;ohne Index;500000;gewertet;10;23.465;ms
+wachstum;ohne Index;500000;gewertet;11;32.652;ms
+wachstum;ohne Index;500000;gewertet;12;26.438;ms
+wachstum;ohne Index;500000;gewertet;13;17.261;ms
+wachstum;ohne Index;500000;gewertet;14;19.543;ms
+wachstum;ohne Index;500000;gewertet;15;19.439;ms
+wachstum;ohne Index;500000;gewertet;16;15.819;ms
+wachstum;ohne Index;500000;gewertet;17;18.433;ms
+wachstum;ohne Index;500000;gewertet;18;20.176;ms
+wachstum;mit Index;500000;aufwaermen;1;0.196;ms
+wachstum;mit Index;500000;aufwaermen;2;0.135;ms
+wachstum;mit Index;500000;aufwaermen;3;0.162;ms
+wachstum;mit Index;500000;gewertet;4;0.172;ms
+wachstum;mit Index;500000;gewertet;5;0.16;ms
+wachstum;mit Index;500000;gewertet;6;0.109;ms
+wachstum;mit Index;500000;gewertet;7;0.102;ms
+wachstum;mit Index;500000;gewertet;8;0.133;ms
+wachstum;mit Index;500000;gewertet;9;0.124;ms
+wachstum;mit Index;500000;gewertet;10;0.128;ms
+wachstum;mit Index;500000;gewertet;11;0.182;ms
+wachstum;mit Index;500000;gewertet;12;0.118;ms
+wachstum;mit Index;500000;gewertet;13;0.107;ms
+wachstum;mit Index;500000;gewertet;14;0.105;ms
+wachstum;mit Index;500000;gewertet;15;0.086;ms
+wachstum;mit Index;500000;gewertet;16;0.079;ms
+wachstum;mit Index;500000;gewertet;17;0.084;ms
+wachstum;mit Index;500000;gewertet;18;0.084;ms
+wachstum;ohne Index;1000000;aufwaermen;1;42.146;ms
+wachstum;ohne Index;1000000;aufwaermen;2;46.992;ms
+wachstum;ohne Index;1000000;aufwaermen;3;38.976;ms
+wachstum;ohne Index;1000000;gewertet;4;36.7;ms
+wachstum;ohne Index;1000000;gewertet;5;30.425;ms
+wachstum;ohne Index;1000000;gewertet;6;38.193;ms
+wachstum;ohne Index;1000000;gewertet;7;33.754;ms
+wachstum;ohne Index;1000000;gewertet;8;35.26;ms
+wachstum;ohne Index;1000000;gewertet;9;43.598;ms
+wachstum;ohne Index;1000000;gewertet;10;42.236;ms
+wachstum;ohne Index;1000000;gewertet;11;40.178;ms
+wachstum;ohne Index;1000000;gewertet;12;49.913;ms
+wachstum;ohne Index;1000000;gewertet;13;64.158;ms
+wachstum;ohne Index;1000000;gewertet;14;44.751;ms
+wachstum;ohne Index;1000000;gewertet;15;43.214;ms
+wachstum;ohne Index;1000000;gewertet;16;52.352;ms
+wachstum;ohne Index;1000000;gewertet;17;44.19;ms
+wachstum;ohne Index;1000000;gewertet;18;64.845;ms
+wachstum;mit Index;1000000;aufwaermen;1;0.438;ms
+wachstum;mit Index;1000000;aufwaermen;2;0.322;ms
+wachstum;mit Index;1000000;aufwaermen;3;0.233;ms
+wachstum;mit Index;1000000;gewertet;4;0.207;ms
+wachstum;mit Index;1000000;gewertet;5;0.228;ms
+wachstum;mit Index;1000000;gewertet;6;0.161;ms
+wachstum;mit Index;1000000;gewertet;7;0.195;ms
+wachstum;mit Index;1000000;gewertet;8;0.186;ms
+wachstum;mit Index;1000000;gewertet;9;0.236;ms
+wachstum;mit Index;1000000;gewertet;10;0.239;ms
+wachstum;mit Index;1000000;gewertet;11;0.164;ms
+wachstum;mit Index;1000000;gewertet;12;0.159;ms
+wachstum;mit Index;1000000;gewertet;13;0.155;ms
+wachstum;mit Index;1000000;gewertet;14;0.162;ms
+wachstum;mit Index;1000000;gewertet;15;0.157;ms
+wachstum;mit Index;1000000;gewertet;16;0.161;ms
+wachstum;mit Index;1000000;gewertet;17;0.247;ms
+wachstum;mit Index;1000000;gewertet;18;0.263;ms
+spalten;(mitglied_id, von);;aufwaermen;1;0.078;ms
+spalten;(mitglied_id, von);;aufwaermen;2;0.046;ms
+spalten;(mitglied_id, von);;aufwaermen;3;0.039;ms
+spalten;(mitglied_id, von);;gewertet;4;0.048;ms
+spalten;(mitglied_id, von);;gewertet;5;0.043;ms
+spalten;(mitglied_id, von);;gewertet;6;0.049;ms
+spalten;(mitglied_id, von);;gewertet;7;0.041;ms
+spalten;(mitglied_id, von);;gewertet;8;0.039;ms
+spalten;(mitglied_id, von);;gewertet;9;0.029;ms
+spalten;(mitglied_id, von);;gewertet;10;0.037;ms
+spalten;(mitglied_id, von);;gewertet;11;0.028;ms
+spalten;(mitglied_id, von);;gewertet;12;0.037;ms
+spalten;(mitglied_id, von);;gewertet;13;0.034;ms
+spalten;(mitglied_id, von);;gewertet;14;0.034;ms
+spalten;(mitglied_id, von);;gewertet;15;0.037;ms
+spalten;(mitglied_id, von);;gewertet;16;0.034;ms
+spalten;(mitglied_id, von);;gewertet;17;0.035;ms
+spalten;(mitglied_id, von);;gewertet;18;0.034;ms
+spalten;(von, mitglied_id) erzwungen;;aufwaermen;1;3.505;ms
+spalten;(von, mitglied_id) erzwungen;;aufwaermen;2;2.292;ms
+spalten;(von, mitglied_id) erzwungen;;aufwaermen;3;2.256;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;4;2.268;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;5;2.067;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;6;2.069;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;7;2.168;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;8;2.096;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;9;1.304;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;10;2.299;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;11;2.078;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;12;1.984;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;13;1.509;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;14;2.03;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;15;2.17;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;16;2.192;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;17;2.056;ms
+spalten;(von, mitglied_id) erzwungen;;gewertet;18;2.184;ms
+spalten;(von, mitglied_id) freie Wahl;;aufwaermen;1;1.59;ms
+spalten;(von, mitglied_id) freie Wahl;;aufwaermen;2;2.436;ms
+spalten;(von, mitglied_id) freie Wahl;;aufwaermen;3;3.066;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;4;1.871;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;5;2.562;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;6;2.132;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;7;2.111;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;8;1.227;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;9;1.575;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;10;1.773;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;11;1.47;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;12;2.228;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;13;2.089;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;14;1.198;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;15;2.443;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;16;2.058;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;17;2.083;ms
+spalten;(von, mitglied_id) freie Wahl;;gewertet;18;2.105;ms
+teilindex;ohne passenden Index;;aufwaermen;1;18.398;ms
+teilindex;ohne passenden Index;;aufwaermen;2;30.452;ms
+teilindex;ohne passenden Index;;aufwaermen;3;16.298;ms
+teilindex;ohne passenden Index;;gewertet;4;16.274;ms
+teilindex;ohne passenden Index;;gewertet;5;27.754;ms
+teilindex;ohne passenden Index;;gewertet;6;17.829;ms
+teilindex;ohne passenden Index;;gewertet;7;25.131;ms
+teilindex;ohne passenden Index;;gewertet;8;24.376;ms
+teilindex;ohne passenden Index;;gewertet;9;19.563;ms
+teilindex;ohne passenden Index;;gewertet;10;20.806;ms
+teilindex;ohne passenden Index;;gewertet;11;19.688;ms
+teilindex;ohne passenden Index;;gewertet;12;20.625;ms
+teilindex;ohne passenden Index;;gewertet;13;24.508;ms
+teilindex;ohne passenden Index;;gewertet;14;22.438;ms
+teilindex;ohne passenden Index;;gewertet;15;17.287;ms
+teilindex;ohne passenden Index;;gewertet;16;21.121;ms
+teilindex;ohne passenden Index;;gewertet;17;19.019;ms
+teilindex;ohne passenden Index;;gewertet;18;23.252;ms
+teilindex;ganzer Index;;aufwaermen;1;38.976;ms
+teilindex;ganzer Index;;aufwaermen;2;25.569;ms
+teilindex;ganzer Index;;aufwaermen;3;30.958;ms
+teilindex;ganzer Index;;gewertet;4;35.859;ms
+teilindex;ganzer Index;;gewertet;5;36.252;ms
+teilindex;ganzer Index;;gewertet;6;27.582;ms
+teilindex;ganzer Index;;gewertet;7;30.076;ms
+teilindex;ganzer Index;;gewertet;8;32.829;ms
+teilindex;ganzer Index;;gewertet;9;26.055;ms
+teilindex;ganzer Index;;gewertet;10;20.745;ms
+teilindex;ganzer Index;;gewertet;11;36.562;ms
+teilindex;ganzer Index;;gewertet;12;26.083;ms
+teilindex;ganzer Index;;gewertet;13;28.94;ms
+teilindex;ganzer Index;;gewertet;14;26.194;ms
+teilindex;ganzer Index;;gewertet;15;18.718;ms
+teilindex;ganzer Index;;gewertet;16;25.646;ms
+teilindex;ganzer Index;;gewertet;17;24.981;ms
+teilindex;ganzer Index;;gewertet;18;34.156;ms
+teilindex;Teilindex;;aufwaermen;1;0.146;ms
+teilindex;Teilindex;;aufwaermen;2;0.113;ms
+teilindex;Teilindex;;aufwaermen;3;0.105;ms
+teilindex;Teilindex;;gewertet;4;0.075;ms
+teilindex;Teilindex;;gewertet;5;0.108;ms
+teilindex;Teilindex;;gewertet;6;0.119;ms
+teilindex;Teilindex;;gewertet;7;0.114;ms
+teilindex;Teilindex;;gewertet;8;0.124;ms
+teilindex;Teilindex;;gewertet;9;0.219;ms
+teilindex;Teilindex;;gewertet;10;0.068;ms
+teilindex;Teilindex;;gewertet;11;0.08;ms
+teilindex;Teilindex;;gewertet;12;0.114;ms
+teilindex;Teilindex;;gewertet;13;0.112;ms
+teilindex;Teilindex;;gewertet;14;0.147;ms
+teilindex;Teilindex;;gewertet;15;0.12;ms
+teilindex;Teilindex;;gewertet;16;0.081;ms
+teilindex;Teilindex;;gewertet;17;0.074;ms
+teilindex;Teilindex;;gewertet;18;0.142;ms
+teilindex;nur eine_offene_ausleihe;;aufwaermen;1;0.468;ms
+teilindex;nur eine_offene_ausleihe;;aufwaermen;2;0.611;ms
+teilindex;nur eine_offene_ausleihe;;aufwaermen;3;0.32;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;4;0.313;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;5;0.31;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;6;0.309;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;7;0.308;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;8;0.21;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;9;0.197;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;10;0.196;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;11;0.202;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;12;0.197;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;13;0.195;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;14;0.197;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;15;0.197;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;16;0.2;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;17;0.311;ms
+teilindex;nur eine_offene_ausleihe;;gewertet;18;0.31;ms
+einfuegen;Indizes;0;aufwaermen;1;174.202;ms
+einfuegen;Indizes;1;aufwaermen;1;346.721;ms
+einfuegen;Indizes;3;aufwaermen;1;841.58;ms
+einfuegen;Indizes;5;aufwaermen;1;1399.095;ms
+einfuegen;Indizes;0;aufwaermen;2;116.02;ms
+einfuegen;Indizes;1;aufwaermen;2;326.582;ms
+einfuegen;Indizes;3;aufwaermen;2;882.105;ms
+einfuegen;Indizes;5;aufwaermen;2;1132.645;ms
+einfuegen;Indizes;0;aufwaermen;3;108.377;ms
+einfuegen;Indizes;1;aufwaermen;3;443.561;ms
+einfuegen;Indizes;3;aufwaermen;3;884.577;ms
+einfuegen;Indizes;5;aufwaermen;3;1271.798;ms
+einfuegen;Indizes;0;gewertet;4;106.045;ms
+einfuegen;Indizes;1;gewertet;4;385.746;ms
+einfuegen;Indizes;3;gewertet;4;770.295;ms
+einfuegen;Indizes;5;gewertet;4;1283.337;ms
+einfuegen;Indizes;0;gewertet;5;120.688;ms
+einfuegen;Indizes;1;gewertet;5;431.56;ms
+einfuegen;Indizes;3;gewertet;5;882.752;ms
+einfuegen;Indizes;5;gewertet;5;1209.866;ms
+einfuegen;Indizes;0;gewertet;6;182.885;ms
+einfuegen;Indizes;1;gewertet;6;377.639;ms
+einfuegen;Indizes;3;gewertet;6;756.748;ms
+einfuegen;Indizes;5;gewertet;6;1165.608;ms
+einfuegen;Indizes;0;gewertet;7;102.494;ms
+einfuegen;Indizes;1;gewertet;7;408.992;ms
+einfuegen;Indizes;3;gewertet;7;889.31;ms
+einfuegen;Indizes;5;gewertet;7;1071.938;ms
+einfuegen;Indizes;0;gewertet;8;118.212;ms
+einfuegen;Indizes;1;gewertet;8;337.263;ms
+einfuegen;Indizes;3;gewertet;8;775.251;ms
+einfuegen;Indizes;5;gewertet;8;1343.68;ms
+einfuegen;Indizes;0;gewertet;9;77.165;ms
+einfuegen;Indizes;1;gewertet;9;317.834;ms
+einfuegen;Indizes;3;gewertet;9;784.612;ms
+einfuegen;Indizes;5;gewertet;9;1138.049;ms
+einfuegen;Indizes;0;gewertet;10;134.038;ms
+einfuegen;Indizes;1;gewertet;10;370.688;ms
+einfuegen;Indizes;3;gewertet;10;760.859;ms
+einfuegen;Indizes;5;gewertet;10;1114.425;ms
+einfuegen;Indizes;0;gewertet;11;103.066;ms
+einfuegen;Indizes;1;gewertet;11;291.363;ms
+einfuegen;Indizes;3;gewertet;11;954.619;ms
+einfuegen;Indizes;5;gewertet;11;1155.399;ms
+einfuegen;Indizes;0;gewertet;12;111.214;ms
+einfuegen;Indizes;1;gewertet;12;398.197;ms
+einfuegen;Indizes;3;gewertet;12;734.137;ms
+einfuegen;Indizes;5;gewertet;12;1331.604;ms
+einfuegen;Indizes;0;gewertet;13;103.936;ms
+einfuegen;Indizes;1;gewertet;13;359.938;ms
+einfuegen;Indizes;3;gewertet;13;773.082;ms
+einfuegen;Indizes;5;gewertet;13;1118.253;ms
+einfuegen;Indizes;0;gewertet;14;100.766;ms
+einfuegen;Indizes;1;gewertet;14;454.075;ms
+einfuegen;Indizes;3;gewertet;14;834.473;ms
+einfuegen;Indizes;5;gewertet;14;1377.526;ms
+einfuegen;Indizes;0;gewertet;15;152.537;ms
+einfuegen;Indizes;1;gewertet;15;401.972;ms
+einfuegen;Indizes;3;gewertet;15;910.617;ms
+einfuegen;Indizes;5;gewertet;15;1528.787;ms
+einfuegen;Indizes;0;gewertet;16;126.372;ms
+einfuegen;Indizes;1;gewertet;16;346.021;ms
+einfuegen;Indizes;3;gewertet;16;914.215;ms
+einfuegen;Indizes;5;gewertet;16;1225.841;ms
+einfuegen;Indizes;0;gewertet;17;107.596;ms
+einfuegen;Indizes;1;gewertet;17;366.933;ms
+einfuegen;Indizes;3;gewertet;17;817.524;ms
+einfuegen;Indizes;5;gewertet;17;1119.81;ms
+einfuegen;Indizes;0;gewertet;18;127.762;ms
+einfuegen;Indizes;1;gewertet;18;320.069;ms
+einfuegen;Indizes;3;gewertet;18;786.462;ms
+einfuegen;Indizes;5;gewertet;18;1145.566;ms
+nplus1;N+1 Anweisungen;20;aufwaermen;1;9.373299999977462;ms
+nplus1;eine Anweisung;20;aufwaermen;1;0.9951000000000931;ms
+nplus1;N+1 Anweisungen;20;aufwaermen;2;5.691800000000512;ms
+nplus1;eine Anweisung;20;aufwaermen;2;0.4285000000090804;ms
+nplus1;N+1 Anweisungen;20;aufwaermen;3;3.9378000000142492;ms
+nplus1;eine Anweisung;20;aufwaermen;3;0.34429999999701977;ms
+nplus1;N+1 Anweisungen;20;gewertet;4;3.0481000000145286;ms
+nplus1;eine Anweisung;20;gewertet;4;0.5510000000067521;ms
+nplus1;N+1 Anweisungen;20;gewertet;5;4.15590000001248;ms
+nplus1;eine Anweisung;20;gewertet;5;0.43719999998575076;ms
+nplus1;N+1 Anweisungen;20;gewertet;6;3.9526999999943655;ms
+nplus1;eine Anweisung;20;gewertet;6;0.35769999999320135;ms
+nplus1;N+1 Anweisungen;20;gewertet;7;4.21929999999702;ms
+nplus1;eine Anweisung;20;gewertet;7;0.4377000000094995;ms
+nplus1;N+1 Anweisungen;20;gewertet;8;3.603000000002794;ms
+nplus1;eine Anweisung;20;gewertet;8;0.5403999999980442;ms
+nplus1;N+1 Anweisungen;20;gewertet;9;4.0583000000042375;ms
+nplus1;eine Anweisung;20;gewertet;9;0.36770000000251457;ms
+nplus1;N+1 Anweisungen;20;gewertet;10;3.331300000019837;ms
+nplus1;eine Anweisung;20;gewertet;10;0.3097999999881722;ms
+nplus1;N+1 Anweisungen;20;gewertet;11;3.904399999999441;ms
+nplus1;eine Anweisung;20;gewertet;11;0.42040000000270084;ms
+nplus1;N+1 Anweisungen;20;gewertet;12;3.5125999999872874;ms
+nplus1;eine Anweisung;20;gewertet;12;0.5045000000100117;ms
+nplus1;N+1 Anweisungen;20;gewertet;13;3.1539000000047963;ms
+nplus1;eine Anweisung;20;gewertet;13;0.3533999999926891;ms
+nplus1;N+1 Anweisungen;20;gewertet;14;3.079599999997299;ms
+nplus1;eine Anweisung;20;gewertet;14;0.22719999999389984;ms
+nplus1;N+1 Anweisungen;20;gewertet;15;2.124500000005355;ms
+nplus1;eine Anweisung;20;gewertet;15;0.21840000001247972;ms
+nplus1;N+1 Anweisungen;20;gewertet;16;1.8646000000007916;ms
+nplus1;eine Anweisung;20;gewertet;16;0.22160000001895241;ms
+nplus1;N+1 Anweisungen;20;gewertet;17;2.1547999999893364;ms
+nplus1;eine Anweisung;20;gewertet;17;0.23339999999734573;ms
+nplus1;N+1 Anweisungen;20;gewertet;18;3.1032999999879394;ms
+nplus1;eine Anweisung;20;gewertet;18;0.3800000000046566;ms
+nplus1;N+1 Anweisungen;100;aufwaermen;1;28.07289999999921;ms
+nplus1;eine Anweisung;100;aufwaermen;1;0.7027999999991152;ms
+nplus1;N+1 Anweisungen;100;aufwaermen;2;22.855699999985518;ms
+nplus1;eine Anweisung;100;aufwaermen;2;0.529500000004191;ms
+nplus1;N+1 Anweisungen;100;aufwaermen;3;19.300600000016857;ms
+nplus1;eine Anweisung;100;aufwaermen;3;0.5458000000216998;ms
+nplus1;N+1 Anweisungen;100;gewertet;4;21.32170000000042;ms
+nplus1;eine Anweisung;100;gewertet;4;0.7399000000150409;ms
+nplus1;N+1 Anweisungen;100;gewertet;5;16.504200000024866;ms
+nplus1;eine Anweisung;100;gewertet;5;0.6673000000009779;ms
+nplus1;N+1 Anweisungen;100;gewertet;6;16.933799999998882;ms
+nplus1;eine Anweisung;100;gewertet;6;0.6365000000223517;ms
+nplus1;N+1 Anweisungen;100;gewertet;7;15.558199999999488;ms
+nplus1;eine Anweisung;100;gewertet;7;0.6252000000094995;ms
+nplus1;N+1 Anweisungen;100;gewertet;8;16.34560000000056;ms
+nplus1;eine Anweisung;100;gewertet;8;0.7278999999980442;ms
+nplus1;N+1 Anweisungen;100;gewertet;9;22.582800000003772;ms
+nplus1;eine Anweisung;100;gewertet;9;0.6594000000040978;ms
+nplus1;N+1 Anweisungen;100;gewertet;10;22.139400000014575;ms
+nplus1;eine Anweisung;100;gewertet;10;0.5261999999929685;ms
+nplus1;N+1 Anweisungen;100;gewertet;11;19.721600000018952;ms
+nplus1;eine Anweisung;100;gewertet;11;0.9862999999895692;ms
+nplus1;N+1 Anweisungen;100;gewertet;12;14.196100000001024;ms
+nplus1;eine Anweisung;100;gewertet;12;0.6193999999959487;ms
+nplus1;N+1 Anweisungen;100;gewertet;13;17.449800000002142;ms
+nplus1;eine Anweisung;100;gewertet;13;0.4055999999982305;ms
+nplus1;N+1 Anweisungen;100;gewertet;14;15.546099999977741;ms
+nplus1;eine Anweisung;100;gewertet;14;0.984599999996135;ms
+nplus1;N+1 Anweisungen;100;gewertet;15;18.595000000001164;ms
+nplus1;eine Anweisung;100;gewertet;15;0.42249999998603016;ms
+nplus1;N+1 Anweisungen;100;gewertet;16;14.636999999987893;ms
+nplus1;eine Anweisung;100;gewertet;16;0.6633999999903608;ms
+nplus1;N+1 Anweisungen;100;gewertet;17;17.625;ms
+nplus1;eine Anweisung;100;gewertet;17;0.5633000000088941;ms
+nplus1;N+1 Anweisungen;100;gewertet;18;16.340400000015507;ms
+nplus1;eine Anweisung;100;gewertet;18;0.5247999999846797;ms
+nplus1;N+1 Anweisungen;500;aufwaermen;1;109.41860000000452;ms
+nplus1;eine Anweisung;500;aufwaermen;1;1.653599999990547;ms
+nplus1;N+1 Anweisungen;500;aufwaermen;2;118.17949999999837;ms
+nplus1;eine Anweisung;500;aufwaermen;2;1.7133000000030734;ms
+nplus1;N+1 Anweisungen;500;aufwaermen;3;109.96349999998347;ms
+nplus1;eine Anweisung;500;aufwaermen;3;1.3009000000020023;ms
+nplus1;N+1 Anweisungen;500;gewertet;4;134.55969999998342;ms
+nplus1;eine Anweisung;500;gewertet;4;2.0450999999884516;ms
+nplus1;N+1 Anweisungen;500;gewertet;5;120.50599999999395;ms
+nplus1;eine Anweisung;500;gewertet;5;2.1385999999765772;ms
+nplus1;N+1 Anweisungen;500;gewertet;6;110.52129999999306;ms
+nplus1;eine Anweisung;500;gewertet;6;1.4589999999734573;ms
+nplus1;N+1 Anweisungen;500;gewertet;7;94.6705999999831;ms
+nplus1;eine Anweisung;500;gewertet;7;2.2673000000067987;ms
+nplus1;N+1 Anweisungen;500;gewertet;8;77.25160000001779;ms
+nplus1;eine Anweisung;500;gewertet;8;1.3971999999776017;ms
+nplus1;N+1 Anweisungen;500;gewertet;9;78.42839999997523;ms
+nplus1;eine Anweisung;500;gewertet;9;0.963499999983469;ms
+nplus1;N+1 Anweisungen;500;gewertet;10;81.56070000000182;ms
+nplus1;eine Anweisung;500;gewertet;10;2.489300000015646;ms
+nplus1;N+1 Anweisungen;500;gewertet;11;72.83400000000256;ms
+nplus1;eine Anweisung;500;gewertet;11;0.8705000000190921;ms
+nplus1;N+1 Anweisungen;500;gewertet;12;66.27660000001197;ms
+nplus1;eine Anweisung;500;gewertet;12;0.9886000000115018;ms
+nplus1;N+1 Anweisungen;500;gewertet;13;70.14549999998417;ms
+nplus1;eine Anweisung;500;gewertet;13;1.3280000000086147;ms
+nplus1;N+1 Anweisungen;500;gewertet;14;77.6472000000067;ms
+nplus1;eine Anweisung;500;gewertet;14;1.1800999999977648;ms
+nplus1;N+1 Anweisungen;500;gewertet;15;84.44099999999162;ms
+nplus1;eine Anweisung;500;gewertet;15;1.4306999999971595;ms
+nplus1;N+1 Anweisungen;500;gewertet;16;77.77660000001197;ms
+nplus1;eine Anweisung;500;gewertet;16;1.3654000000096858;ms
+nplus1;N+1 Anweisungen;500;gewertet;17;73.58620000001974;ms
+nplus1;eine Anweisung;500;gewertet;17;1.376399999979185;ms
+nplus1;N+1 Anweisungen;500;gewertet;18;77.68349999998463;ms
+nplus1;eine Anweisung;500;gewertet;18;2.527300000016112;ms
+nplus1;N+1 Anweisungen;2000;aufwaermen;1;373.257099999988;ms
+nplus1;eine Anweisung;2000;aufwaermen;1;2.1301000000094064;ms
+nplus1;N+1 Anweisungen;2000;aufwaermen;2;440.56909999999334;ms
+nplus1;eine Anweisung;2000;aufwaermen;2;4.444799999997485;ms
+nplus1;N+1 Anweisungen;2000;aufwaermen;3;459.6304999999993;ms
+nplus1;eine Anweisung;2000;aufwaermen;3;3.2133000000030734;ms
+nplus1;N+1 Anweisungen;2000;gewertet;4;394.18050000001676;ms
+nplus1;eine Anweisung;2000;gewertet;4;4.213999999978114;ms
+nplus1;N+1 Anweisungen;2000;gewertet;5;462.715200000006;ms
+nplus1;eine Anweisung;2000;gewertet;5;3.7600000000093132;ms
+nplus1;N+1 Anweisungen;2000;gewertet;6;509.23869999998715;ms
+nplus1;eine Anweisung;2000;gewertet;6;3.7778000000107568;ms
+nplus1;N+1 Anweisungen;2000;gewertet;7;482.75969999999506;ms
+nplus1;eine Anweisung;2000;gewertet;7;5.115499999985332;ms
+nplus1;N+1 Anweisungen;2000;gewertet;8;504.24809999999707;ms
+nplus1;eine Anweisung;2000;gewertet;8;2.8857000000134576;ms
+nplus1;N+1 Anweisungen;2000;gewertet;9;475.9429999999993;ms
+nplus1;eine Anweisung;2000;gewertet;9;2.8144000000029337;ms
+nplus1;N+1 Anweisungen;2000;gewertet;10;448.66069999997853;ms
+nplus1;eine Anweisung;2000;gewertet;10;2.579599999997299;ms
+nplus1;N+1 Anweisungen;2000;gewertet;11;490.859300000011;ms
+nplus1;eine Anweisung;2000;gewertet;11;3.444499999983236;ms
+nplus1;N+1 Anweisungen;2000;gewertet;12;474.0744999999879;ms
+nplus1;eine Anweisung;2000;gewertet;12;2.669500000018161;ms
+nplus1;N+1 Anweisungen;2000;gewertet;13;485.56160000001546;ms
+nplus1;eine Anweisung;2000;gewertet;13;4.291499999992084;ms
+nplus1;N+1 Anweisungen;2000;gewertet;14;510.23260000001756;ms
+nplus1;eine Anweisung;2000;gewertet;14;3.6864999999816064;ms
+nplus1;N+1 Anweisungen;2000;gewertet;15;491.4831000000122;ms
+nplus1;eine Anweisung;2000;gewertet;15;3.9733000000123866;ms
+nplus1;N+1 Anweisungen;2000;gewertet;16;425.1238000000012;ms
+nplus1;eine Anweisung;2000;gewertet;16;4.559500000003027;ms
+nplus1;N+1 Anweisungen;2000;gewertet;17;454.3896000000241;ms
+nplus1;eine Anweisung;2000;gewertet;17;3.8422999999893364;ms
+nplus1;N+1 Anweisungen;2000;gewertet;18;429.6606000000029;ms
+nplus1;eine Anweisung;2000;gewertet;18;2.6261999999987893;ms
+menge (Zeit beim Client);10000 volle Zeilen;;aufwaermen;1;38.125299999985145;ms
+menge (Zeit beim Client);10000 volle Zeilen;;aufwaermen;2;43.62960000001476;ms
+menge (Zeit beim Client);10000 volle Zeilen;;aufwaermen;3;31.474199999996927;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;4;42.506300000008196;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;5;22.82269999998971;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;6;30.18080000000191;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;7;34.71720000001369;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;8;33.76900000000023;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;9;33.48200000001816;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;10;36.01840000000084;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;11;32.640800000022864;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;12;39.062799999985145;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;13;34.88350000002538;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;14;29.640400000003865;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;15;27.00089999998454;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;16;44.18340000000899;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;17;36.697199999995064;ms
+menge (Zeit beim Client);10000 volle Zeilen;;gewertet;18;42.69939999998314;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;aufwaermen;1;0.6278999999922235;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;aufwaermen;2;0.3816999999980908;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;aufwaermen;3;0.30460000000311993;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;4;0.3593000000109896;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;5;0.30169999998179264;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;6;0.329200000007404;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;7;0.3077000000048429;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;8;0.307200000010198;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;9;0.31389999997918494;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;10;0.23049999997601844;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;11;0.23310000001220033;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;12;0.3805999999749474;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;13;0.3453000000154134;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;14;0.23170000000391155;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;15;0.20179999998072162;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;16;0.202499999984866;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;17;0.25480000002426095;ms
+menge (Zeit beim Client);10 Zeilen mit 2 Spalten;;gewertet;18;0.32980000000679865;ms
+blaettern;OFFSET 0;;aufwaermen;1;0.06;ms
+blaettern;OFFSET 0;;aufwaermen;2;0.037;ms
+blaettern;OFFSET 0;;aufwaermen;3;0.032;ms
+blaettern;OFFSET 0;;gewertet;4;0.025;ms
+blaettern;OFFSET 0;;gewertet;5;0.025;ms
+blaettern;OFFSET 0;;gewertet;6;0.024;ms
+blaettern;OFFSET 0;;gewertet;7;0.029;ms
+blaettern;OFFSET 0;;gewertet;8;0.029;ms
+blaettern;OFFSET 0;;gewertet;9;0.024;ms
+blaettern;OFFSET 0;;gewertet;10;0.024;ms
+blaettern;OFFSET 0;;gewertet;11;0.022;ms
+blaettern;OFFSET 0;;gewertet;12;0.026;ms
+blaettern;OFFSET 0;;gewertet;13;0.029;ms
+blaettern;OFFSET 0;;gewertet;14;0.03;ms
+blaettern;OFFSET 0;;gewertet;15;0.025;ms
+blaettern;OFFSET 0;;gewertet;16;0.027;ms
+blaettern;OFFSET 0;;gewertet;17;0.025;ms
+blaettern;OFFSET 0;;gewertet;18;0.039;ms
+blaettern;OFFSET 400000;;aufwaermen;1;84.228;ms
+blaettern;OFFSET 400000;;aufwaermen;2;54.946;ms
+blaettern;OFFSET 400000;;aufwaermen;3;95.599;ms
+blaettern;OFFSET 400000;;gewertet;4;77.125;ms
+blaettern;OFFSET 400000;;gewertet;5;74.419;ms
+blaettern;OFFSET 400000;;gewertet;6;62.724;ms
+blaettern;OFFSET 400000;;gewertet;7;63.496;ms
+blaettern;OFFSET 400000;;gewertet;8;63.671;ms
+blaettern;OFFSET 400000;;gewertet;9;67.584;ms
+blaettern;OFFSET 400000;;gewertet;10;79.741;ms
+blaettern;OFFSET 400000;;gewertet;11;83.902;ms
+blaettern;OFFSET 400000;;gewertet;12;63.089;ms
+blaettern;OFFSET 400000;;gewertet;13;79.195;ms
+blaettern;OFFSET 400000;;gewertet;14;70.448;ms
+blaettern;OFFSET 400000;;gewertet;15;69.384;ms
+blaettern;OFFSET 400000;;gewertet;16;58.587;ms
+blaettern;OFFSET 400000;;gewertet;17;72.455;ms
+blaettern;OFFSET 400000;;gewertet;18;76.683;ms
+blaettern;ab Schluessel;;aufwaermen;1;0.08;ms
+blaettern;ab Schluessel;;aufwaermen;2;0.018;ms
+blaettern;ab Schluessel;;aufwaermen;3;0.014;ms
+blaettern;ab Schluessel;;gewertet;4;0.012;ms
+blaettern;ab Schluessel;;gewertet;5;0.024;ms
+blaettern;ab Schluessel;;gewertet;6;0.02;ms
+blaettern;ab Schluessel;;gewertet;7;0.019;ms
+blaettern;ab Schluessel;;gewertet;8;0.017;ms
+blaettern;ab Schluessel;;gewertet;9;0.017;ms
+blaettern;ab Schluessel;;gewertet;10;0.017;ms
+blaettern;ab Schluessel;;gewertet;11;0.016;ms
+blaettern;ab Schluessel;;gewertet;12;0.015;ms
+blaettern;ab Schluessel;;gewertet;13;0.015;ms
+blaettern;ab Schluessel;;gewertet;14;0.015;ms
+blaettern;ab Schluessel;;gewertet;15;0.014;ms
+blaettern;ab Schluessel;;gewertet;16;0.014;ms
+blaettern;ab Schluessel;;gewertet;17;0.014;ms
+blaettern;ab Schluessel;;gewertet;18;0.013;ms
+fremdschluessel;ohne Index;;aufwaermen;1;19.864;ms
+fremdschluessel;ohne Index;;aufwaermen;2;17.657;ms
+fremdschluessel;ohne Index;;aufwaermen;3;12.742;ms
+fremdschluessel;ohne Index;;gewertet;4;13.373;ms
+fremdschluessel;ohne Index;;gewertet;5;15.437;ms
+fremdschluessel;ohne Index;;gewertet;6;16.258;ms
+fremdschluessel;ohne Index;;gewertet;7;13.926;ms
+fremdschluessel;ohne Index;;gewertet;8;16.369;ms
+fremdschluessel;ohne Index;;gewertet;9;14.169;ms
+fremdschluessel;ohne Index;;gewertet;10;16.399;ms
+fremdschluessel;ohne Index;;gewertet;11;18.053;ms
+fremdschluessel;ohne Index;;gewertet;12;15.988;ms
+fremdschluessel;ohne Index;;gewertet;13;15.039;ms
+fremdschluessel;ohne Index;;gewertet;14;13.744;ms
+fremdschluessel;ohne Index;;gewertet;15;14.787;ms
+fremdschluessel;ohne Index;;gewertet;16;13.226;ms
+fremdschluessel;ohne Index;;gewertet;17;13.275;ms
+fremdschluessel;ohne Index;;gewertet;18;13.397;ms
+fremdschluessel;mit Index;;aufwaermen;1;2.202;ms
+fremdschluessel;mit Index;;aufwaermen;2;0.105;ms
+fremdschluessel;mit Index;;aufwaermen;3;0.109;ms
+fremdschluessel;mit Index;;gewertet;4;0.084;ms
+fremdschluessel;mit Index;;gewertet;5;0.08;ms
+fremdschluessel;mit Index;;gewertet;6;0.119;ms
+fremdschluessel;mit Index;;gewertet;7;0.046;ms
+fremdschluessel;mit Index;;gewertet;8;0.041;ms
+fremdschluessel;mit Index;;gewertet;9;0.058;ms
+fremdschluessel;mit Index;;gewertet;10;0.054;ms
+fremdschluessel;mit Index;;gewertet;11;0.041;ms
+fremdschluessel;mit Index;;gewertet;12;0.071;ms
+fremdschluessel;mit Index;;gewertet;13;0.049;ms
+fremdschluessel;mit Index;;gewertet;14;0.049;ms
+fremdschluessel;mit Index;;gewertet;15;0.049;ms
+fremdschluessel;mit Index;;gewertet;16;0.043;ms
+fremdschluessel;mit Index;;gewertet;17;0.04;ms
+fremdschluessel;mit Index;;gewertet;18;0.041;ms
+verbindungen;neue Verbindung;;aufwaermen;1;51.36479999998119;ms
+verbindungen;neue Verbindung;;aufwaermen;2;43.39199999999255;ms
+verbindungen;neue Verbindung;;aufwaermen;3;39.17599999997765;ms
+verbindungen;neue Verbindung;;aufwaermen;4;42.582600000023376;ms
+verbindungen;neue Verbindung;;aufwaermen;5;41.131999999983236;ms
+verbindungen;neue Verbindung;;aufwaermen;6;38.21619999996619;ms
+verbindungen;neue Verbindung;;aufwaermen;7;39.27869999996619;ms
+verbindungen;neue Verbindung;;aufwaermen;8;40.306199999991804;ms
+verbindungen;neue Verbindung;;aufwaermen;9;58.69139999995241;ms
+verbindungen;neue Verbindung;;aufwaermen;10;62.69140000001062;ms
+verbindungen;neue Verbindung;;gewertet;11;58.118599999987055;ms
+verbindungen;neue Verbindung;;gewertet;12;51.550800000026356;ms
+verbindungen;neue Verbindung;;gewertet;13;39.68070000002626;ms
+verbindungen;neue Verbindung;;gewertet;14;42.82610000000568;ms
+verbindungen;neue Verbindung;;gewertet;15;42.711899999994785;ms
+verbindungen;neue Verbindung;;gewertet;16;41.75039999996079;ms
+verbindungen;neue Verbindung;;gewertet;17;55.04290000000037;ms
+verbindungen;neue Verbindung;;gewertet;18;44.84440000000177;ms
+verbindungen;neue Verbindung;;gewertet;19;39.70150000002468;ms
+verbindungen;neue Verbindung;;gewertet;20;41.84480000002077;ms
+verbindungen;neue Verbindung;;gewertet;21;47.447999999974854;ms
+verbindungen;neue Verbindung;;gewertet;22;44.616700000013225;ms
+verbindungen;neue Verbindung;;gewertet;23;43.975900000019465;ms
+verbindungen;neue Verbindung;;gewertet;24;44.335599999991246;ms
+verbindungen;neue Verbindung;;gewertet;25;42.96970000001602;ms
+verbindungen;neue Verbindung;;gewertet;26;44.89609999995446;ms
+verbindungen;neue Verbindung;;gewertet;27;45.7151999999769;ms
+verbindungen;neue Verbindung;;gewertet;28;41.413200000009965;ms
+verbindungen;neue Verbindung;;gewertet;29;47.05869999999413;ms
+verbindungen;neue Verbindung;;gewertet;30;46.13540000002831;ms
+verbindungen;neue Verbindung;;gewertet;31;50.413300000014715;ms
+verbindungen;neue Verbindung;;gewertet;32;45.992299999983516;ms
+verbindungen;neue Verbindung;;gewertet;33;52.8859999999986;ms
+verbindungen;neue Verbindung;;gewertet;34;42.62050000001909;ms
+verbindungen;neue Verbindung;;gewertet;35;45.5348000000231;ms
+verbindungen;neue Verbindung;;gewertet;36;40.462200000009034;ms
+verbindungen;neue Verbindung;;gewertet;37;41.17739999998594;ms
+verbindungen;neue Verbindung;;gewertet;38;43.47019999998156;ms
+verbindungen;neue Verbindung;;gewertet;39;47.55339999997523;ms
+verbindungen;neue Verbindung;;gewertet;40;41.571100000001024;ms
+verbindungen;neue Verbindung;;gewertet;41;46.618900000001304;ms
+verbindungen;neue Verbindung;;gewertet;42;49.006800000031944;ms
+verbindungen;neue Verbindung;;gewertet;43;45.04699999996228;ms
+verbindungen;neue Verbindung;;gewertet;44;44.35499999998137;ms
+verbindungen;neue Verbindung;;gewertet;45;45.72320000000764;ms
+verbindungen;neue Verbindung;;gewertet;46;46.20450000005076;ms
+verbindungen;neue Verbindung;;gewertet;47;41.211499999975786;ms
+verbindungen;neue Verbindung;;gewertet;48;41.44329999998445;ms
+verbindungen;neue Verbindung;;gewertet;49;43.5675999999512;ms
+verbindungen;neue Verbindung;;gewertet;50;42.34399999998277;ms
+verbindungen;neue Verbindung;;gewertet;51;41.12129999999888;ms
+verbindungen;neue Verbindung;;gewertet;52;42.36109999998007;ms
+verbindungen;neue Verbindung;;gewertet;53;40.554100000008475;ms
+verbindungen;neue Verbindung;;gewertet;54;43.335399999981746;ms
+verbindungen;neue Verbindung;;gewertet;55;42.25119999999879;ms
+verbindungen;neue Verbindung;;gewertet;56;42.995299999951385;ms
+verbindungen;neue Verbindung;;gewertet;57;46.414999999979045;ms
+verbindungen;neue Verbindung;;gewertet;58;42.69529999996303;ms
+verbindungen;neue Verbindung;;gewertet;59;42.69010000000708;ms
+verbindungen;neue Verbindung;;gewertet;60;41.91690000001108;ms
+verbindungen;neue Verbindung;;gewertet;61;46.08340000000317;ms
+verbindungen;neue Verbindung;;gewertet;62;46.19120000000112;ms
+verbindungen;neue Verbindung;;gewertet;63;45.3015000000014;ms
+verbindungen;neue Verbindung;;gewertet;64;43.8633999999729;ms
+verbindungen;neue Verbindung;;gewertet;65;45.73019999999087;ms
+verbindungen;neue Verbindung;;gewertet;66;45.79720000002999;ms
+verbindungen;neue Verbindung;;gewertet;67;39.63880000001518;ms
+verbindungen;neue Verbindung;;gewertet;68;48.32760000001872;ms
+verbindungen;neue Verbindung;;gewertet;69;41.57300000003306;ms
+verbindungen;neue Verbindung;;gewertet;70;39.36210000002757;ms
+verbindungen;neue Verbindung;;gewertet;71;42.337100000004284;ms
+verbindungen;neue Verbindung;;gewertet;72;42.54920000000857;ms
+verbindungen;neue Verbindung;;gewertet;73;39.226699999999255;ms
+verbindungen;neue Verbindung;;gewertet;74;43.334900000016205;ms
+verbindungen;neue Verbindung;;gewertet;75;40.403399999951944;ms
+verbindungen;neue Verbindung;;gewertet;76;44.22039999999106;ms
+verbindungen;neue Verbindung;;gewertet;77;41.02090000000317;ms
+verbindungen;neue Verbindung;;gewertet;78;41.27540000004228;ms
+verbindungen;neue Verbindung;;gewertet;79;38.29489999997895;ms
+verbindungen;neue Verbindung;;gewertet;80;44.18989999999758;ms
+verbindungen;neue Verbindung;;gewertet;81;38.942700000014156;ms
+verbindungen;neue Verbindung;;gewertet;82;43.008900000015274;ms
+verbindungen;neue Verbindung;;gewertet;83;41.884799999999814;ms
+verbindungen;neue Verbindung;;gewertet;84;44.508399999991525;ms
+verbindungen;neue Verbindung;;gewertet;85;44.475900000019465;ms
+verbindungen;neue Verbindung;;gewertet;86;43.30859999998938;ms
+verbindungen;neue Verbindung;;gewertet;87;42.92469999997411;ms
+verbindungen;neue Verbindung;;gewertet;88;51.711699999985285;ms
+verbindungen;neue Verbindung;;gewertet;89;41.75409999996191;ms
+verbindungen;neue Verbindung;;gewertet;90;43.853799999982584;ms
+verbindungen;neue Verbindung;;gewertet;91;41.630100000009406;ms
+verbindungen;neue Verbindung;;gewertet;92;43.617499999993015;ms
+verbindungen;neue Verbindung;;gewertet;93;41.20350000000326;ms
+verbindungen;neue Verbindung;;gewertet;94;43.37859999999637;ms
+verbindungen;neue Verbindung;;gewertet;95;41.226100000028964;ms
+verbindungen;neue Verbindung;;gewertet;96;42.28150000004098;ms
+verbindungen;neue Verbindung;;gewertet;97;43.68929999996908;ms
+verbindungen;neue Verbindung;;gewertet;98;47.37669999996433;ms
+verbindungen;neue Verbindung;;gewertet;99;45.49640000000363;ms
+verbindungen;neue Verbindung;;gewertet;100;41.50250000000233;ms
+verbindungen;neue Verbindung;;gewertet;101;40.632999999972526;ms
+verbindungen;neue Verbindung;;gewertet;102;43.32530000002589;ms
+verbindungen;neue Verbindung;;gewertet;103;39.32749999995576;ms
+verbindungen;neue Verbindung;;gewertet;104;44.101399999985006;ms
+verbindungen;neue Verbindung;;gewertet;105;42.834600000001956;ms
+verbindungen;neue Verbindung;;gewertet;106;42.525599999993574;ms
+verbindungen;neue Verbindung;;gewertet;107;40.838199999998324;ms
+verbindungen;neue Verbindung;;gewertet;108;47.16359999997076;ms
+verbindungen;neue Verbindung;;gewertet;109;41.23579999996582;ms
+verbindungen;neue Verbindung;;gewertet;110;45.34519999998156;ms
+verbindungen;neue Verbindung;;gewertet;111;43.260499999974854;ms
+verbindungen;neue Verbindung;;gewertet;112;38.821200000005774;ms
+verbindungen;neue Verbindung;;gewertet;113;82.25829999998678;ms
+verbindungen;neue Verbindung;;gewertet;114;40.56440000003204;ms
+verbindungen;neue Verbindung;;gewertet;115;41.74790000001667;ms
+verbindungen;neue Verbindung;;gewertet;116;39.63189999997849;ms
+verbindungen;neue Verbindung;;gewertet;117;38.692900000023656;ms
+verbindungen;neue Verbindung;;gewertet;118;42.75269999995362;ms
+verbindungen;neue Verbindung;;gewertet;119;39.696699999971315;ms
+verbindungen;neue Verbindung;;gewertet;120;42.24560000002384;ms
+verbindungen;neue Verbindung;;gewertet;121;42.35470000002533;ms
+verbindungen;neue Verbindung;;gewertet;122;42.369699999981094;ms
+verbindungen;neue Verbindung;;gewertet;123;42.116900000022724;ms
+verbindungen;neue Verbindung;;gewertet;124;43.787899999995716;ms
+verbindungen;neue Verbindung;;gewertet;125;41.3864000000176;ms
+verbindungen;neue Verbindung;;gewertet;126;39.95569999999134;ms
+verbindungen;neue Verbindung;;gewertet;127;38.915299999993294;ms
+verbindungen;neue Verbindung;;gewertet;128;41.519500000053085;ms
+verbindungen;neue Verbindung;;gewertet;129;38.554999999993015;ms
+verbindungen;neue Verbindung;;gewertet;130;40.39449999999488;ms
+verbindungen;neue Verbindung;;gewertet;131;42.50720000005094;ms
+verbindungen;neue Verbindung;;gewertet;132;41.37630000000354;ms
+verbindungen;neue Verbindung;;gewertet;133;41.51640000002226;ms
+verbindungen;neue Verbindung;;gewertet;134;38.95819999999367;ms
+verbindungen;neue Verbindung;;gewertet;135;43.303699999989476;ms
+verbindungen;neue Verbindung;;gewertet;136;46.85990000003949;ms
+verbindungen;neue Verbindung;;gewertet;137;41.025699999998324;ms
+verbindungen;neue Verbindung;;gewertet;138;57.38279999996303;ms
+verbindungen;neue Verbindung;;gewertet;139;42.18440000002738;ms
+verbindungen;neue Verbindung;;gewertet;140;40.81000000005588;ms
+verbindungen;neue Verbindung;;gewertet;141;48.47239999996964;ms
+verbindungen;neue Verbindung;;gewertet;142;43.95370000001276;ms
+verbindungen;neue Verbindung;;gewertet;143;49.29300000000512;ms
+verbindungen;neue Verbindung;;gewertet;144;41.19209999998566;ms
+verbindungen;neue Verbindung;;gewertet;145;46.63840000005439;ms
+verbindungen;neue Verbindung;;gewertet;146;42.60949999996228;ms
+verbindungen;neue Verbindung;;gewertet;147;45.24820000003092;ms
+verbindungen;neue Verbindung;;gewertet;148;39.95789999997942;ms
+verbindungen;neue Verbindung;;gewertet;149;42.80969999998342;ms
+verbindungen;neue Verbindung;;gewertet;150;42.226000000024214;ms
+verbindungen;neue Verbindung;;gewertet;151;42.57829999999376;ms
+verbindungen;neue Verbindung;;gewertet;152;41.432199999981094;ms
+verbindungen;neue Verbindung;;gewertet;153;45.68780000001425;ms
+verbindungen;neue Verbindung;;gewertet;154;45.86840000003576;ms
+verbindungen;neue Verbindung;;gewertet;155;38.819599999987986;ms
+verbindungen;neue Verbindung;;gewertet;156;42.69939999998314;ms
+verbindungen;neue Verbindung;;gewertet;157;47.30139999999665;ms
+verbindungen;neue Verbindung;;gewertet;158;42.600600000005215;ms
+verbindungen;neue Verbindung;;gewertet;159;43.33220000000438;ms
+verbindungen;neue Verbindung;;gewertet;160;40.06280000001425;ms
+verbindungen;neue Verbindung;;gewertet;161;40.885099999955855;ms
+verbindungen;neue Verbindung;;gewertet;162;41.29729999997653;ms
+verbindungen;neue Verbindung;;gewertet;163;41.72750000003725;ms
+verbindungen;neue Verbindung;;gewertet;164;43.43630000000121;ms
+verbindungen;neue Verbindung;;gewertet;165;42.73159999999916;ms
+verbindungen;neue Verbindung;;gewertet;166;41.09119999996619;ms
+verbindungen;neue Verbindung;;gewertet;167;40.95530000003055;ms
+verbindungen;neue Verbindung;;gewertet;168;42.21610000001965;ms
+verbindungen;neue Verbindung;;gewertet;169;41.80670000001555;ms
+verbindungen;neue Verbindung;;gewertet;170;42.92459999996936;ms
+verbindungen;neue Verbindung;;gewertet;171;41.83199999999488;ms
+verbindungen;neue Verbindung;;gewertet;172;40.19790000002831;ms
+verbindungen;neue Verbindung;;gewertet;173;39.867999999958556;ms
+verbindungen;neue Verbindung;;gewertet;174;40.72880000004079;ms
+verbindungen;neue Verbindung;;gewertet;175;39.82819999998901;ms
+verbindungen;neue Verbindung;;gewertet;176;42.927900000009686;ms
+verbindungen;neue Verbindung;;gewertet;177;49.10580000001937;ms
+verbindungen;neue Verbindung;;gewertet;178;42.45250000001397;ms
+verbindungen;neue Verbindung;;gewertet;179;46.94030000001658;ms
+verbindungen;neue Verbindung;;gewertet;180;39.007099999987986;ms
+verbindungen;neue Verbindung;;gewertet;181;44.563300000038;ms
+verbindungen;neue Verbindung;;gewertet;182;39.85880000004545;ms
+verbindungen;neue Verbindung;;gewertet;183;49.62530000001425;ms
+verbindungen;neue Verbindung;;gewertet;184;40.432399999990594;ms
+verbindungen;neue Verbindung;;gewertet;185;43.91879999998491;ms
+verbindungen;neue Verbindung;;gewertet;186;42.76280000002589;ms
+verbindungen;neue Verbindung;;gewertet;187;51.98810000001686;ms
+verbindungen;neue Verbindung;;gewertet;188;44.21749999996973;ms
+verbindungen;neue Verbindung;;gewertet;189;43.77840000001015;ms
+verbindungen;neue Verbindung;;gewertet;190;41.47019999998156;ms
+verbindungen;neue Verbindung;;gewertet;191;43.33239999995567;ms
+verbindungen;neue Verbindung;;gewertet;192;46.43260000000009;ms
+verbindungen;neue Verbindung;;gewertet;193;38.506100000056904;ms
+verbindungen;neue Verbindung;;gewertet;194;45.834000000031665;ms
+verbindungen;neue Verbindung;;gewertet;195;45.760699999984354;ms
+verbindungen;neue Verbindung;;gewertet;196;41.84719999996014;ms
+verbindungen;neue Verbindung;;gewertet;197;39.5006000000285;ms
+verbindungen;neue Verbindung;;gewertet;198;43.072599999955855;ms
+verbindungen;neue Verbindung;;gewertet;199;42.40130000002682;ms
+verbindungen;neue Verbindung;;gewertet;200;39.84989999997197;ms
+verbindungen;neue Verbindung;;gewertet;201;39.31489999999758;ms
+verbindungen;neue Verbindung;;gewertet;202;42.61850000004051;ms
+verbindungen;neue Verbindung;;gewertet;203;41.18550000002142;ms
+verbindungen;neue Verbindung;;gewertet;204;38.804599999974016;ms
+verbindungen;neue Verbindung;;gewertet;205;42.05160000000615;ms
+verbindungen;neue Verbindung;;gewertet;206;42.6195000000298;ms
+verbindungen;neue Verbindung;;gewertet;207;40.25209999998333;ms
+verbindungen;neue Verbindung;;gewertet;208;41.714899999962654;ms
+verbindungen;neue Verbindung;;gewertet;209;40.62180000002263;ms
+verbindungen;neue Verbindung;;gewertet;210;42.56399999995483;ms
+verbindungen;bestehende Verbindung;;aufwaermen;1;0.3523999999742955;ms
+verbindungen;bestehende Verbindung;;aufwaermen;2;0.1190000000060536;ms
+verbindungen;bestehende Verbindung;;aufwaermen;3;0.08600000001024455;ms
+verbindungen;bestehende Verbindung;;aufwaermen;4;0.08039999997708946;ms
+verbindungen;bestehende Verbindung;;aufwaermen;5;0.0787999999593012;ms
+verbindungen;bestehende Verbindung;;aufwaermen;6;0.2430999999633059;ms
+verbindungen;bestehende Verbindung;;aufwaermen;7;0.16259999998146668;ms
+verbindungen;bestehende Verbindung;;aufwaermen;8;0.10269999998854473;ms
+verbindungen;bestehende Verbindung;;aufwaermen;9;0.12810000003082678;ms
+verbindungen;bestehende Verbindung;;aufwaermen;10;0.09360000002197921;ms
+verbindungen;bestehende Verbindung;;gewertet;11;0.08609999995678663;ms
+verbindungen;bestehende Verbindung;;gewertet;12;0.08379999996395782;ms
+verbindungen;bestehende Verbindung;;gewertet;13;0.08020000002579764;ms
+verbindungen;bestehende Verbindung;;gewertet;14;0.07850000000325963;ms
+verbindungen;bestehende Verbindung;;gewertet;15;0.0771999999997206;ms
+verbindungen;bestehende Verbindung;;gewertet;16;0.07860000000800937;ms
+verbindungen;bestehende Verbindung;;gewertet;17;0.07809999998426065;ms
+verbindungen;bestehende Verbindung;;gewertet;18;0.07829999999376014;ms
+verbindungen;bestehende Verbindung;;gewertet;19;0.08040000003529713;ms
+verbindungen;bestehende Verbindung;;gewertet;20;0.08439999999245629;ms
+verbindungen;bestehende Verbindung;;gewertet;21;0.0851000000257045;ms
+verbindungen;bestehende Verbindung;;gewertet;22;0.08079999999608845;ms
+verbindungen;bestehende Verbindung;;gewertet;23;0.12660000001778826;ms
+verbindungen;bestehende Verbindung;;gewertet;24;0.09360000002197921;ms
+verbindungen;bestehende Verbindung;;gewertet;25;0.09079999994719401;ms
+verbindungen;bestehende Verbindung;;gewertet;26;0.08789999998407438;ms
+verbindungen;bestehende Verbindung;;gewertet;27;0.08349999994970858;ms
+verbindungen;bestehende Verbindung;;gewertet;28;0.08309999998891726;ms
+verbindungen;bestehende Verbindung;;gewertet;29;0.08270000002812594;ms
+verbindungen;bestehende Verbindung;;gewertet;30;0.0806999999913387;ms
+verbindungen;bestehende Verbindung;;gewertet;31;0.08140000002458692;ms
+verbindungen;bestehende Verbindung;;gewertet;32;0.0834000000031665;ms
+verbindungen;bestehende Verbindung;;gewertet;33;0.08199999999487773;ms
+verbindungen;bestehende Verbindung;;gewertet;34;0.08269999996991828;ms
+verbindungen;bestehende Verbindung;;gewertet;35;0.11160000000381842;ms
+verbindungen;bestehende Verbindung;;gewertet;36;0.09589999995660037;ms
+verbindungen;bestehende Verbindung;;gewertet;37;0.08259999996516854;ms
+verbindungen;bestehende Verbindung;;gewertet;38;0.08199999999487773;ms
+verbindungen;bestehende Verbindung;;gewertet;39;0.0818000000435859;ms
+verbindungen;bestehende Verbindung;;gewertet;40;0.08249999996041879;ms
+verbindungen;bestehende Verbindung;;gewertet;41;0.08659999998053536;ms
+verbindungen;bestehende Verbindung;;gewertet;42;0.0841999999829568;ms
+verbindungen;bestehende Verbindung;;gewertet;43;0.08119999995687976;ms
+verbindungen;bestehende Verbindung;;gewertet;44;0.08060000004479662;ms
+verbindungen;bestehende Verbindung;;gewertet;45;0.08159999997587875;ms
+verbindungen;bestehende Verbindung;;gewertet;46;0.08190000004833564;ms
+verbindungen;bestehende Verbindung;;gewertet;47;0.07970000000204891;ms
+verbindungen;bestehende Verbindung;;gewertet;48;0.08159999997587875;ms
+verbindungen;bestehende Verbindung;;gewertet;49;0.0874999999650754;ms
+verbindungen;bestehende Verbindung;;gewertet;50;0.08190000004833564;ms
+verbindungen;bestehende Verbindung;;gewertet;51;0.0806999999913387;ms
+verbindungen;bestehende Verbindung;;gewertet;52;0.08230000000912696;ms
+verbindungen;bestehende Verbindung;;gewertet;53;0.1787999999942258;ms
+verbindungen;bestehende Verbindung;;gewertet;54;0.165099999983795;ms
+verbindungen;bestehende Verbindung;;gewertet;55;0.1516999999876134;ms
+verbindungen;bestehende Verbindung;;gewertet;56;0.12089999997988343;ms
+verbindungen;bestehende Verbindung;;gewertet;57;0.0938000000314787;ms
+verbindungen;bestehende Verbindung;;gewertet;58;0.07929999998304993;ms
+verbindungen;bestehende Verbindung;;gewertet;59;0.07600000000093132;ms
+verbindungen;bestehende Verbindung;;gewertet;60;0.07560000004014;ms
+verbindungen;bestehende Verbindung;;gewertet;61;0.07569999998668209;ms
+verbindungen;bestehende Verbindung;;gewertet;62;0.07530000002589077;ms
+verbindungen;bestehende Verbindung;;gewertet;63;0.07530000002589077;ms
+verbindungen;bestehende Verbindung;;gewertet;64;0.083199999993667;ms
+verbindungen;bestehende Verbindung;;gewertet;65;0.08000000001629815;ms
+verbindungen;bestehende Verbindung;;gewertet;66;0.09450000000651926;ms
+verbindungen;bestehende Verbindung;;gewertet;67;0.10190000000875443;ms
+verbindungen;bestehende Verbindung;;gewertet;68;0.08159999997587875;ms
+verbindungen;bestehende Verbindung;;gewertet;69;0.07809999998426065;ms
+verbindungen;bestehende Verbindung;;gewertet;70;0.12469999998575076;ms
+verbindungen;bestehende Verbindung;;gewertet;71;0.09710000001359731;ms
+verbindungen;bestehende Verbindung;;gewertet;72;0.06620000000111759;ms
+verbindungen;bestehende Verbindung;;gewertet;73;0.05790000001434237;ms
+verbindungen;bestehende Verbindung;;gewertet;74;0.07679999998072162;ms
+verbindungen;bestehende Verbindung;;gewertet;75;0.10289999999804422;ms
+verbindungen;bestehende Verbindung;;gewertet;76;0.06349999998928979;ms
+verbindungen;bestehende Verbindung;;gewertet;77;0.051500000001396984;ms
+verbindungen;bestehende Verbindung;;gewertet;78;0.050500000012107193;ms
+verbindungen;bestehende Verbindung;;gewertet;79;0.051299999991897494;ms
+verbindungen;bestehende Verbindung;;gewertet;80;0.07069999998202547;ms
+verbindungen;bestehende Verbindung;;gewertet;81;0.17980000004172325;ms
+verbindungen;bestehende Verbindung;;gewertet;82;0.06859999999869615;ms
+verbindungen;bestehende Verbindung;;gewertet;83;0.053299999970477074;ms
+verbindungen;bestehende Verbindung;;gewertet;84;0.05089999997289851;ms
+verbindungen;bestehende Verbindung;;gewertet;85;0.05079999996814877;ms
+verbindungen;bestehende Verbindung;;gewertet;86;0.05069999996339902;ms
+verbindungen;bestehende Verbindung;;gewertet;87;0.05040000000735745;ms
+verbindungen;bestehende Verbindung;;gewertet;88;0.05060000001685694;ms
+verbindungen;bestehende Verbindung;;gewertet;89;0.051099999982398;ms
+verbindungen;bestehende Verbindung;;gewertet;90;0.08230000000912696;ms
+verbindungen;bestehende Verbindung;;gewertet;91;0.11890000000130385;ms
+verbindungen;bestehende Verbindung;;gewertet;92;0.10440000001108274;ms
+verbindungen;bestehende Verbindung;;gewertet;93;0.08789999998407438;ms
+verbindungen;bestehende Verbindung;;gewertet;94;0.11770000000251457;ms
+verbindungen;bestehende Verbindung;;gewertet;95;0.10800000000745058;ms
+verbindungen;bestehende Verbindung;;gewertet;96;0.06799999997019768;ms
+verbindungen;bestehende Verbindung;;gewertet;97;0.051700000010896474;ms
+verbindungen;bestehende Verbindung;;gewertet;98;0.0503000000026077;ms
+verbindungen;bestehende Verbindung;;gewertet;99;0.04999999998835847;ms
+verbindungen;bestehende Verbindung;;gewertet;100;0.05019999999785796;ms
+verbindungen;bestehende Verbindung;;gewertet;101;0.05000000004656613;ms
+verbindungen;bestehende Verbindung;;gewertet;102;0.050500000012107193;ms
+verbindungen;bestehende Verbindung;;gewertet;103;0.0503000000026077;ms
+verbindungen;bestehende Verbindung;;gewertet;104;0.04989999998360872;ms
+verbindungen;bestehende Verbindung;;gewertet;105;0.04979999997885898;ms
+verbindungen;bestehende Verbindung;;gewertet;106;0.04989999998360872;ms
+verbindungen;bestehende Verbindung;;gewertet;107;0.05009999999310821;ms
+verbindungen;bestehende Verbindung;;gewertet;108;0.052299999981187284;ms
+verbindungen;bestehende Verbindung;;gewertet;109;0.05400000000372529;ms
+verbindungen;bestehende Verbindung;;gewertet;110;0.051500000001396984;ms
+verbindungen;bestehende Verbindung;;gewertet;111;0.051299999991897494;ms
+verbindungen;bestehende Verbindung;;gewertet;112;0.0503000000026077;ms
+verbindungen;bestehende Verbindung;;gewertet;113;0.05040000000735745;ms
+verbindungen;bestehende Verbindung;;gewertet;114;0.05100000003585592;ms
+verbindungen;bestehende Verbindung;;gewertet;115;0.051299999991897494;ms
+verbindungen;bestehende Verbindung;;gewertet;116;0.05119999998714775;ms
+verbindungen;bestehende Verbindung;;gewertet;117;0.05089999997289851;ms
+verbindungen;bestehende Verbindung;;gewertet;118;0.04940000001806766;ms
+verbindungen;bestehende Verbindung;;gewertet;119;0.049900000041816384;ms
+verbindungen;bestehende Verbindung;;gewertet;120;0.05119999998714775;ms
+verbindungen;bestehende Verbindung;;gewertet;121;0.05119999998714775;ms
+verbindungen;bestehende Verbindung;;gewertet;122;0.05089999997289851;ms
+verbindungen;bestehende Verbindung;;gewertet;123;0.051099999982398;ms
+verbindungen;bestehende Verbindung;;gewertet;124;0.05160000000614673;ms
+verbindungen;bestehende Verbindung;;gewertet;125;0.05440000002272427;ms
+verbindungen;bestehende Verbindung;;gewertet;126;0.04999999998835847;ms
+verbindungen;bestehende Verbindung;;gewertet;127;0.052900000009685755;ms
+verbindungen;bestehende Verbindung;;gewertet;128;0.04999999998835847;ms
+verbindungen;bestehende Verbindung;;gewertet;129;0.04959999996935949;ms
+verbindungen;bestehende Verbindung;;gewertet;130;0.04999999998835847;ms
+verbindungen;bestehende Verbindung;;gewertet;131;0.04989999998360872;ms
+verbindungen;bestehende Verbindung;;gewertet;132;0.04969999997410923;ms
+verbindungen;bestehende Verbindung;;gewertet;133;0.04959999996935949;ms
+verbindungen;bestehende Verbindung;;gewertet;134;0.04929999995511025;ms
+verbindungen;bestehende Verbindung;;gewertet;135;0.04960000002756715;ms
+verbindungen;bestehende Verbindung;;gewertet;136;0.04960000002756715;ms
+verbindungen;bestehende Verbindung;;gewertet;137;0.0503000000026077;ms
+verbindungen;bestehende Verbindung;;gewertet;138;0.04999999998835847;ms
+verbindungen;bestehende Verbindung;;gewertet;139;0.05019999999785796;ms
+verbindungen;bestehende Verbindung;;gewertet;140;0.04999999998835847;ms
+verbindungen;bestehende Verbindung;;gewertet;141;0.04979999997885898;ms
+verbindungen;bestehende Verbindung;;gewertet;142;0.052900000009685755;ms
+verbindungen;bestehende Verbindung;;gewertet;143;0.049900000041816384;ms
+verbindungen;bestehende Verbindung;;gewertet;144;0.04989999998360872;ms
+verbindungen;bestehende Verbindung;;gewertet;145;0.04999999998835847;ms
+verbindungen;bestehende Verbindung;;gewertet;146;0.04989999998360872;ms
+verbindungen;bestehende Verbindung;;gewertet;147;0.04969999997410923;ms
+verbindungen;bestehende Verbindung;;gewertet;148;0.04999999998835847;ms
+verbindungen;bestehende Verbindung;;gewertet;149;0.04989999998360872;ms
+verbindungen;bestehende Verbindung;;gewertet;150;0.04919999995036051;ms
+verbindungen;bestehende Verbindung;;gewertet;151;0.05040000000735745;ms
+verbindungen;bestehende Verbindung;;gewertet;152;0.04980000003706664;ms
+verbindungen;bestehende Verbindung;;gewertet;153;0.04930000001331791;ms
+verbindungen;bestehende Verbindung;;gewertet;154;0.04969999997410923;ms
+verbindungen;bestehende Verbindung;;gewertet;155;0.04979999997885898;ms
+verbindungen;bestehende Verbindung;;gewertet;156;0.04969999997410923;ms
+verbindungen;bestehende Verbindung;;gewertet;157;0.04959999996935949;ms
+verbindungen;bestehende Verbindung;;gewertet;158;0.05019999999785796;ms
+verbindungen;bestehende Verbindung;;gewertet;159;0.053300000028684735;ms
+verbindungen;bestehende Verbindung;;gewertet;160;0.05009999999310821;ms
+verbindungen;bestehende Verbindung;;gewertet;161;0.05009999999310821;ms
+verbindungen;bestehende Verbindung;;gewertet;162;0.05019999999785796;ms
+verbindungen;bestehende Verbindung;;gewertet;163;0.04969999997410923;ms
+verbindungen;bestehende Verbindung;;gewertet;164;0.04989999998360872;ms
+verbindungen;bestehende Verbindung;;gewertet;165;0.04999999998835847;ms
+verbindungen;bestehende Verbindung;;gewertet;166;0.049900000041816384;ms
+verbindungen;bestehende Verbindung;;gewertet;167;0.04980000003706664;ms
+verbindungen;bestehende Verbindung;;gewertet;168;0.05060000001685694;ms
+verbindungen;bestehende Verbindung;;gewertet;169;0.05019999999785796;ms
+verbindungen;bestehende Verbindung;;gewertet;170;0.04940000001806766;ms
+verbindungen;bestehende Verbindung;;gewertet;171;0.04960000002756715;ms
+verbindungen;bestehende Verbindung;;gewertet;172;0.05000000004656613;ms
+verbindungen;bestehende Verbindung;;gewertet;173;0.0495000000228174;ms
+verbindungen;bestehende Verbindung;;gewertet;174;0.05019999999785796;ms
+verbindungen;bestehende Verbindung;;gewertet;175;0.04979999997885898;ms
+verbindungen;bestehende Verbindung;;gewertet;176;0.050700000021606684;ms
+verbindungen;bestehende Verbindung;;gewertet;177;0.05200000002514571;ms
+verbindungen;bestehende Verbindung;;gewertet;178;0.05080000002635643;ms
+verbindungen;bestehende Verbindung;;gewertet;179;0.05080000002635643;ms
+verbindungen;bestehende Verbindung;;gewertet;180;0.04949999996460974;ms
+verbindungen;bestehende Verbindung;;gewertet;181;0.05009999999310821;ms
+verbindungen;bestehende Verbindung;;gewertet;182;0.050500000012107193;ms
+verbindungen;bestehende Verbindung;;gewertet;183;0.05009999999310821;ms
+verbindungen;bestehende Verbindung;;gewertet;184;0.054699999978765845;ms
+verbindungen;bestehende Verbindung;;gewertet;185;0.05099999997764826;ms
+verbindungen;bestehende Verbindung;;gewertet;186;0.04979999997885898;ms
+verbindungen;bestehende Verbindung;;gewertet;187;0.050500000012107193;ms
+verbindungen;bestehende Verbindung;;gewertet;188;0.05200000002514571;ms
+verbindungen;bestehende Verbindung;;gewertet;189;0.051100000040605664;ms
+verbindungen;bestehende Verbindung;;gewertet;190;0.05100000003585592;ms
+verbindungen;bestehende Verbindung;;gewertet;191;0.05060000001685694;ms
+verbindungen;bestehende Verbindung;;gewertet;192;0.051099999982398;ms
+verbindungen;bestehende Verbindung;;gewertet;193;0.053100000019185245;ms
+verbindungen;bestehende Verbindung;;gewertet;194;0.05040000000735745;ms
+verbindungen;bestehende Verbindung;;gewertet;195;0.04970000003231689;ms
+verbindungen;bestehende Verbindung;;gewertet;196;0.04979999997885898;ms
+verbindungen;bestehende Verbindung;;gewertet;197;0.04989999998360872;ms
+verbindungen;bestehende Verbindung;;gewertet;198;0.04989999998360872;ms
+verbindungen;bestehende Verbindung;;gewertet;199;0.05019999999785796;ms
+verbindungen;bestehende Verbindung;;gewertet;200;0.04970000003231689;ms
+verbindungen;bestehende Verbindung;;gewertet;201;0.05009999999310821;ms
+verbindungen;bestehende Verbindung;;gewertet;202;0.04980000003706664;ms
+verbindungen;bestehende Verbindung;;gewertet;203;0.05019999999785796;ms
+verbindungen;bestehende Verbindung;;gewertet;204;0.0495000000228174;ms
+verbindungen;bestehende Verbindung;;gewertet;205;0.04980000003706664;ms
+verbindungen;bestehende Verbindung;;gewertet;206;0.05119999998714775;ms
+verbindungen;bestehende Verbindung;;gewertet;207;0.04999999998835847;ms
+verbindungen;bestehende Verbindung;;gewertet;208;0.05089999997289851;ms
+verbindungen;bestehende Verbindung;;gewertet;209;0.05019999999785796;ms
+verbindungen;bestehende Verbindung;;gewertet;210;0.09919999999692664;ms

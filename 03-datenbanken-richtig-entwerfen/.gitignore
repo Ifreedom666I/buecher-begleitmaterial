@@ -1,0 +1,6 @@
+# Beim Benutzen des Pakets entstehend; nicht ins Repository
+vendor/
+node_modules/
+package/
+*.tgz
+ci-protokolle/

@@ -1,0 +1,20 @@
+Python 3.14.4, Windows
+ok   N1 6200 Byte werden 5 Stücke, jedes höchstens 1460 Byte
+ok   N2 in falscher Reihenfolge angekommen und nach Nummern wieder zusammengesetzt
+ok   N3 IP-Kopf 20 Byte, TCP-Kopf 20 Byte, Ethernet-Kopf 14 Byte
+ok   N4 bei 1500 Byte Nutzlast im Rahmen bleiben 1460 Byte für die Anwendung
+ok   N5 eine sehr kurze Nutzlast wird auf 46 Byte aufgefüllt
+ok   N6 00-00-5E-00-53-01 ist weltweit vergeben (Beispielbereich)
+ok   N7 02-00-5E-10-00-01 ist örtlich vergeben (wie eine zufällige WLAN-Adresse)
+ok   N8 unbekanntes Ziel: der Switch schickt an alle anderen Anschlüsse
+ok   N9 die Antwort geht nur noch an den einen Anschluss
+ok   N10 danach auch der Hinweg
+ok   N11 alle werden gefragt, genau das gesuchte Gerät antwortet
+ok   N12 5585 km Glasfaser: 27.9 ms je Richtung
+ok   N13 1500 Byte bei 100 Mbit/s: 0.12 ms Sendezeit
+ok   N14 100 Mbit/s sind höchstens 12,5 MB je Sekunde
+ok   N15 1 MB sind 1 000 000 Byte, 1 MiB sind 1 048 576 Byte
+ok   N16 2 GB bei 100 Mbit/s: mindestens 160 s
+ok   N17 drei Datagramme gesendet, drei einzelne empfangen
+ok   N18 Verbindungsaufbau: eigener Rechner 0.49 ms, example.com 28.7 ms
+0 Fehler

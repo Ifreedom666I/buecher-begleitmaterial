@@ -1,0 +1,57 @@
+% Auszug aus kapitel-02.tex (Buch „Datenbanken richtig entwerfen“, B.Eng. Arthur Hardy Kotsch),
+% Begleitpaket 1.1.0 vom 5.12.2026: nur die Listings, unverändert, in der Reihenfolge des Buchs.
+
+\begin{lstlisting}[language=SQL,caption={Anlegen und Füllen der Ausleihliste},label={lst:k02-anlegen},float=htb]
+CREATE TABLE ausleihliste (
+  mitglied  text,
+  anschrift text,
+  titel     text,
+  von       date
+);
+
+INSERT INTO ausleihliste VALUES
+  ('Ada Berg', 'Hauptstr. 3', 'Der Garten', '2026-10-01'),
+  ('Ben Roth', 'Am Markt 1',  'Der Garten', '2026-11-01');
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Zwei Fragen an die Liste},label={lst:k02-abfragen},float=htb]
+SELECT mitglied, titel, von FROM ausleihliste ORDER BY von;
+
+SELECT titel, count(*) AS ausleihen
+FROM ausleihliste
+GROUP BY titel;
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Mitglieder und Ausleihen getrennt},label={lst:k02-zwei},float=htb]
+CREATE TABLE mitglied (
+  name      text PRIMARY KEY,
+  anschrift text
+);
+CREATE TABLE ausleihe (
+  mitglied text,
+  titel    text,
+  von      date
+);
+
+INSERT INTO mitglied
+  SELECT DISTINCT mitglied, anschrift FROM ausleihliste;
+INSERT INTO ausleihe
+  SELECT mitglied, titel, von FROM ausleihliste;
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Mitglieder mit widersprüchlichen Anschriften},label={lst:k02-widerspruch},float=htb]
+SELECT mitglied
+FROM ausleihliste
+GROUP BY mitglied
+HAVING count(DISTINCT anschrift) > 1;
+-- Ada Berg
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Eine Sicht führt die alten Namen weiter},label={lst:k02-sicht},float=htb]
+ALTER TABLE ausleihliste RENAME TO liste_neu;
+ALTER TABLE liste_neu RENAME COLUMN titel TO werktitel;
+
+CREATE VIEW ausleihliste AS
+  SELECT mitglied, anschrift, werktitel AS titel, von
+  FROM liste_neu;
+\end{lstlisting}

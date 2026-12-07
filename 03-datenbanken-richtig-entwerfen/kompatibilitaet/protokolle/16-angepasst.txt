@@ -1,0 +1,572 @@
+Versionslauf vom 5.12.2026
+Server (PGBIN): PostgreSQL 16.16
+PGlite-Teile: Ersatz (harness/pglite-ersatz) gegen diesen Server
+Node.js v24.15.0, SQLite 3.51.3; Windows_NT 10.0.26300, x64
+Programme: angepasste Kopie (harness/anpassen.mjs); nur die betroffenen Programme.
+
+kapitel-05.mjs       Exitcode 2; 37 bestanden, 1 übersprungen, 2 ausgelassen
+kapitel-07.mjs       Exitcode 0; 58 bestanden, 0 übersprungen, 3 ausgelassen
+kapitel-09.mjs       Exitcode 0; 40 bestanden, 0 übersprungen, 1 ausgelassen
+kapitel-10.mjs       Exitcode 0; 44 bestanden, 0 übersprungen, 4 ausgelassen
+kapitel-11.mjs       Exitcode 0; 54 bestanden, 0 übersprungen
+zusammen             233 bestanden, 1 übersprungen
+
+==== kapitel-05.mjs (Exitcode 2) ====
+PostgreSQL 16.16, (PGlite), SQLite 3.51.3
+C1 bestanden: ISBN als Schlüssel weist den zweiten Band ab, Signatur trennt sie; Listing ausgeführt
+C2 bestanden: Beispiel 978-92-95055-12: Summe 126, Prüfziffer 4; UNIQUE prüft nicht
+C35 bestanden: ohne Formregel zwei Schreibweisen derselben ISBN; das gemeinsame Schema verlangt 13 Ziffern ab 978 oder 979
+C3 bestanden: natürlicher Schlüssel: Änderung abgewiesen, mit CASCADE nachgezogen
+   Nummern nach Abbruch und Fehler: 1, 4
+C4 bestanden: Identität: kein eigener Wert ohne Zusatz, Lücken nach Abbruch
+C38 bestanden: BY DEFAULT: Wert von Hand führt später zu doppeltem Schlüssel
+C39 bestanden: SQLite: NULL im Primärschlüssel möglich; mit NOT NULL, WITHOUT ROWID, STRICT nicht
+C5 bestanden: SQLite vergibt die höchste Nummer neu, mit AUTOINCREMENT nicht
+C6 bestanden: int endet bei 2147483647; 4 und 8 Byte; 1000 je Tag > 5000 Jahre
+C7 ausgelassen: uuidv7() und uuidv4() erst ab 18
+C8 ausgelassen: uuidv7() erst ab 18
+C9 bestanden: timestamptz: ein Zeitpunkt, Anzeige nach Sitzungszone
+C10 bestanden: timestamp verwirft den Versatz; SQLite rechnet nach UTC um
+C11 bestanden: Umstellung 28.3.2027: 1 Tag und 24 Stunden sind verschieden; Listing ausgeführt
+C40 bestanden: 02:30 fehlt im März und kommt im Oktober zweimal; 1 day je nach Sitzungszone 23 oder 24 h
+C12 bestanden: Frist als date; BETWEEN zählt Mitternacht des Folgetags mit
+C32 bestanden: CURRENT_DATE hängt an der Zeitzone der Sitzung
+   zehnmal 0,10: float8 0.9999999999999999, numeric 1.00
+C13 bestanden: Gleitkomma trifft Zehntel nicht, numeric und Cent schon
+   10,00 / 6: money $1.66, numeric gerundet 1.67
+C14 bestanden: numeric rundet die Mitte von null weg, float8 zur geraden Zahl
+   CHECK (betrag > 0) mit NaN und 2,50: Summe NaN, Maximum NaN
+C33 bestanden: NaN besteht betrag > 0 und macht die Summe zu NaN; mit <> NaN abgewiesen
+   gemeinsames Schema: eintritt infinity 23514, rueckgabe infinity 23514, erfasst -infinity 23514
+C34 bestanden: infinity besteht faellig >= von, -infinity steht vorn; das gemeinsame Schema weist beide ab
+C15 bestanden: Rest verteilt: 334 + 333 + 333 = 1000 Cent; gerundet nur 9,99; bei -1000 nur -999
+C16 bestanden: WHERE behält nur wahr; eine Zeile fällt aus beiden Hälften
+C17 bestanden: NOT IN mit NULL liefert nichts, NOT EXISTS das Mitglied 2
+C18 bestanden: CHECK und UNIQUE lassen NULL durch; NULL schlägt die Vorgabe
+C36 bestanden: UNIQUE (a, b) nimmt (1, NULL) zweimal; ISBN darf fehlen, Signatur nicht
+C19 bestanden: Zeichen sind nicht Bytes; als Zahl verliert 01067 die Null
+C20 bestanden: zerlegtes ü erst normalisiert gleich; IS NFC NORMALIZED weist es ab; passt nicht in varchar(6)
+C21 bestanden: SQLite NOCASE faltet nur die ASCII-Buchstaben
+C22 angepasst: ohne casefold() und pg_unicode_fast (ab 18)
+C22 bestanden: Index über lower(): Normalform bleibt; Kollation C lässt Ü groß
+C24 bestanden: ein Monat nach dem 31.3.: PostgreSQL 30.4., SQLite ohne floor 1.5.
+C25 bestanden: erst runden, dann addieren: 0,39; erst addieren: 0,38
+C26 bestanden: leerer Text ist nicht NULL; CHECK mit btrim, Tabulator bleibt
+C31 bestanden: SQLite: Index erbt die Sortierfolge der Spalte
+C27 bestanden: zusammengesetzter Schlüssel: zwei Rollen ja, dieselbe zweimal nein
+C23 bestanden: Lösung der Übung: sieben falsche Einfügungen scheitern
+PostgreSQL 16.16
+   ICU-Kollationsversion von de_wb: 153.14
+   "C": Mueller, Muffler, Muller, Mulz, Müller, Zander, muster, Özdemir
+   de_wb: Mueller, Muffler, Muller, Müller, Mulz, muster, Özdemir, Zander
+   de_tb: Mueller, Müller, Muffler, Muller, Mulz, muster, Özdemir, Zander
+C28 bestanden: Byte-Folge, Wörterbuch und Telefonbuch ordnen verschieden; Listing ausgeführt
+C29 bestanden: nichtdeterministische Kollation: Vergleich und UNIQUE ohne Groß
+   Plan mit C: Limit |   ->  Index Only Scan using gross_c on gross
+   Plan mit de_wb: Limit |   ->  Sort |         Sort Key: name COLLATE de_wb |         ->  Bitmap Heap Scan on gross |               ->  Bitmap Index Scan on gross_c
+C30 bestanden: ein Index dient nur Abfragen mit seiner Kollation
+C37 übersprungen: uuidv7() erst ab PostgreSQL 18
+
+==== kapitel-07.mjs (Exitcode 0) ====
+PostgreSQL 16.16,, SQLite 3.51.3
+E1 bestanden: Ausleihe ohne Mitglied scheitert an NOT NULL (23502), ebenso in SQLite; CHECK gilt auch für Vorgaben
+E2 bestanden: CHECK weist FALSE ab und lässt ein Ergebnis NULL durch (PostgreSQL und SQLite)
+E3 bestanden: eine Unterabfrage in CHECK wird schon beim Anlegen abgelehnt
+E4 bestanden: UNIQUE lässt mehrere NULL zu; mit NULLS NOT DISTINCT nur eines
+E5 angepasst: ohne NOT ENFORCED (ab 18)
+E5 bestanden: NOT ENFORCED prüft nicht; die Meldung eines CHECK nennt den Namen der Regel
+E6 bestanden: verwaiste Ausleihe scheitert (23503); SQLite prüft nur mit eingeschalteter Prüfung, node:sqlite schaltet sie ein
+E7 bestanden: ohne Angabe blockiert auch eine längst zurückgegebene Ausleihe das Löschen
+E8 bestanden: verworfen: SET NULL plus CHECK macht anonym; gewählt: Gebühr, Ausleihe, Mitglied nacheinander
+E9 angepasst: RESTRICT meldet vor 18 den Code 23503 statt 23001
+E9 bestanden: CASCADE löscht mit; aufgeschobenes NO ACTION prüft am Ende, RESTRICT sofort (23001)
+E10 bestanden: partieller eindeutiger Index: höchstens eine offene Ausleihe je Exemplar
+E11 bestanden: Ausschlussregel: ohne btree_gist nicht anlegbar; Überschneidung 23P01, Anschluss erlaubt
+E12 bestanden: nach einem Fehler ist die Transaktion abgebrochen; auch COMMIT rollt zurück
+E13 bestanden: Sicherungspunkt rettet die Transaktion; SQLite verwirft nur die fehlerhafte Anweisung
+E14 bestanden: der Trigger lehnt die sechste offene Ausleihe ab, eine zurückgegebene nimmt er an; mitglied_id = mitglied_id scheitert an der Identitätsspalte (428C9)
+E15 bestanden: Trigger: kein Altbestand, abschaltbar; nur für INSERT umgeht UPDATE R2, die gedruckte Fassung nicht
+E16 bestanden: dieselbe Mengenregel als Trigger in SQLite
+E17 ausgelassen: WITHOUT OVERLAPS erst ab 18 (nur der EXCLUDE-Teil lief)
+E18 ausgelassen: PERIOD-Fremdschlüssel erst ab 18
+E19 bestanden: Versionsspalte: die zweite Änderung mit altem Stand trifft 0 Zeilen
+E20 bestanden: doppelte Anfrage: eine Ausleihe, gleiche Antwort; nach Fehlschlag bleibt keine Kennung
+E21 ausgelassen: ON CONFLICT DO SELECT erst ab 19
+E22 bestanden: alle fünf ungültigen Einfügungen scheitern mit 23502, 23514, 23505, 23503, 23505
+E39 bestanden: CHECK (faellig = von + 28) gilt auch beim Ändern und verbietet jede Verlängerung
+E40 bestanden: Verweis über zwei Spalten: Präsenzexemplar nicht ausleihbar; mit Ausleihen nicht mehr umstellbar
+E41 bestanden: MATCH SIMPLE lässt (99, NULL) zu, MATCH FULL nicht; SQLite setzt MATCH FULL nicht durch
+E42 bestanden: UNIQUE (werk_id, mitglied_id) verbietet nur dieselbe Kombination
+E46 bestanden: R3 als Trigger beim Einfügen: falsche Frist abgewiesen, spätere Verlängerung erlaubt
+E47 bestanden: Aufgabe 2: alte UNIQUE-Regel muss entfallen; dann höchstens eine offene Vormerkung
+E48 bestanden: Aufgabe 3: das Schema enthält CHECK (bezahlt >= entstanden); unbezahlt (NULL) besteht, Zahlung vor Entstehung wird abgewiesen
+E56 bestanden: Teil 2 von buecherei.sql besteht wörtlich aus den Listings praesenz, trigger, frist, belegt
+   R1    zweite offene Ausleihe desselben Exemplars                 23505
+   R2    sechste offene Ausleihe eines Mitglieds                    23514
+   R2    sechs offene Ausleihen in einer Anweisung                  23514
+   R2    erledigte Ausleihe als sechste wieder öffnen               23514
+   R2    offene Ausleihe einem Mitglied mit fünf zuschreiben        23514
+   R3    Fälligkeit bei Beginn nicht 28 Tage danach                 23514
+   R4    Ausleihe eines Präsenzexemplars                            23503
+   R4    dieselbe mit praesenz = true                               23514
+   R4    verliehenes Exemplar zum Präsenzexemplar erklären          23503
+   R5    Vormerkung für ein Exemplar                                42703
+   S1    Ausleihe ohne Mitglied                                     23502
+   S1    Ausleihe für ein Mitglied, das es nicht gibt               23503
+   S2    Fälligkeit nachträglich vor den Beginn gelegt              23514
+   S2    Rückgabe vor dem Beginn                                    23514
+   S3    zweites Exemplar mit derselben Signatur                    23505
+   S4    Mitglied löschen, auf das eine Ausleihe verweist           23503
+   S5    überlappende erledigte Ausleihe nachtragen                 23P01
+   S5    Ausleihe am selben Tag in eine offene hinein               23P01
+   S5    Rückgabe nachträglich in die nächste Ausleihe verlegt      23P01
+   Typ   Mitglied mit einem Namen nur aus Leerzeichen               23514
+   Typ   Eintrittsdatum infinity                                    23514
+   Typ   Fälligkeit nachträglich auf infinity verlängert            23514
+   Typ   Vormerkung mit dem Zeitpunkt -infinity                     23514
+   Typ   Gebühr von 0,00 Euro                                       23514
+   Typ   Gebühr NaN                                                 23514
+   Typ   Zahlung vor der Entstehung der Gebühr                      23514
+   Typ   ISBN mit Bindestrichen                                     23514
+   Schl. zweite Vormerkung desselben Mitglieds für dasselbe Werk    23505
+   Schl. dieselbe Mitwirkung zweimal                                23505
+   Schl. dieselbe Person in zwei Rollen am selben Werk              angenommen
+   R1    nach der Rückgabe am selben Tag neu verleihen (gewollt)    angenommen
+   R2    erledigte Ausleihe bei fünf offenen nachtragen (gewollt)   angenommen
+   R3    Verlängerung nach Beginn (gewollt)                         angenommen
+E51 bestanden: Referenzschema ohne Erweiterung angelegt; 33 Versuche, jede Regel R1 bis R5 und S1 bis S5 abgewiesen, die gewollten Fälle angenommen
+E52 bestanden: Ausleihe am selben Tag belegt [von, von+1); zweite am selben Tag 23P01, Anschluss erlaubt; Rückgabe vor Beginn 23514 (mit = statt <= 22000); zweite offene: Teilindex zuerst 23505, sonst 23P01; ohne btree_gist
+E57 bestanden: Bereichsgrenzen: größte int-Nummer mit int8range ausleihbar und geschützt, mit int4range 22003; belegt am letzten darstellbaren Tag 22008
+E53 bestanden: ON UPDATE CASCADE: Exemplar mit erledigter Ausleihe wird Präsenzexemplar, mit offener nicht (23514); eine erledigte Präsenzausleihe lässt sich nachtragen
+E54 bestanden: R3 ab Stichtag: Import mit alter Frist angenommen, neue Ausleihe mit 21 Tagen abgewiesen
+E45 bestanden: SQLite: zweiter Schreiber erhält SQLITE_BUSY, Lesen bleibt möglich; Aufstieg wartet nicht
+E60 bestanden: session_replication_role = replica umgeht Trigger und Fremdschlüssel; DISABLE TRIGGER USER umgeht nur den eigenen Trigger
+E61 bestanden: der Trigger läuft mit den Rechten des Aufrufers: ohne UPDATE-Recht auf mitglied.name 42501
+Teil 2: Server 16.16, zwei Sitzungen
+E23 bestanden: ohne Regel: beide Sitzungen sehen "frei", beide tragen ein, 2 offene Ausleihen
+E24 bestanden: mit Index: die zweite Einfügung wartet und scheitert nach dem COMMIT mit 23505
+E25 bestanden: FOR UPDATE: die zweite Sitzung wartet und sieht danach die neue Ausleihe
+E58 bestanden: FOR UPDATE hält auch die Einfügung ohne Sperre auf (Fremdschlüssel), sie gelingt danach: 2 offene Ausleihen
+E26 bestanden: Löschen des Mitglieds wartet auf die neue Ausleihe und scheitert dann (23503)
+E27 bestanden: Ausschlussregel: zweite Sitzung wartet, dann 23P01
+E28 bestanden: READ COMMITTED: zweimal verlängert, gezählt wird 1 (verlorene Änderung)
+E29 bestanden: READ COMMITTED sieht den neuen Stand, REPEATABLE READ nicht; Ändern scheitert mit 40001
+E30 bestanden: Versionsspalte: die wartende Änderung prüft die Bedingung neu und trifft 0 Zeilen
+E31 bestanden: Trigger ohne Sperre: beide Sitzungen bestehen die Prüfung, 6 statt höchstens 5
+E32 bestanden: READ COMMITTED: mit Änderung wie mit bloßer Sperre der Mitgliedszeile wartet die zweite und wird abgelehnt (23514)
+E33 bestanden: bloße Sperre (FOR NO KEY UPDATE) unter REPEATABLE READ: wartet, zählt den alten Stand, 6 offene
+E49 bestanden: gedruckter Trigger ändert die Mitgliedszeile: unter REPEATABLE READ bricht die zweite mit 40001 ab
+E50 bestanden: gedruckter Trigger unter SERIALIZABLE: die zweite wartet und bricht mit 40001 ab, 5 offene
+E34 bestanden: SERIALIZABLE ohne Sperre: eine Sitzung bricht mit 40001 ab, 5 offene
+E35 bestanden: die wiederholte Transaktion sieht den neuen Stand und wird fachlich abgelehnt (23514)
+E36 bestanden: gekreuzte Reihenfolge: genau eine Sitzung bricht mit 40P01 ab
+E37 bestanden: gleiche Reihenfolge: die zweite Sitzung wartet nur, kein Abbruch
+E38 bestanden: gleichzeitig doppelte Anfrage: die zweite wartet und fügt nichts ein und liest die gespeicherte Nummer
+E59 bestanden: ON CONFLICT DO NOTHING unter REPEATABLE READ und SERIALIZABLE: die zweite bricht mit 40001 ab
+E43 bestanden: lock_timeout und NOWAIT melden 55P03; danach ist die Transaktion abgebrochen
+E44 bestanden: Wiederholschleife: zweiter Versuch zählt auf 2; Abbruch nach 3; 23505 wird nicht wiederholt
+   Stufe            R1     R2     R4     R4b    S5     S4
+   READ COMMITTED   23505  23514  23503  23503  23P01  23503 
+   REPEATABLE READ  23505  40001  40001  23503  23P01  40001 
+   SERIALIZABLE     40001  40001  40001  23503  23P01  40001 
+E55 bestanden: Referenzschema mit zwei Sitzungen: in jedem Wettlauf wartet die zweite und wird abgewiesen; kein Endzustand verletzt R1, R2, R4, S4 oder S5
+Wegwerf-Cluster gestoppt.
+
+==== kapitel-09.mjs (Exitcode 0) ====
+PostgreSQL 16.16, (PGlite), SQLite 3.51.3, Node 24.15.0
+G1 angepasst: ohne Buffers als Vorgabe (ab 18)
+G1 bestanden: Seq Scan mit Schätzung (cost, rows, width), Ist-Zeilen, Filter und Buffers
+   Seq Scan on ausleihe  (cost=0.00..1887.00 rows=20 width=24) (actual rows=20 loops=1)
+     Filter: (mitglied_id = 4711)
+     Rows Removed by Filter: 99980
+   Planning Time: 1.732 ms
+   Execution Time: 4.862 ms
+G2 bestanden: EXPLAIN löscht nichts, EXPLAIN ANALYZE DELETE löscht; ROLLBACK stellt wieder her
+G3 angepasst: ohne "Index Searches" (ab 18)
+G3 bestanden: innerer Knoten mit loops=3; Zeilen stehen je Durchlauf
+G4 bestanden: Schätzung vor ANALYZE 1, danach 89987, tatsächlich 90000 Zeilen
+G5 bestanden: mit Index auf (mitglied_id, von) wird der Index benutzt
+   Bitmap Heap Scan on ausleihe
+     Recheck Cond: (mitglied_id = 4711)
+     ->  Bitmap Index Scan on ausleihe_mitglied_von
+           Index Cond: (mitglied_id = 4711)
+G6 bestanden: ORDER BY von DESC LIMIT 5 ohne Sortierschritt (Index rückwärts)
+G7 bestanden: für fast alle Zeilen bleibt es beim Seq Scan trotz Index
+G8 ausgelassen: Skip Scan erst ab 18
+G9 bestanden: Teilindex nur, wenn die Bedingung der Abfrage seine Bedingung einschließt
+G40 bestanden: Teilindex: mit bekanntem Wert benutzbar, im allgemeinen Plan mit Parameter nicht
+G10 bestanden: lower(name) braucht einen eigenen Ausdrucksindex
+G11 bestanden: Index Only Scan nach VACUUM mit Heap Fetches: 0
+G12 bestanden: Fremdschlüssel gebuehr.ausleihe_id hat von selbst keinen Index
+G13 bestanden: UPDATE erzeugt eine neue Zeilenversion: ctid (0,1) -> (0,2)
+G14 bestanden: Größe in KiB: geladen 1384, nach UPDATE 2760, nach VACUUM 2760, nach weiterem UPDATE 2760
+G15 angepasst: ohne transaction_timeout (ab 17)
+G15 bestanden: Zeitgrenzen für offene Transaktionen sind in der Vorgabe abgeschaltet (0)
+G16 bestanden: pg_stat_user_indexes führt je Index einen Zähler idx_scan
+G17 bestanden: CREATE INDEX CONCURRENTLY läuft nicht in einem Transaktionsblock
+G35 bestanden: LIKE 'Mitglied 12%' grenzt im Index ein, LIKE '%12' nicht
+G36 bestanden: OR über zwei Spalten: zwei Indizes werden mit BitmapOr zusammengeführt
+G37 bestanden: Verbund: ein Mitglied -> Nested Loop, alle Mitglieder -> Hash Join
+G38 angepasst: ohne autovacuum_vacuum_max_threshold (ab 18)
+G38 bestanden: Vorgaben: Autovacuum ab 50 + 0,2 mal Zeilen (500000 Zeilen: 100050); Protokoll langsamer Anweisungen aus
+G30 bestanden: Fremdschlüssel ohne ganzen Index: ausleihe.exemplar_id, ausleihe.mitglied_id, exemplar.werk_id, gebuehr.ausleihe_id, vormerkung.mitglied_id, werk_person.person_id; ganzer Index zählt, Teilindex nicht
+G32 angepasst: EXPLAIN mit ausdrücklichem BUFFERS (Vorgabe erst ab 18)
+G31 bestanden: Aufgabe 2: Teilindex (mitglied_id, faellig) liefert ohne Sortierschritt
+G32 bestanden: Abschlussaufgabe: gleiches Ergebnis, 765 Seiten vorher, 157 nachher
+   Aggregate  (cost=157.85..157.86 rows=1 width=32) (actual rows=1 loops=1)
+     Buffers: shared hit=157
+     ->  Hash Join  (cost=74.59..157.84 rows=1 width=7) (actual rows=20 loops=1)
+           Hash Cond: (g.ausleihe_id = a.ausleihe_id)
+           Buffers: shared hit=157
+           ->  Index Scan using gebuehr_ausleihe_id_idx on gebuehr g  (cost=0.28..78.28 rows=2000 width=11) (actual rows=2000 loops=1)
+                 Buffers: shared hit=135
+           ->  Hash  (cost=74.07..74.07 rows=20 width=4) (actual rows=20 loops=1)
+                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                 Buffers: shared hit=22
+                 ->  Bitmap Heap Scan on ausleihe a  (cost=4.45..74.07 rows=20 width=4) (actual rows=20 loops=1)
+                       Recheck Cond: (mitglied_id = 4711)
+                       Heap Blocks: exact=20
+                       Buffers: shared hit=22
+                       ->  Bitmap Index Scan on ausleihe_mitglied_id_idx  (cost=0.00..4.44 rows=20 width=0) (actual rows=20 loops=1)
+                             Index Cond: (mitglied_id = 4711)
+                             Buffers: shared hit=2
+   Planning:
+     Buffers: shared hit=45
+   Planning Time: 0.852 ms
+   Execution Time: 0.382 ms
+G18 bestanden: SQLite: SCAN ausleihe / SEARCH ausleihe USING INDEX i (mitglied_id=?) / SEARCH ausleihe USING COVERING INDEX i (mitglied_id=?) / nur zweite Spalte: SCAN ausleihe
+G19 bestanden: SQLite: Teilindex wie oben; Fremdschlüssel ohne automatischen Index
+
+Teil 2: PostgreSQL 16.16; Intel(R) Core(TM) Ultra 7 155H, 22 logische Kerne, 63 GiB, Windows_NT 10.0.26300
+   shared_buffers = 128MB
+   work_mem = 4MB
+   max_parallel_workers_per_gather = 0, autovacuum = off (nur für die Messung)
+   server_version=16.16; shared_buffers=128MB; work_mem=4MB; maintenance_work_mem=64MB; effective_cache_size=4GB; random_page_cost=4; jit=on; fsync=on; synchronous_commit=on; full_page_writes=on; checkpoint_timeout=5min; max_wal_size=1GB; max_connections=20; autovacuum=off; max_parallel_workers_per_gather=0; server_encoding=UTF8
+   CPU-Last des Rechners vor den Messungen: 26 %; gewertete Läufe je Reihe: 15, Aufwärmläufe: 3
+   n=10000: Treffer 2; ohne Index 64 Seiten, Median 0.536 ms (Q1 0.416, Q3 0.577, min 0.354, max 0.881, n=15, Ausreißer 1)
+   n=10000: mit Index 4 Seiten, Median 0.021 ms (Q1 0.018, Q3 0.024, min 0.016, max 0.051, n=15, Ausreißer 2)
+   n=50000: Treffer 10; ohne Index 319 Seiten, Median 2.094 ms (Q1 1.962, Q3 2.502, min 1.785, max 3.427, n=15, Ausreißer 1)
+   n=50000: mit Index 12 Seiten, Median 0.027 ms (Q1 0.019, Q3 0.031, min 0.018, max 0.045, n=15, Ausreißer 0)
+   n=100000: Treffer 20; ohne Index 637 Seiten, Median 3.762 ms (Q1 3.708, Q3 3.836, min 3.611, max 4.135, n=15, Ausreißer 2)
+   n=100000: mit Index 22 Seiten, Median 0.030 ms (Q1 0.025, Q3 0.039, min 0.022, max 0.046, n=15, Ausreißer 0)
+   n=500000: Treffer 100; ohne Index 3185 Seiten, Median 19.265 ms (Q1 19.230, Q3 19.425, min 18.928, max 19.995, n=15, Ausreißer 2)
+   n=500000: mit Index 104 Seiten, Median 0.064 ms (Q1 0.061, Q3 0.068, min 0.057, max 0.182, n=15, Ausreißer 2)
+   n=1000000: Treffer 200; ohne Index 6370 Seiten, Median 39.615 ms (Q1 39.083, Q3 40.284, min 38.092, max 42.934, n=15, Ausreißer 1)
+   n=1000000: mit Index 204 Seiten, Median 0.111 ms (Q1 0.103, Q3 0.120, min 0.101, max 0.296, n=15, Ausreißer 3)
+   pgfplots ohne: (10000,0.536) (50000,2.094) (100000,3.762) (500000,19.265) (1000000,39.615)
+   pgfplots mit:  (10000,0.021) (50000,0.027) (100000,0.030) (500000,0.064) (1000000,0.111)
+G20 bestanden: ohne Index wächst die Zeit mit der Tabelle, mit Index kaum
+Plan vorher:
+Sort  (cost=9438.32..9438.57 rows=100 width=24) (actual time=20.174..20.178 rows=100 loops=1)
+  Sort Key: von DESC
+  Sort Method: quicksort  Memory: 29kB
+  Buffers: shared hit=3185
+  ->  Seq Scan on ausleihe  (cost=0.00..9435.00 rows=100 width=24) (actual time=0.169..20.153 rows=100 loops=1)
+        Filter: (mitglied_id = 4711)
+        Rows Removed by Filter: 499900
+        Buffers: shared hit=3185
+Planning:
+  Buffers: shared hit=34
+Planning Time: 1.229 ms
+Execution Time: 20.198 ms
+Plan nachher:
+Sort  (cost=353.41..353.66 rows=100 width=24) (actual time=0.142..0.145 rows=100 loops=1)
+  Sort Key: von DESC
+  Sort Method: quicksort  Memory: 29kB
+  Buffers: shared hit=100 read=4
+  ->  Bitmap Heap Scan on ausleihe  (cost=5.20..350.09 rows=100 width=24) (actual time=0.040..0.126 rows=100 loops=1)
+        Recheck Cond: (mitglied_id = 4711)
+        Heap Blocks: exact=100
+        Buffers: shared hit=100 read=4
+        ->  Bitmap Index Scan on ausleihe_mitglied_von  (cost=0.00..5.17 rows=100 width=0) (actual time=0.029..0.029 rows=100 loops=1)
+              Index Cond: (mitglied_id = 4711)
+              Buffers: shared read=4
+Planning:
+  Buffers: shared hit=52 read=1
+Planning Time: 2.059 ms
+Execution Time: 0.166 ms
+   Tabelle ausleihe: 25 MB, Index: 11 MB
+G21 bestanden: Pläne vor und nach dem Index: 3185 gegen 104 Seiten, Kosten 9435
+   (mitglied_id, von): 30 Seiten, 27 Zeilen, Median 0.048 ms (Q1 0.041, Q3 0.053, min 0.032, max 0.173, n=15, Ausreißer 2)
+   (von, mitglied_id) erzwungen: 393 Seiten, Median 1.702 ms (Q1 1.672, Q3 1.839, min 1.593, max 2.476, n=15, Ausreißer 1)
+   (von, mitglied_id) freie Wahl: 393 Seiten, Index Scan, Index Searches: nicht ausgewiesen, Median 1.915 ms (Q1 1.701, Q3 2.413, min 1.618, max 3.062, n=15, Ausreißer 0)
+G22 bestanden: gleiche Abfrage, andere Spaltenreihenfolge: ein Vielfaches an Seiten
+Plan nur mit eine_offene_ausleihe:
+Bitmap Heap Scan on ausleihe  (cost=59.41..3334.27 rows=2870 width=24) (actual time=0.039..0.190 rows=738 loops=1)
+  Recheck Cond: (rueckgabe IS NULL)
+  Filter: (faellig < '2026-12-04'::date)
+  Rows Removed by Filter: 2262
+  Heap Blocks: exact=20
+  Buffers: shared hit=30
+  ->  Bitmap Index Scan on eine_offene_ausleihe  (cost=0.00..58.70 rows=2883 width=0) (actual time=0.035..0.035 rows=3000 loops=1)
+        Buffers: shared hit=10
+Planning Time: 0.032 ms
+Execution Time: 0.219 ms
+   ohne passenden Index: 3185 S., Median 23.019 ms (Q1 22.803, Q3 23.184, min 22.030, max 23.637, n=15, Ausreißer 3)
+   ganzer Index (3576 KiB): 3185 S., Median 22.166 ms (Q1 22.029, Q3 22.721, min 21.310, max 24.235, n=15, Ausreißer 2)
+   Teilindex (40 KiB): 8 S., Median 0.073 ms (Q1 0.068, Q3 0.075, min 0.067, max 0.151, n=15, Ausreißer 2)
+   nur eine_offene_ausleihe: 30 S., Median 0.322 ms (Q1 0.276, Q3 0.405, min 0.218, max 0.791, n=15, Ausreißer 1); Treffer 738
+G23 bestanden: Teilindex nur über offene Ausleihen ist viel kleiner als der ganze Index
+   0 Indizes (0.0 MiB), 100000 Zeilen: Median 70 ms (Q1 68, Q3 72, min 60, max 87, n=15, Ausreißer 3)
+   1 Indizes (1.9 MiB), 100000 Zeilen: Median 240 ms (Q1 230, Q3 251, min 224, max 288, n=15, Ausreißer 1)
+   3 Indizes (3.8 MiB), 100000 Zeilen: Median 554 ms (Q1 545, Q3 571, min 492, max 600, n=15, Ausreißer 1)
+   5 Indizes (5.5 MiB), 100000 Zeilen: Median 860 ms (Q1 822, Q3 863, min 784, max 1275, n=15, Ausreißer 1)
+   Tabelle ziel: 5096 kB
+   pgfplots Einfügen: (0,70) (1,240) (3,554) (5,860)
+G24 bestanden: jeder weitere Index verteuert das Einfügen und belegt Platz
+   N=20: 21 Anweisungen Median 3.3 ms (Q1 2.9, Q3 3.6, min 1.8, max 4.1, n=15, Ausreißer 1)
+   N=20: eine Anweisung Median 0.31 ms (Q1 0.28, Q3 0.35, min 0.25, max 0.45, n=15, Ausreißer 0)
+   N=100: 101 Anweisungen Median 13.7 ms (Q1 11.7, Q3 14.9, min 11.2, max 17.8, n=15, Ausreißer 0)
+   N=100: eine Anweisung Median 0.50 ms (Q1 0.44, Q3 0.64, min 0.37, max 0.68, n=15, Ausreißer 0)
+   N=500: 501 Anweisungen Median 61.7 ms (Q1 58.9, Q3 64.6, min 52.0, max 68.0, n=15, Ausreißer 0)
+   N=500: eine Anweisung Median 0.97 ms (Q1 0.90, Q3 1.34, min 0.82, max 1.59, n=15, Ausreißer 0)
+   N=2000: 2001 Anweisungen Median 253.7 ms (Q1 246.1, Q3 259.2, min 230.5, max 283.2, n=15, Ausreißer 1)
+   N=2000: eine Anweisung Median 2.38 ms (Q1 2.28, Q3 2.56, min 2.25, max 2.88, n=15, Ausreißer 0)
+   pgfplots N+1: (20,3.3) (100,13.7) (500,61.7) (2000,253.7)
+   pgfplots eine: (20,0.3) (100,0.5) (500,1.0) (2000,2.4)
+G25 bestanden: N+1 Anweisungen dauern länger als eine, trotz Schlüsselsuche und lokaler Verbindung
+   10000 volle Zeilen: Median 24.58 ms (Q1 24.37, Q3 25.46, min 24.19, max 28.07, n=15, Ausreißer 2)
+   10 Zeilen mit 2 Spalten: Median 0.24 ms (Q1 0.19, Q3 0.26, min 0.15, max 0.44, n=15, Ausreißer 1)
+   OFFSET 0: 4 S., Median 0.017 ms (Q1 0.013, Q3 0.018, min 0.010, max 0.127, n=15, Ausreißer 3)
+   OFFSET 400000: 3643 S., Median 35.139 ms (Q1 34.754, Q3 36.386, min 33.560, max 38.787, n=15, Ausreißer 0)
+   ab Schlüssel: 4 S., Median 0.010 ms (Q1 0.009, Q3 0.011, min 0.009, max 0.021, n=15, Ausreißer 1)
+G26 bestanden: übersprungene Zeilen werden berechnet; Blättern ab Schlüssel nicht
+   DELETE eines unbenutzten Exemplars ohne Index: Median 22.631 ms (Q1 21.227, Q3 23.611, min 18.665, max 27.865, n=15, Ausreißer 1)
+   DELETE eines unbenutzten Exemplars mit Index: Median 0.034 ms (Q1 0.034, Q3 0.039, min 0.032, max 0.112, n=15, Ausreißer 3)
+   Trigger ohne Index (letzter Lauf, 27.865 ms): ausleihe_exemplar_id_fkey 27.809 ms
+G27 bestanden: die Fremdschlüsselprüfung durchsucht ohne Index die verweisende Tabelle; der Teilindex eine_offene_ausleihe hilft ihr nicht
+   mit offener Transaktion: tuples: 0 removed, 400000 remain, 300000 are dead but not yet removable
+   nach COMMIT: tuples: 300000 removed, 100000 remain, 0 are dead but not yet removable
+   Größe in MiB: 3.5 -> 6.9 -> 10.4 -> 13.8; nach VACUUM 13.8; nach weiterem UPDATE 13.8
+G28 bestanden: eine offene Momentaufnahme hält alle späteren toten Versionen fest
+   Read Committed, nur gelesen: tuples: 100000 removed, 174915 remain, 0 are dead but not yet removable
+   Read Committed, hat geschrieben: tuples: 0 removed, 287359 remain, 100000 are dead but not yet removable
+G41 bestanden: Read Committed: nur lesend offen hält nichts fest, nach einem Schreibzugriff schon
+   Änderung an a (ohne Index): 1000 Zeilen, davon HOT 1000; an b (mit Index): 1000, davon HOT 0
+G33 bestanden: ein Index auf der geänderten Spalte verhindert die HOT-Änderung
+   idx_scan: heiss_b = 0, heiss_pkey = 5
+G34 bestanden: pg_stat_user_indexes zeigt den nie benutzten Index mit 0 Zugriffen
+   je Abfrage, neue Verbindung: Median 44.991 ms (Q1 40.772, Q3 48.512, min 35.703, max 71.494, n=200, Ausreißer 6)
+   je Abfrage, bestehende Verbindung: Median 0.096 ms (Q1 0.073, Q3 0.140, min 0.057, max 0.357, n=200, Ausreißer 4)
+   max_connections = 20: 19 weitere angenommen, dann: sorry, too many clients already
+G29 bestanden: neue Verbindungen kosten Zeit; über der Grenze weist der Server ab
+   CPU-Last des Rechners vor den Messreihen: Median 23 %, höchstens 48 % (31 Reihen)
+G39 bestanden: pg_stat_statements fasst 200 Aufrufe mit verschiedenen Werten zu einer Zeile zusammen
+
+==== kapitel-10.mjs (Exitcode 0) ====
+PostgreSQL 16.16,, SQLite 3.51.3
+H1 bestanden: zwei Migrationen laufen in beiden Systemen und werden vermerkt
+H2 bestanden: zweiter Lauf wendet nichts an
+H3 bestanden: geänderte, schon angewandte Migration fällt an der Prüfsumme auf
+H4 bestanden: gescheiterte Migration: Spalte und Vermerk sind zurückgerollt
+H5 bestanden: IF NOT EXISTS prüft nur den Namen, nicht den Inhalt
+   Listing lst:k10-schritt ausgeführt
+H6 bestanden: neue Spalten ohne Vorgabewert: Tabelle wird nicht neu geschrieben
+H7 bestanden: feste Vorgabe: kein Neuschreiben; flüchtige Vorgabe: Neuschreiben
+   Ada Berg -> Ada | Berg
+   Jan van der Meer -> Jan van der | Meer
+   Luisa Maria Ortega Blanco -> Luisa Maria Ortega | Blanco
+   Sari -> Sari | null
+   Chen Wei -> Chen | Wei
+H8 bestanden: Zerlegung am letzten Leerzeichen liefert falsche Namensteile
+H9 bestanden: drei Fälle bleiben offen; "Chen Wei" rutscht trotz Filter durch
+H10 bestanden: NOT NULL auf dem Nachnamen scheitert an echten Namen
+H11 bestanden: Schleife über ID-Bereiche endet an der Lücke: 100 Zeilen fehlen
+H12 bestanden: Schleife über offene Zeilen füllt alle; ohne alt IS NOT NULL endlos
+   AccessShareLock          SELECT * FROM ausleihe
+   RowExclusiveLock         UPDATE ausleihe SET rueckgabe = NULL
+   AccessExclusiveLock      ALTER TABLE ausleihe ADD COLUMN notiz text
+   AccessExclusiveLock      ALTER TABLE ausleihe RENAME COLUMN von TO beginn
+   ShareLock                CREATE INDEX ON ausleihe (exemplar_id)
+   ShareRowExclusiveLock    ALTER TABLE ausleihe ADD CONSTRAINT fk_ex FOREIGN KEY (exemplar_id) REFERENCES exemplar NOT VALID
+   ShareRowExclusiveLock    ALTER TABLE ausleihe ADD CONSTRAINT fk_ex FOREIGN KEY (exemplar_id) REFERENCES exemplar NOT VALID
+   AccessExclusiveLock      ALTER TABLE ausleihe ADD CONSTRAINT c_von CHECK (von IS NOT NULL) NOT VALID
+   VALIDATE: ShareUpdateExclusiveLock
+H13 bestanden: Sperrstufen der Anweisungen aus pg_locks
+H14 bestanden: CREATE INDEX CONCURRENTLY läuft nicht in einer Transaktion
+H15 bestanden: gelöschte Spalte wieder angelegt: die Werte bleiben weg
+H16 bestanden: vor dem COMMIT lässt sich DROP COLUMN zurückrollen
+H17 bestanden: Altfehler: Regel scheitert sofort, mit NOT VALID gilt sie ab jetzt
+H18 bestanden: neue und geänderte Zeilen werden geprüft, auch fehlerhafte alte
+H19 bestanden: VALIDATE scheitert bis zur Bereinigung, danach ist die Regel gültig
+H20 ausgelassen: NOT NULL ... NOT VALID erst ab 18
+H45 bestanden: Fremdschlüssel NOT VALID: alte Zeile in anderer Spalte änderbar, neuer oder geänderter Schlüssel nicht
+H48 bestanden: ohne passenden Index liest jede Portion die gefüllten Zeilen mit; ein Teilindex über die offenen nicht
+H21 bestanden: gleicher Startwert, gleiche Anweisung: gleiche Testdaten
+H22 bestanden: eine Zeile verletzt CHECK: COPY lädt keine einzige Zeile
+H23 bestanden: HEADER MATCH lehnt vertauschte Spalten ab
+H24 ausgelassen: COPY ... ON_ERROR erst ab 17
+H25 ausgelassen: COPY ... ON_ERROR erst ab 17
+H46 ausgelassen: ON_ERROR set_null erst ab 19
+H47 bestanden: CSV: leeres Feld ist NULL, "" ist die leere Zeichenkette, beim Lesen wie beim Schreiben
+H26 bestanden: Formatversion: fremde Hauptversion abgelehnt; user_version in SQLite
+   frühere Fassung: eintritt 2017-01-01 neben mitglied_seit NULL angenommen; nur mitglied_seit angegeben: abgewiesen (Vorgabe 2026-12-05 gegen 2022-02-02)
+H40 bestanden: frühere Fassung: <> lässt Widerspruch mit NULL durch, Vorgabe CURRENT_DATE weist das neue Programm ab
+H27 bestanden: RENAME bräche das alte Programm; mit Trigger füllen beide Programme, ohne Angabe gilt der Tag
+   Einfügen: eintritt NULL 23502; mitglied_seit NULL 23502; beide NULL 23502; eintritt NULL, mitglied_seit Datum 23514; eintritt Datum, mitglied_seit NULL 23514
+H41 bestanden: ausdrückliches NULL 23502, NULL neben Datum und Widerspruch 23514, beim Einfügen und beim Ändern beider Spalten
+H28 bestanden: Änderungen wirken in beide Richtungen, Widersprüche werden abgewiesen
+H29 bestanden: Abschluss: Regeln übernommen (NOT NULL, endliches Datum), Vorgabe gesetzt, Trigger und alte Spalte entfernt
+   Listing lst:k10-timeout ausgeführt
+Teil 2: PostgreSQL 16.16 (Wegwerf-Cluster, zwei bis vier Sitzungen)
+   B wartet auf A, C wartet auf B
+H30 bestanden: wartendes ALTER TABLE hält auch ein späteres SELECT auf
+   ERROR:  canceling statement due to lock timeout
+H31 bestanden: lock_timeout bricht das ALTER ab, das SELECT läuft weiter
+   CONCURRENTLY hält: ShareUpdateExclusiveLock
+H32 bestanden: SHARE von CREATE INDEX hält Einfügen auf, CONCURRENTLY nicht
+   indisready: f
+H33 bestanden: gescheitertes CONCURRENTLY hinterlässt einen ungültigen Index
+   NOTICE:  relation "i_name" already exists, skipping
+H34 bestanden: IF NOT EXISTS überspringt ihn; erst löschen und neu bauen hilft
+H35 bestanden: neben offenem Lesen: CHECK NOT VALID wartet, Fremdschlüssel nicht
+H36 bestanden: Schreiben auf der Zieltabelle hält den neuen Fremdschlüssel auf
+H37 bestanden: VALIDATE läuft, während eine andere Sitzung schreibt
+   ERROR:  duplicate key value violates unique constraint "einmal_name"
+H42 bestanden: ungültiger Index nach Fehler im zweiten Durchlauf lehnt neue Dubletten weiter ab
+H43 bestanden: ohne Sperre scheitert der zweite Lauf; mit pg_advisory_lock wartet er und findet den Vermerk
+H44 bestanden: Neuschreiben ist nicht MVCC-sicher: die ältere Momentaufnahme sieht 0 statt 3 Zeilen
+   Rechner: Intel(R) Core(TM) Ultra 7 155H, 22 logische Kerne, 63 GiB, Windows_NT 10.0.26300
+   server_version=16.16; shared_buffers=128MB; work_mem=4MB; maintenance_work_mem=64MB; fsync=on; synchronous_commit=on; full_page_writes=on; wal_level=replica; max_wal_size=1GB; checkpoint_timeout=5min; autovacuum=on; jit=on
+   CPU-Last des Rechners vor den Messungen: 51 %
+   Messung: 1000000 Zeilen, je 3 Aufwärmläufe und 15 gewertete Läufe
+   ADD COLUMN, feste Vorgabe          Median 0.28 ms (Q1 0.26, Q3 0.43, min 0.23, max 0.47, n=15, Ausreißer 0)
+   ADD COLUMN, flüchtige Vorgabe      Median 1718.28 ms (Q1 1671.78, Q3 1741.67, min 1570.24, max 2076.87, n=15, Ausreißer 1)
+   ADD CHECK, sofort geprüft          Median 84.11 ms (Q1 81.45, Q3 86.24, min 75.84, max 89.26, n=15, Ausreißer 0)
+   ADD CHECK, NOT VALID               Median 0.20 ms (Q1 0.19, Q3 0.23, min 0.18, max 0.30, n=15, Ausreißer 1)
+   VALIDATE CONSTRAINT                Median 84.93 ms (Q1 81.91, Q3 87.69, min 79.77, max 96.09, n=15, Ausreißer 0)
+   SET NOT NULL ohne CHECK            Median 65.80 ms (Q1 63.90, Q3 68.00, min 59.68, max 74.77, n=15, Ausreißer 1)
+   SET NOT NULL mit gültigem CHECK    Median 0.15 ms (Q1 0.14, Q3 0.17, min 0.13, max 0.20, n=15, Ausreißer 0)
+H38 angepasst: ohne die Messung von NOT NULL ... NOT VALID (ab 18)
+H38 bestanden: Dauer unter Sperre: nur Katalog gegen Durchlauf aller Zeilen
+   Umfüllen in einer Anweisung:        Median 7915.09 ms (Q1 7085.65, Q3 8268.57, min 6911.13, max 8612.87, n=5, Ausreißer 0)
+   in 100 Portionen zu 10000, Summe: Median 3692.74 ms (Q1 3543.59, Q3 3976.39, min 3418.06, max 4249.32, n=5, Ausreißer 0)
+   je Durchgang Median der Portionen:   Median 36.53 ms (Q1 34.98, Q3 38.47, min 33.93, max 40.80, n=5, Ausreißer 0)
+   je Durchgang längste Portion:        Median 51.98 ms (Q1 51.35, Q3 58.90, min 45.88, max 77.75, n=5, Ausreißer 1)
+H39 bestanden: Portionen halten Zeilensperren viel kürzer als eine Anweisung
+   CPU-Last vor den Messreihen: Median 42 %, höchstens 51 % (13 Reihen)
+Wegwerf-Cluster gestoppt
+
+==== kapitel-11.mjs (Exitcode 0) ====
+PostgreSQL 16.16,, SQLite 3.51.3
+   PostgreSQL 19: permission denied for table mitglied
+   PostgreSQL 19: permission denied for table ausleihe
+   PostgreSQL 19: must be owner of table ausleihe
+   PostgreSQL 19: must be owner of table mitglied
+   PostgreSQL 19: permission denied for schema public
+   PostgreSQL 19: permission denied for table mitglied
+K1 bestanden: Listing Rechte: bib_programm löscht nur Vormerkungen und ändert das Schema nicht; es leiht aus, weil es UPDATE auf mitglied für den Trigger zu R2 hat, ohne dieses Recht nicht
+   PostgreSQL 19: permission denied for table mitglied
+   PostgreSQL 19: permission denied for table mitglied
+   PostgreSQL 19: permission denied for table ausleihe
+K2 bestanden: Spaltenrecht verbirgt die Anschrift; die Sicht liefert Zahlen ohne Zugriff auf ausleihe
+   PostgreSQL 19: permission denied for table standort
+   PostgreSQL 19: permission denied for table standort
+K3 bestanden: Vorgabe-Rechte gelten nur für Tabellen, die danach angelegt werden
+K4 bestanden: Zeilenschutz ohne Richtlinie: das Portal sieht keine Zeile
+K5 bestanden: mit Richtlinie sieht das Portal nur die Zeilen der eingestellten Mitgliedsnummer
+K6 bestanden: die Einstellung kann die Sitzung selbst ändern: kein Schutz gegen ein übernommenes Programm
+K7 bestanden: Eigentümer umgeht den Zeilenschutz, mit FORCE nicht; Superuser und BYPASSRLS immer
+K8 bestanden: Sicht ohne security_invoker zeigt 4 Zeilen, mit security_invoker 1
+K9 bestanden: drei Tabellen hängen an mitglied; die Auskunft zu Mitglied 1 sammelt alle
+   PostgreSQL 19: update or delete on table "ausleihe" violates foreign key constraint "gebuehr_ausleihe_id_fkey" on table "gebuehr"
+   PostgreSQL 19: update or delete on table "ausleihe" violates foreign key constraint "gebuehr_ausleihe_id_fkey" on table "gebuehr"
+K10 bestanden: Listing Frist: bezahlte Gebühr und erledigte Ausleihen weg, gezählt; offene Gebühr bleibt (ohne die Bedingung Fehler); zweiter Lauf ändert nichts
+   PostgreSQL 19: update or delete on table "mitglied" violates foreign key constraint "vormerkung_mitglied_id_fkey" on table "vormerkung"
+   PostgreSQL 19: update or delete on table "mitglied" violates foreign key constraint "ausleihe_mitglied_id_fkey" on table "ausleihe"
+   PostgreSQL 19: update or delete on table "mitglied" violates foreign key constraint "ausleihe_mitglied_id_fkey" on table "ausleihe"
+K34 bestanden: nach der Frist ist Mitglied 3 löschbar; offene Gebühr und offene Ausleihe verhindern es; kein Fremdschlüssel mit Kaskade oder SET NULL
+   PostgreSQL 19: duplicate key value violates unique constraint "mitglied_email_key"
+K11 bestanden: markierte Zeile bleibt lesbar und sperrt UNIQUE; Teilindex gilt nur für aktive Zeilen
+K12 bestanden: eine bekannte Ausleihe verrät die übrigen; md5 der Nummer ist durch Probieren umkehrbar; 4 von 4 Kombinationen sind einmalig
+K13 bestanden: 1000 erkennbar erfundene Testpersonen mit Adressen unter example.org
+   PostgreSQL 19: permission denied for table mitglied
+   PostgreSQL 19: permission denied for table ausleihe
+   PostgreSQL 19: permission denied for table vormerkung
+K27 bestanden: die Aushilfe erfasst Vormerkungen, liest aber weder Anschriften noch Ausleihen
+K28 bestanden: gleiche Zeilen, andere Zeitzone oder anderes Datumsformat: andere Prüfsumme
+K30 bestanden: mit set_config(…, true) fällt die Einstellung am Ende der Transaktion zurück, mit SET bleibt sie in der Sitzung
+   PostgreSQL 19: permission denied to set role "portal_m2"
+K35 bestanden: eigene Rolle je Mitglied: die Richtlinie über current_user lässt sich nicht durch eine Einstellung umlenken
+   PostgreSQL 19: permission denied for table ohne_wechsel
+K31 bestanden: ohne SET ROLE gehört die neue Tabelle dem Migrationskonto und erhält keine Vorgaberechte, mit SET ROLE gehört sie bib_besitzer
+K37 bestanden: zusammengesetzt: alle 3 Mitglieder samt Anschrift, als Parameter keines; eingeschleustes set_config stellt den Zeilenschutz auf Mitglied 2 um
+   PostgreSQL 19: cannot insert multiple commands into a prepared statement
+K38 bestanden: angehängtes DELETE: im einfachen Protokoll alle Vormerkungen gelöscht, im erweiterten Protokoll abgewiesen
+K39 bestanden: ORDER BY $1 läuft ohne Fehler und sortiert nicht; feste Liste für die Sortierspalte (Lösung Aufgabe 5)
+   PostgreSQL 19: Tabelle ausleihe; DROP TABLE werk ist nicht vorgesehen
+K40 bestanden: Listing dynamisch: Angriffstext zählt 0 statt 3 (Fassung mit ||); nicht vorgesehene Tabelle abgewiesen; %I und %L maskieren
+K36 bestanden: Löschkonto ohne Richtlinie: Lauf ohne Fehler, 0 Zeilen gelöscht; mit Richtlinie (Listing): 3 abgelaufene Ausleihen und die bezahlte Gebühr weg, offene bleiben
+   PostgreSQL 19: permission denied for table ausleihe
+K46 bestanden: Richtlinie ohne FOR gilt für alle Befehle: erst GRANT DELETE entscheidet, dann löscht das Programm
+   PostgreSQL 19: permission denied for table aenderung
+   PostgreSQL 19: permission denied for table aenderung
+   PostgreSQL 19: permission denied for function protokolliere
+   PostgreSQL 19: must be owner of table ausleihe
+   PostgreSQL 19: permission denied for table ausleihe
+K45 bestanden: Listing Protokoll: Rückgabe mit Anmeldung bib_programm festgehalten; Programm kann Protokoll nicht lesen, löschen, Funktion nicht rufen, Trigger nicht abschalten; TRUNCATE ohne Eintrag
+K50 bestanden: Funktion ohne Superuser als Eigentümer protokolliert weiter; nach DELETE steht die Mitgliedsnummer im Protokoll, bis dessen Einträge eigens gelöscht werden
+   PostgreSQL 19: permission denied for function intern
+K51 bestanden: neue Funktion: von jeder Rolle ausführbar, nach REVOKE ... FROM PUBLIC abgewiesen
+   PostgreSQL 19: duplicate key value violates unique constraint "t_pkey"
+K52 bestanden: zweite erlaubende Richtlinie öffnet die verborgene Zeile, einschränkende schließt sie; INSERT verrät den verborgenen Schlüssel; TRUNCATE leert trotz Zeilenschutz
+   PostgreSQL 19: insert or update on table "zusammen" violates foreign key constraint "zusammen_mandant_id_mitglied_id_fkey"
+   PostgreSQL 19: new row violates row-level security policy for table "zusammen"
+K53 bestanden: Mandant 1 legt mit einfachem Fremdschlüssel einen Verweis auf ein Mitglied von Mandant 2 an; der zusammengesetzte weist ihn ab
+K54 bestanden: LIKE mit Parameter: % liefert alle 3 Namen, maskiert keinen; maskierte gewöhnliche Eingabe findet weiterhin
+K14 bestanden: Dateikopie ohne WAL-Datei enthält 1 von 2 Zeilen, VACUUM INTO beide
+K15 bestanden: SQLite: gelöschter Text bleibt in der Datei bis VACUUM; mit secure_delete=ON nicht
+Server: PostgreSQL 16.16
+K29 bestanden: bestätigte Änderung erst nach dem Wechsel der WAL-Datei im Archiv (archive_timeout nicht gesetzt)
+K16 bestanden: Listing dump (pg_dump -Fc, createdb, pg_restore): 8 Tabellen mit gleicher Zeilenzahl und Prüfsumme
+K48 bestanden: nach entfernter CHECK-Regel und zurückgesetzter Sequenz bleiben Zeilenzahlen und Prüfsummen gleich; erst der Vergleich des Katalogs zeigt den Unterschied
+K17 bestanden: die 4 gelöschten Ausleihen sind zurück, das danach angelegte Mitglied fehlt
+   pg_restore: error: could not read from input file: end of file
+K18 bestanden: abgeschnittener Abzug: pg_restore -l läuft ohne Fehler, das Zurückspielen scheitert
+   warning: errors ignored on restore: 9
+K19 bestanden: Standard: halb gefüllte Datenbank; --single-transaction: nichts angelegt
+   pg_dump: error: query failed: ERROR:  query would be affected by row-level security policy for table "ausleihe"
+K20 bestanden: pg_dump bricht bei Zeilenschutz ab; mit --enable-row-security fehlt 1 von 2 Zeilen ohne Fehlermeldung
+K21 bestanden: ohne oder mit falschem Kennwort keine Anmeldung; DELETE wird abgewiesen
+   pg_verifybackup: error: checksum mismatch for file "PG_VERSION"
+K22 bestanden: pg_verifybackup nimmt die Basissicherung an und meldet eine veränderte Datei
+K23 bestanden: PITR bis zum Wiederherstellungspunkt: Stand mit dem neuen Mitglied, vor dem Löschen
+   ERROR:  role "bib_besitzer" does not exist
+K24 bestanden: ohne Rollen scheitert das Zurückspielen; nach pg_dumpall --globals-only gelingt es
+K25 bestanden: Mitglied 3 ist nach dem Rückspielen wieder da und wird anhand des Protokolls erneut gelöscht
+K26 bestanden: nach DELETE und CHECKPOINT findet SELECT nichts, die Tabellendatei enthält den Text noch
+   nach VACUUM in der Tabellendatei: erste Anordnung false, zweite true
+K33 bestanden: auch nach VACUUM können die Bytes in der Tabellendatei stehen; im WAL stehen sie weiterhin
+K32 bestanden: während pg_dump läuft, gehen Lesen und Schreiben weiter; ALTER TABLE läuft in lock_timeout
+Messung (Median aus 3 Läufen): Ausleihen; Datenbank MiB; Abzug MiB; pg_dump s; pg_restore s
+   10000; 10.5; 0.12; 0.31; 0.56
+   100000; 25.9; 0.63; 0.40; 3.73
+   1000000; 174.5; 5.76; 1.32; 54.72
+Spannweite der 3 Läufe: Ausleihen; pg_dump s von-bis; pg_restore s von-bis
+   10000; 0.28-0.39; 0.53-0.58
+   100000; 0.38-0.46; 3.69-3.91
+   1000000; 1.30-1.43; 54.45-59.63
+   Rechner: Windows, 22 logische Prozessoren, 63 GiB Arbeitsspeicher
+K49 bestanden: Standby (asynchron) erhält die Zeilen und danach ihr Löschen; Schreiben wird dort abgewiesen
+K44 angepasst: log_connections = on statt 'all' (Liste ab 18)
+   FATAL:  pg_hba.conf rejects connection for host "127.0.0.1", user "postgres", database "bib", no encryption
+K41 bestanden: pg_hba.conf nach Listing tls: mit TLS Anmeldung an bib, ohne TLS durch die reject-Zeile abgewiesen
+   prefer: t|TLSv1.3
+   require: t|TLSv1.3
+   verify-full, 127.0.0.1: Fehler: psql: error: connection to server at "127.0.0.1", port 57031 failed: server certificate for "localhost" (and 1 other name) does not match host name "127.0.0.1"
+   verify-full, localhost: t|TLSv1.3
+   verify-ca, 127.0.0.1: 1
+   verify-full, fremde Wurzel: Fehler: psql: error: connection to server at "127.0.0.1", port 57031 failed: SSL error: certificate verify failed
+   require, fremde Wurzel: Fehler: psql: error: connection to server at "127.0.0.1", port 57031 failed: SSL error: certificate verify failed
+K42 bestanden: prefer und require nehmen ein ungeprüftes Zertifikat; verify-full scheitert an falschem Namen und fremder Wurzel; require mit Wurzeldatei prüft wie verify-ca
+K43 bestanden: pgcrypto: Schlüssel steht im Serverprotokoll (log_statement = all); gleicher Klartext ergibt verschiedene Geheimtexte
+   bib_programm@bib LOG:  connection authenticated: identity="bib_programm" method=scram-sha-256 (pg_hba.conf:1)
+   bib_programm@bib LOG:  connection authorized: user=bib_programm database=bib application_name=psql SSL enabled (protocol=TLSv1.3, cipher=TLS_AES_256_G
+   bib_programm@bib LOG:  statement: UPDATE ausleihe SET rueckgabe = '2026-12-04' WHERE ausleihe_id = 3
+K44 bestanden: log_statement = mod: Anmeldung, TLS und UPDATE im Protokoll, SELECT nicht; Kennwort aus CREATE ROLE im Klartext im Protokoll
+K45 bestanden: am Server mit Anmeldung über TLS: das Änderungsprotokoll nennt bib_programm
+   password, ohne TLS: Kennwort lesbar, Anweisung lesbar, Ergebnis lesbar
+   scram-sha-256, ohne TLS: Kennwort nicht lesbar, Anweisung lesbar, Ergebnis lesbar
+   scram-sha-256, mit TLS: Kennwort nicht lesbar, Anweisung nicht lesbar, Ergebnis nicht lesbar
+K47 bestanden: Mithörer ohne TLS: password zeigt das Kennwort, scram-sha-256 nicht; Anweisung und Ergebnis in beiden Fällen lesbar; mit TLS nichts davon
+Alle Prüfungen bestanden, Server gestoppt.

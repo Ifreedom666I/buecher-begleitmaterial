@@ -1,0 +1,17 @@
+Python 3.14.4, Windows
+ok   U1 die drei privaten Bereiche und ihre Ränder
+ok   U2 100.64.0.0/10 reicht von 100.64.0.0 bis 100.127.255.255 und ist keiner der privaten Bereiche
+ok   U3 eine Portnummer hat 16 Bit, also Werte bis 65535
+ok   U4 zwei Geräte mit demselben Port bekommen außen verschiedene Ports (51000 und 40000)
+ok   U5 die Antwort findet über den Außenport zurück zum richtigen Gerät
+ok   U6 ohne Eintrag hat ein Paket von außen kein Ziel
+ok   U7 in dieser Fassung darf nur die angesprochene Gegenstelle antworten
+ok   U8 nach mehr als 120 Sekunden Stille ist der Eintrag abgelaufen
+ok   U9 eine Portfreigabe leitet auch Unbekannte an ein festes Gerät
+ok   U10 zweimal übersetzt, der Server sieht nur die Adresse des Anbieters, die Antwort findet zurück
+ok   U11 hinter dem Anbieter nützt die Freigabe zu Hause nichts: von außen endet es beim Anbieter
+ok   U12 wird die Absenderadresse getauscht, ändert sich die Prüfsumme des IPv4-Kopfs
+ok   U13 der Server sieht den Port der Weiterleitung, nicht den des Geräts
+ok   U14 die Antwort kommt trotzdem beim Gerät an
+info die für ausgehende Verbindungen benutzte IPv4-Adresse ist: privat
+0 Fehler

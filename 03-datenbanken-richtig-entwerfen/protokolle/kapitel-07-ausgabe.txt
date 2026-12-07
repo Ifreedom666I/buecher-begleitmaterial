@@ -1,0 +1,104 @@
+==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 61 bestanden, 0 übersprungen ====
+PostgreSQL 19.0, SQLite 3.51.3
+E1 bestanden: Ausleihe ohne Mitglied scheitert an NOT NULL (23502), ebenso in SQLite; CHECK gilt auch für Vorgaben
+E2 bestanden: CHECK weist FALSE ab und lässt ein Ergebnis NULL durch (PostgreSQL und SQLite)
+E3 bestanden: eine Unterabfrage in CHECK wird schon beim Anlegen abgelehnt
+E4 bestanden: UNIQUE lässt mehrere NULL zu; mit NULLS NOT DISTINCT nur eines
+E5 bestanden: NOT ENFORCED prüft nicht; die Meldung eines CHECK nennt den Namen der Regel
+E6 bestanden: verwaiste Ausleihe scheitert (23503); SQLite prüft nur mit eingeschalteter Prüfung, node:sqlite schaltet sie ein
+E7 bestanden: ohne Angabe blockiert auch eine längst zurückgegebene Ausleihe das Löschen
+E8 bestanden: verworfen: SET NULL plus CHECK macht anonym; gewählt: Gebühr, Ausleihe, Mitglied nacheinander
+E9 bestanden: CASCADE löscht mit; aufgeschobenes NO ACTION prüft am Ende, RESTRICT sofort (23001)
+E10 bestanden: partieller eindeutiger Index: höchstens eine offene Ausleihe je Exemplar
+E11 bestanden: Ausschlussregel: ohne btree_gist nicht anlegbar; Überschneidung 23P01, Anschluss erlaubt
+E12 bestanden: nach einem Fehler ist die Transaktion abgebrochen; auch COMMIT rollt zurück
+E13 bestanden: Sicherungspunkt rettet die Transaktion; SQLite verwirft nur die fehlerhafte Anweisung
+E14 bestanden: der Trigger lehnt die sechste offene Ausleihe ab, eine zurückgegebene nimmt er an; mitglied_id = mitglied_id scheitert an der Identitätsspalte (428C9)
+E15 bestanden: Trigger: kein Altbestand, abschaltbar; nur für INSERT umgeht UPDATE R2, die gedruckte Fassung nicht
+E16 bestanden: dieselbe Mengenregel als Trigger in SQLite
+   leerer Zeitraum: empty WITHOUT OVERLAPS value found in column "zeitraum" in relation "verleih"
+E17 bestanden: leere Zeiträume: EXCLUDE nimmt sie an, WITHOUT OVERLAPS nicht; Index ist GiST
+E18 bestanden: PERIOD-Fremdschlüssel: anschließende Zeilen decken ab; Lücke und Überstand 23503; kein CASCADE
+E19 bestanden: Versionsspalte: die zweite Änderung mit altem Stand trifft 0 Zeilen
+E20 bestanden: doppelte Anfrage: eine Ausleihe, gleiche Antwort; nach Fehlschlag bleibt keine Kennung
+E21 bestanden: PostgreSQL 19: ON CONFLICT DO SELECT liefert die vorhandene Zeile zurück
+E22 bestanden: alle fünf ungültigen Einfügungen scheitern mit 23502, 23514, 23505, 23503, 23505
+E39 bestanden: CHECK (faellig = von + 28) gilt auch beim Ändern und verbietet jede Verlängerung
+E40 bestanden: Verweis über zwei Spalten: Präsenzexemplar nicht ausleihbar; mit Ausleihen nicht mehr umstellbar
+E41 bestanden: MATCH SIMPLE lässt (99, NULL) zu, MATCH FULL nicht; SQLite setzt MATCH FULL nicht durch
+E42 bestanden: UNIQUE (werk_id, mitglied_id) verbietet nur dieselbe Kombination
+E46 bestanden: R3 als Trigger beim Einfügen: falsche Frist abgewiesen, spätere Verlängerung erlaubt
+E47 bestanden: Aufgabe 2: alte UNIQUE-Regel muss entfallen; dann höchstens eine offene Vormerkung
+E48 bestanden: Aufgabe 3: das Schema enthält CHECK (bezahlt >= entstanden); unbezahlt (NULL) besteht, Zahlung vor Entstehung wird abgewiesen
+E56 bestanden: Teil 2 von buecherei.sql besteht wörtlich aus den Listings praesenz, trigger, frist, belegt
+   R1    zweite offene Ausleihe desselben Exemplars                 23505
+   R2    sechste offene Ausleihe eines Mitglieds                    23514
+   R2    sechs offene Ausleihen in einer Anweisung                  23514
+   R2    erledigte Ausleihe als sechste wieder öffnen               23514
+   R2    offene Ausleihe einem Mitglied mit fünf zuschreiben        23514
+   R3    Fälligkeit bei Beginn nicht 28 Tage danach                 23514
+   R4    Ausleihe eines Präsenzexemplars                            23503
+   R4    dieselbe mit praesenz = true                               23514
+   R4    verliehenes Exemplar zum Präsenzexemplar erklären          23503
+   R5    Vormerkung für ein Exemplar                                42703
+   S1    Ausleihe ohne Mitglied                                     23502
+   S1    Ausleihe für ein Mitglied, das es nicht gibt               23503
+   S2    Fälligkeit nachträglich vor den Beginn gelegt              23514
+   S2    Rückgabe vor dem Beginn                                    23514
+   S3    zweites Exemplar mit derselben Signatur                    23505
+   S4    Mitglied löschen, auf das eine Ausleihe verweist           23503
+   S5    überlappende erledigte Ausleihe nachtragen                 23P01
+   S5    Ausleihe am selben Tag in eine offene hinein               23P01
+   S5    Rückgabe nachträglich in die nächste Ausleihe verlegt      23P01
+   Typ   Mitglied mit einem Namen nur aus Leerzeichen               23514
+   Typ   Eintrittsdatum infinity                                    23514
+   Typ   Fälligkeit nachträglich auf infinity verlängert            23514
+   Typ   Vormerkung mit dem Zeitpunkt -infinity                     23514
+   Typ   Gebühr von 0,00 Euro                                       23514
+   Typ   Gebühr NaN                                                 23514
+   Typ   Zahlung vor der Entstehung der Gebühr                      23514
+   Typ   ISBN mit Bindestrichen                                     23514
+   Schl. zweite Vormerkung desselben Mitglieds für dasselbe Werk    23505
+   Schl. dieselbe Mitwirkung zweimal                                23505
+   Schl. dieselbe Person in zwei Rollen am selben Werk              angenommen
+   R1    nach der Rückgabe am selben Tag neu verleihen (gewollt)    angenommen
+   R2    erledigte Ausleihe bei fünf offenen nachtragen (gewollt)   angenommen
+   R3    Verlängerung nach Beginn (gewollt)                         angenommen
+E51 bestanden: Referenzschema ohne Erweiterung angelegt; 33 Versuche, jede Regel R1 bis R5 und S1 bis S5 abgewiesen, die gewollten Fälle angenommen
+E52 bestanden: Ausleihe am selben Tag belegt [von, von+1); zweite am selben Tag 23P01, Anschluss erlaubt; Rückgabe vor Beginn 23514 (mit = statt <= 22000); zweite offene: Teilindex zuerst 23505, sonst 23P01; ohne btree_gist
+E57 bestanden: Bereichsgrenzen: größte int-Nummer mit int8range ausleihbar und geschützt, mit int4range 22003; belegt am letzten darstellbaren Tag 22008
+E53 bestanden: ON UPDATE CASCADE: Exemplar mit erledigter Ausleihe wird Präsenzexemplar, mit offener nicht (23514); eine erledigte Präsenzausleihe lässt sich nachtragen
+E54 bestanden: R3 ab Stichtag: Import mit alter Frist angenommen, neue Ausleihe mit 21 Tagen abgewiesen
+E45 bestanden: SQLite: zweiter Schreiber erhält SQLITE_BUSY, Lesen bleibt möglich; Aufstieg wartet nicht
+E60 bestanden: session_replication_role = replica umgeht Trigger und Fremdschlüssel; DISABLE TRIGGER USER umgeht nur den eigenen Trigger
+E61 bestanden: der Trigger läuft mit den Rechten des Aufrufers: ohne UPDATE-Recht auf mitglied.name 42501
+Teil 2: Server 19.0, zwei Sitzungen
+E23 bestanden: ohne Regel: beide Sitzungen sehen "frei", beide tragen ein, 2 offene Ausleihen
+E24 bestanden: mit Index: die zweite Einfügung wartet und scheitert nach dem COMMIT mit 23505
+E25 bestanden: FOR UPDATE: die zweite Sitzung wartet und sieht danach die neue Ausleihe
+E58 bestanden: FOR UPDATE hält auch die Einfügung ohne Sperre auf (Fremdschlüssel), sie gelingt danach: 2 offene Ausleihen
+E26 bestanden: Löschen des Mitglieds wartet auf die neue Ausleihe und scheitert dann (23503)
+E27 bestanden: Ausschlussregel: zweite Sitzung wartet, dann 23P01
+E28 bestanden: READ COMMITTED: zweimal verlängert, gezählt wird 1 (verlorene Änderung)
+E29 bestanden: READ COMMITTED sieht den neuen Stand, REPEATABLE READ nicht; Ändern scheitert mit 40001
+E30 bestanden: Versionsspalte: die wartende Änderung prüft die Bedingung neu und trifft 0 Zeilen
+E31 bestanden: Trigger ohne Sperre: beide Sitzungen bestehen die Prüfung, 6 statt höchstens 5
+E32 bestanden: READ COMMITTED: mit Änderung wie mit bloßer Sperre der Mitgliedszeile wartet die zweite und wird abgelehnt (23514)
+E33 bestanden: bloße Sperre (FOR NO KEY UPDATE) unter REPEATABLE READ: wartet, zählt den alten Stand, 6 offene
+E49 bestanden: gedruckter Trigger ändert die Mitgliedszeile: unter REPEATABLE READ bricht die zweite mit 40001 ab
+E50 bestanden: gedruckter Trigger unter SERIALIZABLE: die zweite wartet und bricht mit 40001 ab, 5 offene
+E34 bestanden: SERIALIZABLE ohne Sperre: eine Sitzung bricht mit 40001 ab, 5 offene
+E35 bestanden: die wiederholte Transaktion sieht den neuen Stand und wird fachlich abgelehnt (23514)
+E36 bestanden: gekreuzte Reihenfolge: genau eine Sitzung bricht mit 40P01 ab
+E37 bestanden: gleiche Reihenfolge: die zweite Sitzung wartet nur, kein Abbruch
+E38 bestanden: gleichzeitig doppelte Anfrage: die zweite wartet und fügt nichts ein und liest die gespeicherte Nummer
+E59 bestanden: ON CONFLICT DO NOTHING unter REPEATABLE READ und SERIALIZABLE: die zweite bricht mit 40001 ab
+E43 bestanden: lock_timeout und NOWAIT melden 55P03; danach ist die Transaktion abgebrochen
+E44 bestanden: Wiederholschleife: zweiter Versuch zählt auf 2; Abbruch nach 3; 23505 wird nicht wiederholt
+   Stufe            R1     R2     R4     R4b    S5     S4
+   READ COMMITTED   23505  23514  23503  23503  23P01  23503 
+   REPEATABLE READ  23505  40001  40001  23503  23P01  40001 
+   SERIALIZABLE     40001  40001  40001  23503  23P01  40001 
+E55 bestanden: Referenzschema mit zwei Sitzungen: in jedem Wettlauf wartet die zweite und wird abgewiesen; kein Endzustand verletzt R1, R2, R4, S4 oder S5
+Wegwerf-Cluster gestoppt.

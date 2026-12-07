@@ -1,0 +1,38 @@
+% Auszug aus kapitel-06.tex (Buch „Datenbanken richtig entwerfen“, B.Eng. Arthur Hardy Kotsch),
+% Begleitpaket 1.1.0 vom 5.12.2026: nur die Listings, unverändert, in der Reihenfolge des Buchs.
+
+\begin{lstlisting}[language=SQL,caption={Autoren in eine eigene Tabelle überführen (PostgreSQL)},label={lst:k06-1nf},float=htb]
+CREATE TABLE werk_autor (
+  werk_id int  NOT NULL,
+  autor   text NOT NULL,
+  PRIMARY KEY (werk_id, autor)
+);
+
+INSERT INTO werk_autor
+  SELECT werk_id, string_to_table(autoren, ', ')
+  FROM werk_liste;
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Beide Regeln der Beratung durchsetzen},label={lst:k06-beide},float=htb]
+CREATE TABLE fach (
+  beraterin text NOT NULL PRIMARY KEY,
+  gebiet    text NOT NULL,
+  UNIQUE (beraterin, gebiet)
+);
+CREATE TABLE beratung (
+  mitglied_id int  NOT NULL,
+  gebiet      text NOT NULL,
+  beraterin   text NOT NULL,
+  PRIMARY KEY (mitglied_id, gebiet),
+  FOREIGN KEY (beraterin, gebiet)
+    REFERENCES fach (beraterin, gebiet)
+);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Kontrollabfrage für den mitgeführten Zähler},label={lst:k06-zaehler},float=htb]
+SELECT w.werk_id
+FROM werk w
+WHERE w.exemplare IS DISTINCT FROM
+  (SELECT count(*) FROM exemplar e
+   WHERE e.werk_id = w.werk_id);
+\end{lstlisting}

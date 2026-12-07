@@ -1,0 +1,124 @@
+==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 54 bestanden, 0 übersprungen ====
+PostgreSQL 19.0, SQLite 3.51.3
+   PostgreSQL 19: permission denied for table mitglied
+   PostgreSQL 19: permission denied for table ausleihe
+   PostgreSQL 19: must be owner of table ausleihe
+   PostgreSQL 19: must be owner of table mitglied
+   PostgreSQL 19: permission denied for schema public
+   PostgreSQL 19: permission denied for table mitglied
+K1 bestanden: Listing Rechte: bib_programm löscht nur Vormerkungen und ändert das Schema nicht; es leiht aus, weil es UPDATE auf mitglied für den Trigger zu R2 hat, ohne dieses Recht nicht
+   PostgreSQL 19: permission denied for table mitglied
+   PostgreSQL 19: permission denied for table mitglied
+   PostgreSQL 19: permission denied for table ausleihe
+K2 bestanden: Spaltenrecht verbirgt die Anschrift; die Sicht liefert Zahlen ohne Zugriff auf ausleihe
+   PostgreSQL 19: permission denied for table standort
+   PostgreSQL 19: permission denied for table standort
+K3 bestanden: Vorgabe-Rechte gelten nur für Tabellen, die danach angelegt werden
+K4 bestanden: Zeilenschutz ohne Richtlinie: das Portal sieht keine Zeile
+K5 bestanden: mit Richtlinie sieht das Portal nur die Zeilen der eingestellten Mitgliedsnummer
+K6 bestanden: die Einstellung kann die Sitzung selbst ändern: kein Schutz gegen ein übernommenes Programm
+K7 bestanden: Eigentümer umgeht den Zeilenschutz, mit FORCE nicht; Superuser und BYPASSRLS immer
+K8 bestanden: Sicht ohne security_invoker zeigt 4 Zeilen, mit security_invoker 1
+K9 bestanden: drei Tabellen hängen an mitglied; die Auskunft zu Mitglied 1 sammelt alle
+   PostgreSQL 19: update or delete on table "ausleihe" violates foreign key constraint "gebuehr_ausleihe_id_fkey" on table "gebuehr"
+   PostgreSQL 19: update or delete on table "ausleihe" violates foreign key constraint "gebuehr_ausleihe_id_fkey" on table "gebuehr"
+K10 bestanden: Listing Frist: bezahlte Gebühr und erledigte Ausleihen weg, gezählt; offene Gebühr bleibt (ohne die Bedingung Fehler); zweiter Lauf ändert nichts
+   PostgreSQL 19: update or delete on table "mitglied" violates foreign key constraint "vormerkung_mitglied_id_fkey" on table "vormerkung"
+   PostgreSQL 19: update or delete on table "mitglied" violates foreign key constraint "ausleihe_mitglied_id_fkey" on table "ausleihe"
+   PostgreSQL 19: update or delete on table "mitglied" violates foreign key constraint "ausleihe_mitglied_id_fkey" on table "ausleihe"
+K34 bestanden: nach der Frist ist Mitglied 3 löschbar; offene Gebühr und offene Ausleihe verhindern es; kein Fremdschlüssel mit Kaskade oder SET NULL
+   PostgreSQL 19: duplicate key value violates unique constraint "mitglied_email_key"
+K11 bestanden: markierte Zeile bleibt lesbar und sperrt UNIQUE; Teilindex gilt nur für aktive Zeilen
+K12 bestanden: eine bekannte Ausleihe verrät die übrigen; md5 der Nummer ist durch Probieren umkehrbar; 4 von 4 Kombinationen sind einmalig
+K13 bestanden: 1000 erkennbar erfundene Testpersonen mit Adressen unter example.org
+   PostgreSQL 19: permission denied for table mitglied
+   PostgreSQL 19: permission denied for table ausleihe
+   PostgreSQL 19: permission denied for table vormerkung
+K27 bestanden: die Aushilfe erfasst Vormerkungen, liest aber weder Anschriften noch Ausleihen
+K28 bestanden: gleiche Zeilen, andere Zeitzone oder anderes Datumsformat: andere Prüfsumme
+K30 bestanden: mit set_config(…, true) fällt die Einstellung am Ende der Transaktion zurück, mit SET bleibt sie in der Sitzung
+   PostgreSQL 19: permission denied to set role "portal_m2"
+K35 bestanden: eigene Rolle je Mitglied: die Richtlinie über current_user lässt sich nicht durch eine Einstellung umlenken
+   PostgreSQL 19: permission denied for table ohne_wechsel
+K31 bestanden: ohne SET ROLE gehört die neue Tabelle dem Migrationskonto und erhält keine Vorgaberechte, mit SET ROLE gehört sie bib_besitzer
+K37 bestanden: zusammengesetzt: alle 3 Mitglieder samt Anschrift, als Parameter keines; eingeschleustes set_config stellt den Zeilenschutz auf Mitglied 2 um
+   PostgreSQL 19: cannot insert multiple commands into a prepared statement
+K38 bestanden: angehängtes DELETE: im einfachen Protokoll alle Vormerkungen gelöscht, im erweiterten Protokoll abgewiesen
+K39 bestanden: ORDER BY $1 läuft ohne Fehler und sortiert nicht; feste Liste für die Sortierspalte (Lösung Aufgabe 5)
+   PostgreSQL 19: Tabelle ausleihe; DROP TABLE werk ist nicht vorgesehen
+K40 bestanden: Listing dynamisch: Angriffstext zählt 0 statt 3 (Fassung mit ||); nicht vorgesehene Tabelle abgewiesen; %I und %L maskieren
+K36 bestanden: Löschkonto ohne Richtlinie: Lauf ohne Fehler, 0 Zeilen gelöscht; mit Richtlinie (Listing): 3 abgelaufene Ausleihen und die bezahlte Gebühr weg, offene bleiben
+   PostgreSQL 19: permission denied for table ausleihe
+K46 bestanden: Richtlinie ohne FOR gilt für alle Befehle: erst GRANT DELETE entscheidet, dann löscht das Programm
+   PostgreSQL 19: permission denied for table aenderung
+   PostgreSQL 19: permission denied for table aenderung
+   PostgreSQL 19: permission denied for function protokolliere
+   PostgreSQL 19: must be owner of table ausleihe
+   PostgreSQL 19: permission denied for table ausleihe
+K45 bestanden: Listing Protokoll: Rückgabe mit Anmeldung bib_programm festgehalten; Programm kann Protokoll nicht lesen, löschen, Funktion nicht rufen, Trigger nicht abschalten; TRUNCATE ohne Eintrag
+K50 bestanden: Funktion ohne Superuser als Eigentümer protokolliert weiter; nach DELETE steht die Mitgliedsnummer im Protokoll, bis dessen Einträge eigens gelöscht werden
+   PostgreSQL 19: permission denied for function intern
+K51 bestanden: neue Funktion: von jeder Rolle ausführbar, nach REVOKE ... FROM PUBLIC abgewiesen
+   PostgreSQL 19: duplicate key value violates unique constraint "t_pkey"
+K52 bestanden: zweite erlaubende Richtlinie öffnet die verborgene Zeile, einschränkende schließt sie; INSERT verrät den verborgenen Schlüssel; TRUNCATE leert trotz Zeilenschutz
+   PostgreSQL 19: insert or update on table "zusammen" violates foreign key constraint "zusammen_mandant_id_mitglied_id_fkey"
+   PostgreSQL 19: new row violates row-level security policy for table "zusammen"
+K53 bestanden: Mandant 1 legt mit einfachem Fremdschlüssel einen Verweis auf ein Mitglied von Mandant 2 an; der zusammengesetzte weist ihn ab
+K54 bestanden: LIKE mit Parameter: % liefert alle 3 Namen, maskiert keinen; maskierte gewöhnliche Eingabe findet weiterhin
+K14 bestanden: Dateikopie ohne WAL-Datei enthält 1 von 2 Zeilen, VACUUM INTO beide
+K15 bestanden: SQLite: gelöschter Text bleibt in der Datei bis VACUUM; mit secure_delete=ON nicht
+Server: PostgreSQL 19.0
+K29 bestanden: bestätigte Änderung erst nach dem Wechsel der WAL-Datei im Archiv (archive_timeout nicht gesetzt)
+K16 bestanden: Listing dump (pg_dump -Fc, createdb, pg_restore): 8 Tabellen mit gleicher Zeilenzahl und Prüfsumme
+K48 bestanden: nach entfernter CHECK-Regel und zurückgesetzter Sequenz bleiben Zeilenzahlen und Prüfsummen gleich; erst der Vergleich des Katalogs zeigt den Unterschied
+K17 bestanden: die 4 gelöschten Ausleihen sind zurück, das danach angelegte Mitglied fehlt
+   pg_restore: error: could not read from input file: end of file
+K18 bestanden: abgeschnittener Abzug: pg_restore -l läuft ohne Fehler, das Zurückspielen scheitert
+   warning: errors ignored on restore: 9
+K19 bestanden: Standard: halb gefüllte Datenbank; --single-transaction: nichts angelegt
+   pg_dump: error: query failed: ERROR:  query would be affected by row-level security policy for table "ausleihe"
+K20 bestanden: pg_dump bricht bei Zeilenschutz ab; mit --enable-row-security fehlt 1 von 2 Zeilen ohne Fehlermeldung
+K21 bestanden: ohne oder mit falschem Kennwort keine Anmeldung; DELETE wird abgewiesen
+   pg_verifybackup: error: checksum mismatch for file "PG_VERSION"
+K22 bestanden: pg_verifybackup nimmt die Basissicherung an und meldet eine veränderte Datei
+K23 bestanden: PITR bis zum Wiederherstellungspunkt: Stand mit dem neuen Mitglied, vor dem Löschen
+   ERROR:  role "bib_besitzer" does not exist
+K24 bestanden: ohne Rollen scheitert das Zurückspielen; nach pg_dumpall --globals-only gelingt es
+K25 bestanden: Mitglied 3 ist nach dem Rückspielen wieder da und wird anhand des Protokolls erneut gelöscht
+K26 bestanden: nach DELETE und CHECKPOINT findet SELECT nichts, die Tabellendatei enthält den Text noch
+   nach VACUUM in der Tabellendatei: erste Anordnung false, zweite true
+K33 bestanden: auch nach VACUUM können die Bytes in der Tabellendatei stehen; im WAL stehen sie weiterhin
+K32 bestanden: während pg_dump läuft, gehen Lesen und Schreiben weiter; ALTER TABLE läuft in lock_timeout
+Messung (Median aus 3 Läufen): Ausleihen; Datenbank MiB; Abzug MiB; pg_dump s; pg_restore s
+   10000; 10.7; 0.12; 0.46; 0.81
+   100000; 26.1; 0.63; 0.58; 5.10
+   1000000; 174.7; 5.76; 2.38; 86.08
+Spannweite der 3 Läufe: Ausleihen; pg_dump s von-bis; pg_restore s von-bis
+   10000; 0.45-0.66; 0.79-0.83
+   100000; 0.57-0.70; 5.05-5.21
+   1000000; 1.64-2.66; 55.73-114.33
+   Rechner: Windows, 22 logische Prozessoren, 63 GiB Arbeitsspeicher
+K49 bestanden: Standby (asynchron) erhält die Zeilen und danach ihr Löschen; Schreiben wird dort abgewiesen
+   FATAL:  pg_hba.conf rejects connection for host "127.0.0.1", user "postgres", database "bib", no encryption
+K41 bestanden: pg_hba.conf nach Listing tls: mit TLS Anmeldung an bib, ohne TLS durch die reject-Zeile abgewiesen
+   prefer: t|TLSv1.3
+   require: t|TLSv1.3
+   verify-full, 127.0.0.1: Fehler: psql: error: connection to server at "127.0.0.1", port 54411 failed: server certificate for "localhost" (and 1 other name) does not match host name "127.0.0.1"
+   verify-full, localhost: t|TLSv1.3
+   verify-ca, 127.0.0.1: 1
+   verify-full, fremde Wurzel: Fehler: psql: error: connection to server at "127.0.0.1", port 54411 failed: SSL error: certificate verify failed
+   require, fremde Wurzel: Fehler: psql: error: connection to server at "127.0.0.1", port 54411 failed: SSL error: certificate verify failed
+K42 bestanden: prefer und require nehmen ein ungeprüftes Zertifikat; verify-full scheitert an falschem Namen und fremder Wurzel; require mit Wurzeldatei prüft wie verify-ca
+K43 bestanden: pgcrypto: Schlüssel steht im Serverprotokoll (log_statement = all); gleicher Klartext ergibt verschiedene Geheimtexte
+   bib_programm@bib LOG:  connection authenticated: identity="bib_programm" method=scram-sha-256 (pg_hba.conf:1)
+   bib_programm@bib LOG:  connection authorized: user=bib_programm database=bib application_name=psql SSL enabled (protocol=TLSv1.3, cipher=TLS_AES_256_G
+   bib_programm@bib LOG:  connection ready: setup total=112.993 ms, fork=42.892 ms, authentication=8.973 ms
+   bib_programm@bib LOG:  statement: UPDATE ausleihe SET rueckgabe = '2026-12-04' WHERE ausleihe_id = 3
+K44 bestanden: log_statement = mod: Anmeldung, TLS und UPDATE im Protokoll, SELECT nicht; Kennwort aus CREATE ROLE im Klartext im Protokoll
+K45 bestanden: am Server mit Anmeldung über TLS: das Änderungsprotokoll nennt bib_programm
+   password, ohne TLS: Kennwort lesbar, Anweisung lesbar, Ergebnis lesbar
+   scram-sha-256, ohne TLS: Kennwort nicht lesbar, Anweisung lesbar, Ergebnis lesbar
+   scram-sha-256, mit TLS: Kennwort nicht lesbar, Anweisung nicht lesbar, Ergebnis nicht lesbar
+K47 bestanden: Mithörer ohne TLS: password zeigt das Kennwort, scram-sha-256 nicht; Anweisung und Ergebnis in beiden Fällen lesbar; mit TLS nichts davon
+Alle Prüfungen bestanden, Server gestoppt.

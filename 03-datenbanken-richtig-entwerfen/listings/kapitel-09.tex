@@ -1,0 +1,42 @@
+% Auszug aus kapitel-09.tex (Buch „Datenbanken richtig entwerfen“, B.Eng. Arthur Hardy Kotsch),
+% Begleitpaket 1.1.0 vom 5.12.2026: nur die Listings, unverändert, in der Reihenfolge des Buchs.
+
+\begin{lstlisting}[language=SQL,caption={EXPLAIN ANALYZE ohne bleibende Folgen},label={lst:k09-rollback},float=htb]
+BEGIN;
+EXPLAIN (ANALYZE, BUFFERS)
+DELETE FROM gebuehr WHERE bezahlt IS NOT NULL;
+ROLLBACK;
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Plan ohne passenden Index (PostgreSQL 19.0, gekürzt; Puffer ohne Option erst ab Version~18)},label={lst:k09-plan},float=htb]
+Sort  (cost=9438.32..9438.57 rows=100)
+      (actual time=20.657..20.663 rows=100.00 loops=1)
+  Sort Key: von DESC
+  ->  Seq Scan on ausleihe  (cost=0.00..9435.00 rows=100)
+        (actual time=0.137..20.620 rows=100.00 loops=1)
+        Filter: (mitglied_id = 4711)
+        Rows Removed by Filter: 499900
+        Buffers: shared hit=3185
+Execution Time: 20.687 ms
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Teilindex für die Mahnliste},label={lst:k09-teil},float=htb]
+CREATE INDEX offen_faellig ON ausleihe (faellig)
+  WHERE rueckgabe IS NULL;
+
+SELECT * FROM ausleihe
+WHERE rueckgabe IS NULL AND faellig < DATE '2026-12-04';
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Fremdschlüssel ohne passenden vollständigen Index},label={lst:k09-fk},float=htb]
+SELECT c.conrelid::regclass AS tabelle, a.attname AS spalte
+FROM pg_constraint c
+JOIN pg_attribute a ON a.attrelid = c.conrelid
+  AND a.attnum = c.conkey[1]
+WHERE c.contype = 'f' AND NOT EXISTS (
+  SELECT 1 FROM pg_index i
+  WHERE i.indrelid = c.conrelid
+    AND i.indkey[0] = c.conkey[1]
+    AND i.indpred IS NULL AND i.indisvalid)
+ORDER BY 1, 2;
+\end{lstlisting}

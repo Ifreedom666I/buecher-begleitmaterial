@@ -1,0 +1,64 @@
+% Auszug aus kapitel-10.tex (Buch „Datenbanken richtig entwerfen“, B.Eng. Arthur Hardy Kotsch),
+% Begleitpaket 1.1.0 vom 5.12.2026: nur die Listings, unverändert, in der Reihenfolge des Buchs.
+
+\begin{lstlisting}[language=SQL,caption={Eine Migration mit ihrem Vermerk},label={lst:k10-schritt},float=htb]
+BEGIN;
+ALTER TABLE mitglied
+  ADD COLUMN vorname text, ADD COLUMN nachname text;
+INSERT INTO schema_version
+  VALUES (3, '5f0c...');  -- Prüfsumme der Datei, hier gekürzt
+COMMIT;
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Eine Portion, wiederholt bis zu 0 geänderten Zeilen},label={lst:k10-portion},float=htb]
+UPDATE posten SET neu = alt
+WHERE id IN (SELECT id FROM posten
+             WHERE neu IS NULL AND alt IS NOT NULL
+             ORDER BY id LIMIT 50);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Eine Änderung, die lieber scheitert, als einen Stau auszulösen},label={lst:k10-timeout},float=htb]
+SET lock_timeout = '2s';
+ALTER TABLE mitglied ADD COLUMN anrede_name text;
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Eine Regel in zwei Schritten, jeder eigens festgeschrieben},label={lst:k10-notvalid},float=htb]
+ALTER TABLE ausleihe ADD CONSTRAINT c_rueck
+  CHECK (rueckgabe IS NULL OR rueckgabe >= von) NOT VALID;
+-- Altfehler suchen und klären
+ALTER TABLE ausleihe VALIDATE CONSTRAINT c_rueck;
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Übergangsphase: neue Spalte, Vorgabe im Trigger, alte Spalte führt},label={lst:k10-trigger},float=htb]
+ALTER TABLE mitglied ADD COLUMN mitglied_seit date;
+ALTER TABLE mitglied
+  ALTER COLUMN eintritt      SET DEFAULT 'infinity',
+  ALTER COLUMN mitglied_seit SET DEFAULT 'infinity';
+CREATE FUNCTION gleiches_datum() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF TG_OP = 'INSERT' THEN
+    IF NEW.eintritt = 'infinity' THEN
+      NEW.eintritt := NEW.mitglied_seit;
+    END IF;
+    IF NEW.mitglied_seit = 'infinity' THEN
+      NEW.mitglied_seit := NEW.eintritt;
+    END IF;
+    IF NEW.eintritt = 'infinity' THEN
+      NEW.eintritt      := current_date;
+      NEW.mitglied_seit := current_date;
+    END IF;
+  ELSIF NEW.mitglied_seit IS NOT DISTINCT FROM OLD.mitglied_seit THEN
+    NEW.mitglied_seit := NEW.eintritt;
+  ELSIF NEW.eintritt IS NOT DISTINCT FROM OLD.eintritt THEN
+    NEW.eintritt := NEW.mitglied_seit;
+  END IF;
+  IF NEW.eintritt IS DISTINCT FROM NEW.mitglied_seit THEN
+    RAISE EXCEPTION 'eintritt und mitglied_seit widersprechen sich'
+      USING ERRCODE = 'check_violation';
+  END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER mitglied_seit_gleich BEFORE INSERT OR UPDATE ON mitglied
+  FOR EACH ROW EXECUTE FUNCTION gleiches_datum();
+\end{lstlisting}

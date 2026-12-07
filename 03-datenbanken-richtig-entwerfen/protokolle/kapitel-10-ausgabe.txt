@@ -1,0 +1,95 @@
+==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 48 bestanden, 0 übersprungen ====
+PostgreSQL 19.0, SQLite 3.51.3
+H1 bestanden: zwei Migrationen laufen in beiden Systemen und werden vermerkt
+H2 bestanden: zweiter Lauf wendet nichts an
+H3 bestanden: geänderte, schon angewandte Migration fällt an der Prüfsumme auf
+H4 bestanden: gescheiterte Migration: Spalte und Vermerk sind zurückgerollt
+H5 bestanden: IF NOT EXISTS prüft nur den Namen, nicht den Inhalt
+   Listing lst:k10-schritt ausgeführt
+H6 bestanden: neue Spalten ohne Vorgabewert: Tabelle wird nicht neu geschrieben
+H7 bestanden: feste Vorgabe: kein Neuschreiben; flüchtige Vorgabe: Neuschreiben
+   Ada Berg -> Ada | Berg
+   Jan van der Meer -> Jan van der | Meer
+   Luisa Maria Ortega Blanco -> Luisa Maria Ortega | Blanco
+   Sari -> Sari | null
+   Chen Wei -> Chen | Wei
+H8 bestanden: Zerlegung am letzten Leerzeichen liefert falsche Namensteile
+H9 bestanden: drei Fälle bleiben offen; "Chen Wei" rutscht trotz Filter durch
+H10 bestanden: NOT NULL auf dem Nachnamen scheitert an echten Namen
+H11 bestanden: Schleife über ID-Bereiche endet an der Lücke: 100 Zeilen fehlen
+H12 bestanden: Schleife über offene Zeilen füllt alle; ohne alt IS NOT NULL endlos
+   AccessShareLock          SELECT * FROM ausleihe
+   RowExclusiveLock         UPDATE ausleihe SET rueckgabe = NULL
+   AccessExclusiveLock      ALTER TABLE ausleihe ADD COLUMN notiz text
+   AccessExclusiveLock      ALTER TABLE ausleihe RENAME COLUMN von TO beginn
+   ShareLock                CREATE INDEX ON ausleihe (exemplar_id)
+   ShareRowExclusiveLock    ALTER TABLE ausleihe ADD CONSTRAINT fk_ex FOREIGN KEY (exemplar_id) REFERENCES exemplar NOT VALID
+   ShareRowExclusiveLock    ALTER TABLE ausleihe ADD CONSTRAINT fk_ex FOREIGN KEY (exemplar_id) REFERENCES exemplar NOT VALID
+   AccessExclusiveLock      ALTER TABLE ausleihe ADD CONSTRAINT c_von CHECK (von IS NOT NULL) NOT VALID
+   VALIDATE: ShareUpdateExclusiveLock
+H13 bestanden: Sperrstufen der Anweisungen aus pg_locks
+H14 bestanden: CREATE INDEX CONCURRENTLY läuft nicht in einer Transaktion
+H15 bestanden: gelöschte Spalte wieder angelegt: die Werte bleiben weg
+H16 bestanden: vor dem COMMIT lässt sich DROP COLUMN zurückrollen
+H17 bestanden: Altfehler: Regel scheitert sofort, mit NOT VALID gilt sie ab jetzt
+H18 bestanden: neue und geänderte Zeilen werden geprüft, auch fehlerhafte alte
+H19 bestanden: VALIDATE scheitert bis zur Bereinigung, danach ist die Regel gültig
+H20 bestanden: NOT NULL als NOT VALID angelegt und nachgeprüft (ab Version 18)
+H45 bestanden: Fremdschlüssel NOT VALID: alte Zeile in anderer Spalte änderbar, neuer oder geänderter Schlüssel nicht
+H48 bestanden: ohne passenden Index liest jede Portion die gefüllten Zeilen mit; ein Teilindex über die offenen nicht
+H21 bestanden: gleicher Startwert, gleiche Anweisung: gleiche Testdaten
+H22 bestanden: eine Zeile verletzt CHECK: COPY lädt keine einzige Zeile
+H23 bestanden: HEADER MATCH lehnt vertauschte Spalten ab
+H24 bestanden: ON_ERROR ignore überspringt zwei Zeilen mit ungültigem Datum
+H25 bestanden: ON_ERROR ignore verschluckt keine verletzte CHECK-Regel
+H46 bestanden: ON_ERROR set_null lädt die Zeile und verliert den Wert; NOT NULL lehnt das ab
+H47 bestanden: CSV: leeres Feld ist NULL, "" ist die leere Zeichenkette, beim Lesen wie beim Schreiben
+H26 bestanden: Formatversion: fremde Hauptversion abgelehnt; user_version in SQLite
+   frühere Fassung: eintritt 2017-01-01 neben mitglied_seit NULL angenommen; nur mitglied_seit angegeben: abgewiesen (Vorgabe 2026-12-05 gegen 2022-02-02)
+H40 bestanden: frühere Fassung: <> lässt Widerspruch mit NULL durch, Vorgabe CURRENT_DATE weist das neue Programm ab
+H27 bestanden: RENAME bräche das alte Programm; mit Trigger füllen beide Programme, ohne Angabe gilt der Tag
+   Einfügen: eintritt NULL 23502; mitglied_seit NULL 23502; beide NULL 23502; eintritt NULL, mitglied_seit Datum 23514; eintritt Datum, mitglied_seit NULL 23514
+H41 bestanden: ausdrückliches NULL 23502, NULL neben Datum und Widerspruch 23514, beim Einfügen und beim Ändern beider Spalten
+H28 bestanden: Änderungen wirken in beide Richtungen, Widersprüche werden abgewiesen
+H29 bestanden: Abschluss: Regeln übernommen (NOT NULL, endliches Datum), Vorgabe gesetzt, Trigger und alte Spalte entfernt
+   Listing lst:k10-timeout ausgeführt
+Teil 2: PostgreSQL 19.0 (Wegwerf-Cluster, zwei bis vier Sitzungen)
+   B wartet auf A, C wartet auf B
+H30 bestanden: wartendes ALTER TABLE hält auch ein späteres SELECT auf
+   ERROR:  canceling statement due to lock timeout
+H31 bestanden: lock_timeout bricht das ALTER ab, das SELECT läuft weiter
+   CONCURRENTLY hält: ShareUpdateExclusiveLock
+H32 bestanden: SHARE von CREATE INDEX hält Einfügen auf, CONCURRENTLY nicht
+   indisready: f
+H33 bestanden: gescheitertes CONCURRENTLY hinterlässt einen ungültigen Index
+   NOTICE:  relation "i_name" already exists, skipping
+H34 bestanden: IF NOT EXISTS überspringt ihn; erst löschen und neu bauen hilft
+H35 bestanden: neben offenem Lesen: CHECK NOT VALID wartet, Fremdschlüssel nicht
+H36 bestanden: Schreiben auf der Zieltabelle hält den neuen Fremdschlüssel auf
+H37 bestanden: VALIDATE läuft, während eine andere Sitzung schreibt
+   ERROR:  duplicate key value violates unique constraint "einmal_name"
+H42 bestanden: ungültiger Index nach Fehler im zweiten Durchlauf lehnt neue Dubletten weiter ab
+H43 bestanden: ohne Sperre scheitert der zweite Lauf; mit pg_advisory_lock wartet er und findet den Vermerk
+H44 bestanden: Neuschreiben ist nicht MVCC-sicher: die ältere Momentaufnahme sieht 0 statt 3 Zeilen
+   Rechner: Intel(R) Core(TM) Ultra 7 155H, 22 logische Kerne, 63 GiB, Windows_NT 10.0.26300
+   server_version=19.0; shared_buffers=128MB; work_mem=4MB; maintenance_work_mem=64MB; fsync=on; synchronous_commit=on; full_page_writes=on; wal_level=replica; max_wal_size=1GB; checkpoint_timeout=5min; autovacuum=on; jit=off
+   CPU-Last des Rechners vor den Messungen: 14 %
+   Messung: 1000000 Zeilen, je 3 Aufwärmläufe und 15 gewertete Läufe
+   ADD COLUMN, feste Vorgabe          Median 0.70 ms (Q1 0.67, Q3 0.76, min 0.54, max 2.66, n=15, Ausreißer 3)
+   ADD COLUMN, flüchtige Vorgabe      Median 3130.49 ms (Q1 3073.41, Q3 3307.28, min 2998.33, max 3450.64, n=15, Ausreißer 0)
+   ADD CHECK, sofort geprüft          Median 111.75 ms (Q1 62.08, Q3 130.83, min 50.37, max 147.75, n=15, Ausreißer 0)
+   ADD CHECK, NOT VALID               Median 0.52 ms (Q1 0.48, Q3 0.65, min 0.30, max 1.62, n=15, Ausreißer 3)
+   VALIDATE CONSTRAINT                Median 127.58 ms (Q1 118.60, Q3 137.95, min 90.50, max 233.34, n=15, Ausreißer 1)
+   SET NOT NULL ohne CHECK            Median 91.80 ms (Q1 87.78, Q3 100.84, min 77.02, max 110.65, n=15, Ausreißer 0)
+   SET NOT NULL mit gültigem CHECK    Median 0.49 ms (Q1 0.45, Q3 0.51, min 0.39, max 2.56, n=15, Ausreißer 2)
+   NOT NULL NOT VALID                 Median 0.46 ms (Q1 0.45, Q3 0.48, min 0.41, max 3.81, n=15, Ausreißer 3)
+   VALIDATE NOT NULL                  Median 100.01 ms (Q1 93.35, Q3 122.50, min 92.24, max 132.88, n=15, Ausreißer 0)
+H38 bestanden: Dauer unter Sperre: nur Katalog gegen Durchlauf aller Zeilen
+   Umfüllen in einer Anweisung:        Median 15514.85 ms (Q1 15083.18, Q3 15746.83, min 13534.79, max 15841.14, n=5, Ausreißer 1)
+   in 100 Portionen zu 10000, Summe: Median 10807.60 ms (Q1 10673.52, Q3 10817.88, min 10336.28, max 10878.60, n=5, Ausreißer 1)
+   je Durchgang Median der Portionen:   Median 107.19 ms (Q1 106.84, Q3 107.94, min 105.29, max 108.30, n=5, Ausreißer 0)
+   je Durchgang längste Portion:        Median 134.31 ms (Q1 132.40, Q3 137.17, min 129.79, max 143.15, n=5, Ausreißer 0)
+H39 bestanden: Portionen halten Zeilensperren viel kürzer als eine Anweisung
+   CPU-Last vor den Messreihen: Median 11 %, höchstens 15 % (15 Reihen)
+Wegwerf-Cluster gestoppt

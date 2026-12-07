@@ -1,0 +1,653 @@
+Versionslauf vom 5.12.2026
+Server (PGBIN): PostgreSQL 17.12
+PGlite-Teile: Ersatz (harness/pglite-ersatz) gegen diesen Server
+Node.js v24.15.0, SQLite 3.51.3; Windows_NT 10.0.26300, x64
+kapitel-01.mjs: zweiter Lauf. Im ersten endete Node nach T35 mit dem Code 3221226505, ohne Meldung.
+
+kapitel-01.mjs       Exitcode 0; 35 bestanden, 0 übersprungen
+kapitel-02.mjs       Exitcode 0; 27 bestanden, 0 übersprungen
+kapitel-03.mjs       Exitcode 0; 14 bestanden, 0 übersprungen
+kapitel-04.mjs       Exitcode 0; 24 bestanden, 0 übersprungen
+kapitel-05.mjs       Exitcode 1; 9 bestanden, 0 übersprungen
+kapitel-06.mjs       Exitcode 0; 26 bestanden, 0 übersprungen
+kapitel-07.mjs       Exitcode 1; 4 bestanden, 0 übersprungen
+kapitel-08.mjs       Exitcode 0; 44 bestanden, 0 übersprungen
+kapitel-09.mjs       Exitcode 1; 0 bestanden, 0 übersprungen
+kapitel-10.mjs       Exitcode 1; 19 bestanden, 0 übersprungen
+kapitel-11.mjs       Exitcode 1; 49 bestanden, 0 übersprungen
+kapitel-12.mjs       Exitcode 0; 23 bestanden, 0 übersprungen
+gesamtablauf.mjs     Exitcode 0; 8 bestanden, 0 übersprungen
+uebertragen.mjs      Exitcode 0; 8 bestanden, 0 übersprungen
+zusammen             290 bestanden, 0 übersprungen
+
+==== kapitel-01.mjs (Exitcode 0) ====
+PostgreSQL 17.12, SQLite 3.51.3
+T1 bestanden: Listing 1 läuft; jede Zeile hat dieselben benannten Spalten
+   PostgreSQL: invalid input syntax for type integer: "zwölf"
+T2 bestanden: Typ: PostgreSQL weist Text in integer ab, SQLite speichert ihn
+T3 bestanden: eine Tabelle ohne Schlüssel nimmt zwei gleiche Zeilen an
+T30 bestanden: Bedingung über den Wert trifft beide gleichen Zeilen; ctid bzw. rowid trennt sie
+   PostgreSQL: duplicate key value violates unique constraint "mitglied_pkey"
+   SQLite: UNIQUE constraint failed: mitglied.mitglied_id
+T4 bestanden: derselbe Wert im Primärschlüssel wird abgelehnt
+T5 bestanden: ein zweiter gleicher Name wird angenommen; die Suche liefert zwei Zeilen
+   PostgreSQL: multiple primary keys for table "zwei" are not allowed
+   SQLite: table "zwei" has more than one primary key
+T6 bestanden: ein zweiter Primärschlüssel wird abgelehnt
+   PostgreSQL: duplicate key value violates unique constraint "mitglied_ausweis_key"
+   SQLite: UNIQUE constraint failed: mitglied.ausweis
+T7 bestanden: UNIQUE sichert einen weiteren Schlüssel
+   PostgreSQL: null value in column "ausweis" of relation "mitglied" violates not-null constraint
+   SQLite: NOT NULL constraint failed: mitglied.ausweis
+   PostgreSQL: duplicate key value violates unique constraint "nur_einmal_ausweis_key"
+T31 bestanden: UNIQUE allein: zwei Zeilen ohne Ausweis; mit NOT NULL oder NULLS NOT DISTINCT abgewiesen
+   PostgreSQL: duplicate key value violates unique constraint "standplatz_pkey"
+   SQLite: UNIQUE constraint failed: standplatz.regal, standplatz.fach
+T8 bestanden: zusammengesetzter Schlüssel: erst das Paar ist eindeutig
+   PostgreSQL: null value in column "code" of relation "kennung" violates not-null constraint
+   SQLite: NOT NULL constraint failed: ohne.code
+   SQLite: NOT NULL constraint failed: streng.code
+   SQLite: NOT NULL constraint failed: gesetzt.code
+T9 bestanden: NULL im Schlüssel: PostgreSQL lehnt ab; SQLite je nach Tabelle
+   PostgreSQL: insert or update on table "ausleihe" violates foreign key constraint "ausleihe_mitglied_id_fkey"
+   SQLite: FOREIGN KEY constraint failed
+T10 bestanden: SQLite prüft den Fremdschlüssel erst nach PRAGMA foreign_keys; Meldungen wie im Listing
+   PostgreSQL: insert or update on table "ueber_ausweis" violates foreign key constraint "ueber_ausweis_ausweis_fkey"
+   SQLite: FOREIGN KEY constraint failed
+   PostgreSQL: there is no unique constraint matching given keys for referenced table "mitglied"
+   SQLite: foreign key mismatch - "ueber_ort" referencing "mitglied"
+T11 bestanden: Verweis auf UNIQUE geht, auf eine nicht eindeutige Spalte nicht
+T12 bestanden: ohne NOT NULL geht NULL am Fremdschlüssel durch
+   PostgreSQL: insert or update on table "band" violates foreign key constraint "band_regal_fach_fkey"
+   PostgreSQL: null value in column "fach" of relation "band_streng" violates not-null constraint
+   SQLite: FOREIGN KEY constraint failed
+   SQLite: NOT NULL constraint failed: band_streng.fach
+   PostgreSQL: insert or update on table "band_voll" violates foreign key constraint "band_voll_regal_fach_fkey"
+T32 bestanden: Verweis (99, NULL) angenommen; NOT NULL oder MATCH FULL weisen ihn ab
+   PostgreSQL: update or delete on table "mitglied" violates foreign key constraint "ausleihe_mitglied_id_fkey" on table "ausleihe"
+   SQLite: FOREIGN KEY constraint failed
+T13 bestanden: ein Mitglied mit Ausleihen lässt sich nicht löschen
+   PostgreSQL: insert or update on table "person" violates foreign key constraint "person_buerge_id_fkey"
+   SQLite: FOREIGN KEY constraint failed
+T14 bestanden: selbstbezüglicher Fremdschlüssel
+T15 bestanden: WHERE wählt die passenden Zeilen, ORDER BY sortiert
+T16 bestanden: die Spaltenwahl behält Doppelte, DISTINCT entfernt sie
+T17 bestanden: der Verbund führt Zeilen zusammen; Ben Roth fehlt darin
+T18 bestanden: alle drei Operationen zusammen; ein Verbund über den Namen mischt Ausleihen
+T19 bestanden: Vergleiche mit NULL treffen nicht, IS NULL trifft
+T33 bestanden: DISTINCT, GROUP BY, UNION fassen NULL zusammen; IS NOT DISTINCT FROM trifft
+T20 bestanden: AND, OR und NOT mit unbekannt
+T21 bestanden: die leere Zeichenkette ist ein Wert und nicht NULL
+   PostgreSQL: duplicate key value violates unique constraint "ausleihe_pkey"
+   SQLite: UNIQUE constraint failed: ausleihe.ausleihe_id
+T22 bestanden: nach ROLLBACK ist auch die gelungene Einfügung verschwunden
+T23 bestanden: nach COMMIT wirken beide Schritte
+   PostgreSQL: duplicate key value violates unique constraint "ausleihe_pkey"
+   SQLite: UNIQUE constraint failed: ausleihe.ausleihe_id
+T24 bestanden: eine einzelne Anweisung wirkt ganz oder gar nicht
+   PostgreSQL: duplicate key value violates unique constraint "ausleihe_pkey"
+   SQLite: UNIQUE constraint failed: ausleihe.ausleihe_id
+   PostgreSQL: current transaction is aborted, commands ignored until end of transaction block
+T25 bestanden: COMMIT nach Fehler: PostgreSQL verwirft alles, SQLite nicht
+   SQLite, zweite Verbindung: vor COMMIT 2 Ausleihen, danach 3
+   PostgreSQL 17.12 (Server), zweite Sitzung: vor COMMIT 2, danach 3
+T26 bestanden: unbestätigte Änderungen sieht die zweite Verbindung nicht
+   einstieg.mjs: 14 Ausgabezeilen wie im Listing, darunter Fehler 23505: duplicate key value violates unique constraint "mitglied_ausweis_key"; Fehler 23503: insert or update on table "ausleihe" violates foreign key constraint "ausleihe_mitglied_id_fkey"
+T34 bestanden: Einstiegslabor: einstieg.mjs gibt zu Listing 1.1 und den fünf Schritten genau die gedruckten Zeilen aus
+T35 bestanden: Labor in SQLite: mit Prüfung wie gedruckt; ohne sie Mitglied 9 angenommen, drei Ausleihen
+T27 bestanden: Aufgabe 2: zwei Namen, mit OR ort IS NULL drei
+T28 bestanden: Aufgabe 3: zwei Zeilen, beide Ada Berg mit A-1
+   PostgreSQL: insert or update on table "ausleihe" violates foreign key constraint "ausleihe_mitglied_id_fkey"
+   SQLite: FOREIGN KEY constraint failed
+T29 bestanden: Aufgabe 5: PostgreSQL keine, SQLite die erste Ausleihe
+
+==== kapitel-02.mjs (Exitcode 0) ====
+PostgreSQL 17.12, SQLite 3.51.3
+P1 bestanden: vier benannte Spalten, die Zeilenzahl wächst von 0 auf 2
+   PostgreSQL: date/time field value out of range: "2026-13-01"
+P2 bestanden: den Monat 13 lehnt PostgreSQL ab, SQLite nimmt ihn an
+P3 bestanden: PostgreSQL rechnet 31 Tage; SQLite speichert das Datum als Text
+P4 bestanden: PostgreSQL ohne ORDER BY: neue Reihenfolge ohne neuen Wert
+P5 bestanden: beide Abfragen: zwei Ausleihen, "Der Garten" zählt 2
+P6 bestanden: zwei vollständig gleiche Zeilen werden angenommen
+P7 bestanden: eine Anschrift in zwei Schreibweisen gilt als zwei Anschriften
+P8 bestanden: nur eine Zeile geändert: Ada Berg hat zwei Anschriften
+P9 bestanden: Ändern über den Namen trifft auch die Namensgleiche
+P10 bestanden: Mitglied ohne Ausleihe: Zeile mit NULL, count(*) zählt sie mit
+P11 bestanden: letzte Ausleihe gelöscht: die Anschrift ist mit verschwunden
+P12 bestanden: zwei Tabellen: ändern, löschen und anlegen ohne Verlust
+P13 bestanden: der Verbund der zwei Tabellen ergibt genau die drei Zeilen, jede einmal
+P27 bestanden: Zerlegung über den Titel: fünf statt drei Zeilen, zwei erfunden
+P25 bestanden: A, A, B und A, B, B: EXCEPT findet nichts, der Vergleich mit Anzahl den Unterschied
+P14 bestanden: Name als Schlüssel: ein zweites Mitglied Ada Berg wird abgewiesen
+P15 bestanden: widersprüchliche Daten verhindern die Aufteilung
+P16 bestanden: abweichende Namensschreibweise bleibt der Suche verborgen
+P17 bestanden: alter Name scheitert; SQLite passt Index, Sicht, Trigger an
+P18 bestanden: eine Sicht mit altem Namen bedient die alte Abfrage weiter
+P19 bestanden: PostgreSQL schreibt die Tabelle beim Typwechsel neu
+P20 bestanden: fester Vorgabewert und varchar(20) zu text ohne, clock_timestamp() mit Neuschreiben
+   Sperre: ADD CHECK und NOT VALID AccessExclusiveLock, VALIDATE ShareUpdateExclusiveLock
+P21 bestanden: neue CHECK-Regel: vorhandene Zeilen geprüft, Tabelle dabei ganz gesperrt
+P22 bestanden: acht Tabellen, acht Verweise zwischen Tabellen wie in der Abbildung
+P23 bestanden: beide Deutungen passen ins Zielschema, die Lücke wird abgewiesen
+P26 bestanden: Rückgabe 15.11. trotz Ausleihe ab 1.11. abgewiesen, Rückgabe am 1.11. angenommen
+P24 bestanden: Volkshochschule: drei Tabellen ohne die drei Anomalien
+
+==== kapitel-03.mjs (Exitcode 0) ====
+PostgreSQL 17.12, SQLite 3.51.3
+A1 bestanden: 2 Werke, 8 Exemplare: "wie viele Bücher" ist zweideutig
+A2 bestanden: Ausleihe verweist auf exemplar, Vormerkung auf werk
+A3 bestanden: R2: bei 4 und 5 offenen Ausleihen kein Treffer, bei 6 Mitglied 1
+A4 bestanden: R3 findet die Frist von 29 Tagen, R4 den verliehenen Präsenzband
+   gemeinsames Schema: sechste offene 23514, Frist 29 Tage 23514, Präsenzband 23503
+A13 bestanden: gemeinsames Schema: sechste offene Ausleihe, 29 Tage und Präsenzband abgewiesen
+A5 bestanden: R1: zweite offene Ausleihe abgelehnt, nach Rückgabe erlaubt
+A14 bestanden: Vorstufe nimmt die Ausleihe 5.10.-10.10. in eine offene hinein an, das gemeinsame Schema nicht
+   PostgreSQL: cannot use subquery in check constraint
+   SQLite: subqueries prohibited in CHECK constraints
+A6 bestanden: Unterabfrage in CHECK wird abgelehnt
+A7 bestanden: SQLite: COMMENT ist Syntaxfehler, der SQL-Kommentar bleibt, auch nach ALTER TABLE
+A8 bestanden: die neue Spalte geburtsdatum steht als einzige ohne Zweck da
+A9 bestanden: COMMENT ersetzt den alten Text, NULL und leere Zeichenkette entfernen ihn
+A10 bestanden: Rolle ohne Leserecht auf mitglied liest den Spaltenkommentar
+A11 bestanden: Entscheidung 1 bleibt lesbar, gültig sind nur 2 und 3
+A12 bestanden: Sperre bei Überziehung: Mitglieder 1 und 4; Fälligkeitstag und Rückgabe davor zählen nicht
+
+==== kapitel-04.mjs (Exitcode 0) ====
+PostgreSQL 17.12, SQLite 3.51.3
+B1 bestanden: zwei Mitglieder mit gleichen Angaben unterscheidet nur die Nummer
+B2 bestanden: Schlüssel nur aus Werk und Person weist die zweite Rolle ab, mit Rolle nicht
+B3 bestanden: zwei Übersetzungen eines Originals; Vorlage ohne zugehöriges Werk abgewiesen
+B4 bestanden: Selbstbezug abgewiesen, gegenseitiger Bezug zweier Werke angenommen
+B5 bestanden: Verbund der drei Paarlisten liefert vier Zeilen, eine davon nie erfasst
+B6 bestanden: nach der zweiten Ausleihe ist die erste am Exemplar nicht mehr zu finden
+B7 bestanden: Paar als Schlüssel weist die zweite Ausleihe ab, eigene Nummer nimmt sie an
+B8 bestanden: halboffen: kein Überschneiden, aber angrenzend; geschlossen: Überschneidung; Normalform halboffen (PostgreSQL)
+   PostgreSQL: syntax error at or near "SYSTEM"
+   PostgreSQL: syntax error at or near "ROW"
+B9 bestanden: Systemzeit nach Standardschreibweise wird von PostgreSQL nicht verstanden
+B10 bestanden: ohne UNIQUE zwei Ausweise je Mitglied, mit UNIQUE nur einer
+B11 bestanden: Exemplar ohne Werk: ohne NOT NULL angenommen, mit NOT NULL abgewiesen
+   Zielschema: 12 Prüfbedingungen, Trigger ausleihe.ausleihe_frist, ausleihe.ausleihe_grenze, 1 Ausschlussregel
+B12 bestanden: 7 Tabellen, 6 Fremdschlüssel; im Zielschema dieselben Spalten und Schlüssel, dazu praesenz, belegt und die Regeln aus Kapitel 7
+B13 bestanden: Mitglied mit zurückgegebener Ausleihe ist nicht löschbar, ohne Ausleihe schon
+B14 bestanden: PostgreSQL legt für ausleihe nur ausleihe_pkey an
+B15 bestanden: ein Werk ohne Exemplar wird angenommen und per Abfrage gefunden
+B16 bestanden: verfügbare Exemplare folgen allein aus den Ausleihen
+B22 bestanden: Zielschema: Präsenzexemplar G-P gilt als verfügbar, mit AND NOT e.praesenz nicht
+B17 bestanden: achte Tabelle wie im Zielschema; zweite Vormerkung desselben Werks durch dasselbe Mitglied abgewiesen
+B18 bestanden: auch nach Erledigung bleibt die erneute Vormerkung gesperrt
+B19 bestanden: UNIQUE: ein Platz nur einmal belegt, mehrfach NULL erlaubt; NULLS NOT DISTINCT nur einmal (PostgreSQL)
+B20 bestanden: n:m: mehrere Wörter je Werk und mehrere Werke je Wort
+B21 bestanden: Bandnummer 1 je Werk einmal, bei verschiedenen Werken mehrfach
+B23 bestanden: EAV: Text als Jahr, vertipptes Merkmal und fehlender Titel angenommen; Spalten weisen ab (PostgreSQL)
+B24 bestanden: polymorpher Verweis ins Leere angenommen; zwei Fremdschlüssel mit CHECK weisen ab; Listing ausgeführt
+
+==== kapitel-05.mjs (Exitcode 1) ====
+PostgreSQL 17.12 (PGlite), SQLite 3.51.3
+C1 bestanden: ISBN als Schlüssel weist den zweiten Band ab, Signatur trennt sie; Listing ausgeführt
+C2 bestanden: Beispiel 978-92-95055-12: Summe 126, Prüfziffer 4; UNIQUE prüft nicht
+C35 bestanden: ohne Formregel zwei Schreibweisen derselben ISBN; das gemeinsame Schema verlangt 13 Ziffern ab 978 oder 979
+C3 bestanden: natürlicher Schlüssel: Änderung abgewiesen, mit CASCADE nachgezogen
+   Nummern nach Abbruch und Fehler: 1, 4
+C4 bestanden: Identität: kein eigener Wert ohne Zusatz, Lücken nach Abbruch
+C38 bestanden: BY DEFAULT: Wert von Hand führt später zu doppeltem Schlüssel
+C39 bestanden: SQLite: NULL im Primärschlüssel möglich; mit NOT NULL, WITHOUT ROWID, STRICT nicht
+C5 bestanden: SQLite vergibt die höchste Nummer neu, mit AUTOINCREMENT nicht
+C6 bestanden: int endet bei 2147483647; 4 und 8 Byte; 1000 je Tag > 5000 Jahre
+file:///<pglite>/chunk-DFZEZSL3.js:1
+[minifizierte Quellzeile aus PGlite im Stacktrace gekürzt]
+[minifizierte Quellzeile aus PGlite im Stacktrace gekürzt]
+
+error: function uuidv7() does not exist
+    at pe.Oe (file:///<pglite>/chunk-DFZEZSL3.js:1:18272)
+    at pe.tt (file:///<pglite>/chunk-DFZEZSL3.js:1:15658)
+    at pe.parse (file:///<pglite>/chunk-DFZEZSL3.js:1:14332)
+    at Socket.<anonymous> (file:///<harness>/pglite-ersatz/index.js:92:46)
+    at Socket.emit (node:events:509:28)
+    at addChunk (node:internal/streams/readable:563:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    at Readable.push (node:internal/streams/readable:394:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23) {
+  length: 202,
+  severity: 'ERROR',
+  code: '42883',
+  detail: undefined,
+  hint: 'No function matches the given name and argument types. You might need to add explicit type casts.',
+  position: '140',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_func.c',
+  line: '636',
+  routine: 'ParseFuncOrColumn',
+  query: 'SELECT uuid_extract_version(u) AS v,\n' +
+    '  abs(extract(epoch FROM uuid_extract_timestamp(u) - clock_timestamp())) < 60\n' +
+    '  AS jetzt FROM (SELECT uuidv7() AS u) AS t',
+  params: [],
+  queryOptions: undefined
+}
+
+Node.js v24.15.0
+
+==== kapitel-06.mjs (Exitcode 0) ====
+PostgreSQL 17.12, SQLite 3.51.3
+D1 bestanden: titel -> werk_id galt nur, bis ein zweites Werk gleich hieß
+D2 bestanden: Hülle, Schlüssel und Normalform aller Beispiele nachgerechnet
+D3 bestanden: Gleichheit findet 1 statt 2 Werke, LIKE %Weber% findet 3
+D4 bestanden: trotz UNIQUE: Doppelte, Leeres und zweite Schreibweise im Text angenommen
+D5 bestanden: eine Zeile je Autor: 2 Treffer, doppelte Zuordnung abgelehnt; Listing ausgeführt
+D6 bestanden: Korrektur in einer Zeile: Werk 1 hat zwei Titel
+D7 bestanden: ein Werk ohne beteiligte Person lässt sich nicht eintragen
+D8 bestanden: letzte Beteiligung gelöscht: der Titel ist verschwunden
+D9 bestanden: über werk_id verlustfrei; über rolle 5 statt 3 Zeilen
+D10 bestanden: Widerspruch und Verlust vorher; Zerlegung verlustfrei
+D11 bestanden: ein zweiter Ort zur selben Postleitzahl wird abgelehnt
+D12 bestanden: BCNF-Zerlegung verlustfrei, aber die Regel je Gebiet geht verloren
+D13 bestanden: nach der Regeländerung: festgeschrieben 100, neu gerechnet 150
+D14 bestanden: Regelverlauf rechnet 100 nach, bis jemand eine alte Zeile ändert
+D15 bestanden: Sicht stets aktuell; generierte Spalte nur aus der eigenen Zeile
+D16 bestanden: PostgreSQL: veraltet (3) bis REFRESH (4); SQLite kennt sie nicht
+D17 bestanden: Trigger nur für INSERT: Zähler weicht ab; leeren Zähler findet nur IS DISTINCT FROM
+D18 bestanden: große Tabelle in vier Relationen, Verbund liefert sie zurück
+D19 bestanden: Aufgaben 2 und 3 nachgerechnet
+D20 bestanden: Hülle von (signatur, von) vollständig; signatur allein nicht
+D21 bestanden: Synthese: vier Relationen; Mitwirkende erst mit Schlüsselrelation vollständig
+   A -> BC ableitbar: Erweiterung nur links false, XZ -> YZ true
+D22 bestanden: A -> BC folgt erst mit der Erweiterung XZ -> YZ; nur links erweitert nicht
+   PostgreSQL: w ohne DISTINCT, EXCEPT beidseitig 0, Zeilen 3 / 5
+   SQLite: w ohne DISTINCT, EXCEPT beidseitig 0, Zeilen 3 / 5
+D23 bestanden: EXCEPT beidseitig leer, aber 3 statt 5 Zeilen; der Vergleich mit Vielfachheit merkt es
+D24 bestanden: zwei verschiedene minimale Überdeckungen derselben Abhängigkeiten
+D25 bestanden: beide Relationen mit Fremdschlüssel setzen beide Regeln durch; Listing ausgeführt
+D26 bestanden: BCNF, aber nicht 4NF: Zerlegung verlustfrei genau bei erfüllter Abhängigkeit
+
+==== kapitel-07.mjs (Exitcode 1) ====
+PostgreSQL 17.12, SQLite 3.51.3
+E1 bestanden: Ausleihe ohne Mitglied scheitert an NOT NULL (23502), ebenso in SQLite; CHECK gilt auch für Vorgaben
+E2 bestanden: CHECK weist FALSE ab und lässt ein Ergebnis NULL durch (PostgreSQL und SQLite)
+E3 bestanden: eine Unterabfrage in CHECK wird schon beim Anlegen abgelehnt
+E4 bestanden: UNIQUE lässt mehrere NULL zu; mit NULLS NOT DISTINCT nur eines
+file:///<pglite>/chunk-DFZEZSL3.js:1
+[minifizierte Quellzeile aus PGlite im Stacktrace gekürzt]
+[minifizierte Quellzeile aus PGlite im Stacktrace gekürzt]
+
+error: syntax error at or near "ENFORCED"
+    at pe.Oe (file:///<pglite>/chunk-DFZEZSL3.js:1:18272)
+    at pe.tt (file:///<pglite>/chunk-DFZEZSL3.js:1:15658)
+    at pe.parse (file:///<pglite>/chunk-DFZEZSL3.js:1:14332)
+    at Socket.<anonymous> (file:///<harness>/pglite-ersatz/index.js:92:46)
+    at Socket.emit (node:events:509:28)
+    at addChunk (node:internal/streams/readable:563:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    at Readable.push (node:internal/streams/readable:394:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23) {
+  length: 97,
+  severity: 'ERROR',
+  code: '42601',
+  detail: undefined,
+  hint: undefined,
+  position: '84',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'scan.l',
+  line: '1248',
+  routine: 'scanner_yyerror',
+  query: 'CREATE TABLE g (betrag numeric,\n' +
+    '  CONSTRAINT betrag_positiv CHECK (betrag > 0) NOT ENFORCED); INSERT INTO g VALUES (-1);',
+  params: undefined,
+  queryOptions: undefined
+}
+
+Node.js v24.15.0
+
+==== kapitel-08.mjs (Exitcode 0) ====
+PostgreSQL 17.12, SQLite 3.51.3
+F1 bestanden: Bestand: 4 Werke, 6 Exemplare (M-2 Präsenzexemplar, nicht ausleihbar), 5 Mitglieder, 7 Ausleihen (A7 am selben Tag zurück), 7 Vormerkungen, 4 Gebühren; jede Fälligkeit 28 Tage nach Beginn
+F2 bestanden: Vergleich mit NULL ist unbekannt: = NULL liefert 0 Zeilen, IS NULL liefert 4
+F3 bestanden: überfällig am Stichtag: 2 Ausleihen (12 und 11 Tage, SQLite über julianday); mit <= zählt die heute fällige mit (3)
+F4 bestanden: Bedingung und Verneinung erfassen zusammen 3 von 7 Zeilen; 4 sind unbekannt; mit coalesce 3 verspätete
+F5 bestanden: ORDER BY aufsteigend: NULL bei PostgreSQL hinten, bei SQLite vorn; NULLS LAST vereinheitlicht
+F6 bestanden: BETWEEN bis zum 30.11. verliert die Vormerkung vom 30.11. um 10 Uhr; das halboffene Intervall findet alle 7
+F7 bestanden: mit Bedingung 7 Zeilen (JOIN wie Komma mit WHERE), ohne Bedingung 7 * 5 = 35
+F8 bestanden: innerer Verbund: 6 Zeilen, 3 Werke; linker äußerer Verbund: 7 Zeilen, 4 Werke, "Die Brücke" mit NULL
+F9 bestanden: ohne verfügbares Exemplar: Der Garten, Das Meer, Die Brücke; mit inneren Verbünden fehlt Die Brücke, Nordlicht steht falsch dabei; ohne AND NOT e.praesenz fehlt Das Meer (in beiden Lösungen)
+F41 bestanden: am 20.10.2026 waren nur N-1 und N-2 verfügbar (G-2 belegt durch A7, am selben Tag zurück), ohne verfügbares Exemplar Der Garten, Das Meer und Die Brücke; die Fassung ohne den Ausgabetag übersieht A7; belegt @> liefert an jedem Tag dasselbe; rueckgabe IS NULL zeigt den heutigen Stand (nur N-2)
+F10 bestanden: Bedingung im ON: 5 Mitglieder; im WHERE: nur 2
+F11 bestanden: Mitglieder ohne Ausleihe: Eli Sommer, auf beiden Wegen
+F12 bestanden: NOT IN mit NULL in der Unterabfrage: 0 Zeilen; NOT EXISTS: 5
+F13 bestanden: ohne Ausleihe: count(*) = 1, count(Spalte) = 0
+F14 bestanden: HAVING filtert Gruppen; count(*) im WHERE ist ein Fehler
+F15 bestanden: sum über keine Zeile ist NULL, count ist 0
+F16 bestanden: Ada Berg: 3 Ausleihen, 3,50; Verbund mit Gebühren zählt 4; zusätzlich mit Vormerkungen 8 und 7,00
+F17 bestanden: DISTINCT repariert die Anzahl (3), verfälscht aber die Summe (2,00 statt 3,50)
+F18 bestanden: erst zusammenfassen, dann verbinden: Summen je Mitglied ergeben die Kontrollsummen 7, 4,50 und 7
+   PostgreSQL: column "ausleihe.von" must appear in the GROUP BY clause or be used in an aggregate function
+F19 bestanden: Spalte ohne GROUP BY und Aggregat: PostgreSQL lehnt ab, SQLite wählt irgendeinen Wert
+F20 bestanden: Ausleihen je Autor ergeben zusammen 8 bei 7 Ausleihen (Werk mit zwei Autoren)
+F44 bestanden: SQLite: bei genau einem max() oder min() stammt die freie Spalte aus der Zeile mit diesem Wert; PostgreSQL lehnt die Abfrage ab
+F21 bestanden: Warteliste mit Platz je Werk; bei gleichem Zeitpunkt liefert rank 1,1,3,4 und dense_rank 1,1,2,3
+F22 bestanden: GROUP BY macht aus 7 Zeilen 3, die Fensterfunktion behält 7
+F23 bestanden: Filter vor dem Nummerieren ergibt Platz 1, danach den richtigen Platz 2 (CTE wie Unterabfrage)
+F24 bestanden: Fensterfunktion im WHERE ist in beiden Systemen ein Fehler
+F25 bestanden: letzter Entleiher je Exemplar und letzte Ausleihe je Mitglied
+F43 bestanden: Eli Sommer: Unterabfrage mit LIMIT liefert keine Zeile (NULL), max liefert eine Zeile mit NULL; gezählt 0 gegen 1
+F26 bestanden: Textliste: LIKE trifft auch "Lindner"; mit werk_person genau zwei Werke
+F27 bestanden: die Sicht berechnet die Verfügbarkeit bei jeder Abfrage neu
+F28 bestanden: Verlängern durch Überschreiben: die frühere Frist ist in der Tabelle nicht mehr abfragbar
+F29 bestanden: alle acht Lösungen der Aufgaben liefern in beiden Systemen die genannten Ergebnisse
+F30 bestanden: skalare Unterabfrage mit mehreren Zeilen: PostgreSQL Fehler, SQLite nimmt die erste
+F31 bestanden: IS DISTINCT FROM zählt die offenen Ausleihen mit (6 statt 2)
+F32 bestanden: laufende Summe im Standardfenster: gleichrangige Zeilen zählen gemeinsam (2,00 / 2,00 / 3,00 / 4,50)
+F33 bestanden: RECURSIVE sowie MATERIALIZED und NOT MATERIALIZED werden von beiden Systemen angenommen
+F34 bestanden: Probe der Vervielfachung: 8 Zeilen, 3 Ausleihen, Gebührenschlüssel in 6 Zeilen, 3 verschiedene Gebühren
+F35 bestanden: Unterabfragen in FROM liefern dieselben Zahlen wie die CTEs
+F36 bestanden: FILTER je Aggregat; count(*) FILTER zählt bei Eli Sommer die ergänzte Zeile mit
+F37 bestanden: EXCEPT ALL (PostgreSQL) und gezählter EXCEPT (SQLite): beide Wege ohne Unterschied; {1,1,2} gegen {1,2,2}: EXCEPT und Zeilenzahl sehen nichts, EXCEPT ALL und die Zählung schon; die falsche Fassung zeigt Die Brücke und Nordlicht
+F42 bestanden: eine Abfrage mit sich selbst: EXCEPT und gezählter EXCEPT leer, NOT EXISTS mit = meldet 4 Scheinunterschiede (Zeilen mit NULL)
+F38 bestanden: CURRENT_DATE hängt in PostgreSQL von TimeZone ab (Kiritimati und Pago Pago, derselbe Transaktionsbeginn: verschiedene Tage)
+F39 bestanden: timestamptz ohne Zonenangabe: Mitternacht am 1.12. liegt in Berlin eine Stunde früher als in UTC
+F40 bestanden: rechter Verbund mit vertauschten Tabellen liefert dieselben Zeilen wie der linke
+Listings aus kapitel-08.tex ausgeführt: 11
+
+==== kapitel-09.mjs (Exitcode 1) ====
+PostgreSQL 17.12 (PGlite), SQLite 3.51.3, Node 24.15.0
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Buffers: shared/. Input:
+
+'Seq Scan on ausleihe  (cost=0.00..1887.00 rows=20 width=24) (actual rows=20 loops=1)\n' +
+  '  Filter: (mitglied_id = 4711)\n' +
+  '  Rows Removed by Filter: 99980\n' +
+  'Planning Time: 4.291 ms\n' +
+  'Execution Time: 10.164 ms'
+
+    at file:///<paket>/pruefprogramme/kapitel-09.mjs:79:8
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Seq Scan on ausleihe  (cost=0.00..1887.00 rows=20 width=24) (actual rows=20 loops=1)\n' +
+    '  Filter: (mitglied_id = 4711)\n' +
+    '  Rows Removed by Filter: 99980\n' +
+    'Planning Time: 4.291 ms\n' +
+    'Execution Time: 10.164 ms',
+  expected: /Buffers: shared/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.15.0
+
+==== kapitel-10.mjs (Exitcode 1) ====
+PostgreSQL 17.12, SQLite 3.51.3
+H1 bestanden: zwei Migrationen laufen in beiden Systemen und werden vermerkt
+H2 bestanden: zweiter Lauf wendet nichts an
+H3 bestanden: geänderte, schon angewandte Migration fällt an der Prüfsumme auf
+H4 bestanden: gescheiterte Migration: Spalte und Vermerk sind zurückgerollt
+H5 bestanden: IF NOT EXISTS prüft nur den Namen, nicht den Inhalt
+   Listing lst:k10-schritt ausgeführt
+H6 bestanden: neue Spalten ohne Vorgabewert: Tabelle wird nicht neu geschrieben
+H7 bestanden: feste Vorgabe: kein Neuschreiben; flüchtige Vorgabe: Neuschreiben
+   Ada Berg -> Ada | Berg
+   Jan van der Meer -> Jan van der | Meer
+   Luisa Maria Ortega Blanco -> Luisa Maria Ortega | Blanco
+   Sari -> Sari | null
+   Chen Wei -> Chen | Wei
+H8 bestanden: Zerlegung am letzten Leerzeichen liefert falsche Namensteile
+H9 bestanden: drei Fälle bleiben offen; "Chen Wei" rutscht trotz Filter durch
+H10 bestanden: NOT NULL auf dem Nachnamen scheitert an echten Namen
+H11 bestanden: Schleife über ID-Bereiche endet an der Lücke: 100 Zeilen fehlen
+H12 bestanden: Schleife über offene Zeilen füllt alle; ohne alt IS NOT NULL endlos
+   AccessShareLock          SELECT * FROM ausleihe
+   RowExclusiveLock         UPDATE ausleihe SET rueckgabe = NULL
+   AccessExclusiveLock      ALTER TABLE ausleihe ADD COLUMN notiz text
+   AccessExclusiveLock      ALTER TABLE ausleihe RENAME COLUMN von TO beginn
+   ShareLock                CREATE INDEX ON ausleihe (exemplar_id)
+   ShareRowExclusiveLock    ALTER TABLE ausleihe ADD CONSTRAINT fk_ex FOREIGN KEY (exemplar_id) REFERENCES exemplar NOT VALID
+   ShareRowExclusiveLock    ALTER TABLE ausleihe ADD CONSTRAINT fk_ex FOREIGN KEY (exemplar_id) REFERENCES exemplar NOT VALID
+   AccessExclusiveLock      ALTER TABLE ausleihe ADD CONSTRAINT c_von CHECK (von IS NOT NULL) NOT VALID
+   VALIDATE: ShareUpdateExclusiveLock
+H13 bestanden: Sperrstufen der Anweisungen aus pg_locks
+H14 bestanden: CREATE INDEX CONCURRENTLY läuft nicht in einer Transaktion
+H15 bestanden: gelöschte Spalte wieder angelegt: die Werte bleiben weg
+H16 bestanden: vor dem COMMIT lässt sich DROP COLUMN zurückrollen
+H17 bestanden: Altfehler: Regel scheitert sofort, mit NOT VALID gilt sie ab jetzt
+H18 bestanden: neue und geänderte Zeilen werden geprüft, auch fehlerhafte alte
+H19 bestanden: VALIDATE scheitert bis zur Bereinigung, danach ist die Regel gültig
+file:///<pglite>/chunk-DFZEZSL3.js:1
+[minifizierte Quellzeile aus PGlite im Stacktrace gekürzt]
+[minifizierte Quellzeile aus PGlite im Stacktrace gekürzt]
+
+error: syntax error at or near "NOT"
+    at pe.Oe (file:///<pglite>/chunk-DFZEZSL3.js:1:18272)
+    at pe.tt (file:///<pglite>/chunk-DFZEZSL3.js:1:15658)
+    at pe.parse (file:///<pglite>/chunk-DFZEZSL3.js:1:14332)
+    at Socket.<anonymous> (file:///<harness>/pglite-ersatz/index.js:92:46)
+    at Socket.emit (node:events:509:28)
+    at addChunk (node:internal/streams/readable:563:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    at Readable.push (node:internal/streams/readable:394:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23) {
+  length: 92,
+  severity: 'ERROR',
+  code: '42601',
+  detail: undefined,
+  hint: undefined,
+  position: '45',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'scan.l',
+  line: '1248',
+  routine: 'scanner_yyerror',
+  query: 'ALTER TABLE ausleihe\n  ADD CONSTRAINT nn_ex NOT NULL exemplar_id NOT VALID',
+  params: undefined,
+  queryOptions: undefined
+}
+
+Node.js v24.15.0
+
+==== kapitel-11.mjs (Exitcode 1) ====
+PostgreSQL 17.12, SQLite 3.51.3
+   PostgreSQL 19: permission denied for table mitglied
+   PostgreSQL 19: permission denied for table ausleihe
+   PostgreSQL 19: must be owner of table ausleihe
+   PostgreSQL 19: must be owner of table mitglied
+   PostgreSQL 19: permission denied for schema public
+   PostgreSQL 19: permission denied for table mitglied
+K1 bestanden: Listing Rechte: bib_programm löscht nur Vormerkungen und ändert das Schema nicht; es leiht aus, weil es UPDATE auf mitglied für den Trigger zu R2 hat, ohne dieses Recht nicht
+   PostgreSQL 19: permission denied for table mitglied
+   PostgreSQL 19: permission denied for table mitglied
+   PostgreSQL 19: permission denied for table ausleihe
+K2 bestanden: Spaltenrecht verbirgt die Anschrift; die Sicht liefert Zahlen ohne Zugriff auf ausleihe
+   PostgreSQL 19: permission denied for table standort
+   PostgreSQL 19: permission denied for table standort
+K3 bestanden: Vorgabe-Rechte gelten nur für Tabellen, die danach angelegt werden
+K4 bestanden: Zeilenschutz ohne Richtlinie: das Portal sieht keine Zeile
+K5 bestanden: mit Richtlinie sieht das Portal nur die Zeilen der eingestellten Mitgliedsnummer
+K6 bestanden: die Einstellung kann die Sitzung selbst ändern: kein Schutz gegen ein übernommenes Programm
+K7 bestanden: Eigentümer umgeht den Zeilenschutz, mit FORCE nicht; Superuser und BYPASSRLS immer
+K8 bestanden: Sicht ohne security_invoker zeigt 4 Zeilen, mit security_invoker 1
+K9 bestanden: drei Tabellen hängen an mitglied; die Auskunft zu Mitglied 1 sammelt alle
+   PostgreSQL 19: update or delete on table "ausleihe" violates foreign key constraint "gebuehr_ausleihe_id_fkey" on table "gebuehr"
+   PostgreSQL 19: update or delete on table "ausleihe" violates foreign key constraint "gebuehr_ausleihe_id_fkey" on table "gebuehr"
+K10 bestanden: Listing Frist: bezahlte Gebühr und erledigte Ausleihen weg, gezählt; offene Gebühr bleibt (ohne die Bedingung Fehler); zweiter Lauf ändert nichts
+   PostgreSQL 19: update or delete on table "mitglied" violates foreign key constraint "vormerkung_mitglied_id_fkey" on table "vormerkung"
+   PostgreSQL 19: update or delete on table "mitglied" violates foreign key constraint "ausleihe_mitglied_id_fkey" on table "ausleihe"
+   PostgreSQL 19: update or delete on table "mitglied" violates foreign key constraint "ausleihe_mitglied_id_fkey" on table "ausleihe"
+K34 bestanden: nach der Frist ist Mitglied 3 löschbar; offene Gebühr und offene Ausleihe verhindern es; kein Fremdschlüssel mit Kaskade oder SET NULL
+   PostgreSQL 19: duplicate key value violates unique constraint "mitglied_email_key"
+K11 bestanden: markierte Zeile bleibt lesbar und sperrt UNIQUE; Teilindex gilt nur für aktive Zeilen
+K12 bestanden: eine bekannte Ausleihe verrät die übrigen; md5 der Nummer ist durch Probieren umkehrbar; 4 von 4 Kombinationen sind einmalig
+K13 bestanden: 1000 erkennbar erfundene Testpersonen mit Adressen unter example.org
+   PostgreSQL 19: permission denied for table mitglied
+   PostgreSQL 19: permission denied for table ausleihe
+   PostgreSQL 19: permission denied for table vormerkung
+K27 bestanden: die Aushilfe erfasst Vormerkungen, liest aber weder Anschriften noch Ausleihen
+K28 bestanden: gleiche Zeilen, andere Zeitzone oder anderes Datumsformat: andere Prüfsumme
+K30 bestanden: mit set_config(…, true) fällt die Einstellung am Ende der Transaktion zurück, mit SET bleibt sie in der Sitzung
+   PostgreSQL 19: permission denied to set role "portal_m2"
+K35 bestanden: eigene Rolle je Mitglied: die Richtlinie über current_user lässt sich nicht durch eine Einstellung umlenken
+   PostgreSQL 19: permission denied for table ohne_wechsel
+K31 bestanden: ohne SET ROLE gehört die neue Tabelle dem Migrationskonto und erhält keine Vorgaberechte, mit SET ROLE gehört sie bib_besitzer
+K37 bestanden: zusammengesetzt: alle 3 Mitglieder samt Anschrift, als Parameter keines; eingeschleustes set_config stellt den Zeilenschutz auf Mitglied 2 um
+   PostgreSQL 19: cannot insert multiple commands into a prepared statement
+K38 bestanden: angehängtes DELETE: im einfachen Protokoll alle Vormerkungen gelöscht, im erweiterten Protokoll abgewiesen
+K39 bestanden: ORDER BY $1 läuft ohne Fehler und sortiert nicht; feste Liste für die Sortierspalte (Lösung Aufgabe 5)
+   PostgreSQL 19: Tabelle ausleihe; DROP TABLE werk ist nicht vorgesehen
+K40 bestanden: Listing dynamisch: Angriffstext zählt 0 statt 3 (Fassung mit ||); nicht vorgesehene Tabelle abgewiesen; %I und %L maskieren
+K36 bestanden: Löschkonto ohne Richtlinie: Lauf ohne Fehler, 0 Zeilen gelöscht; mit Richtlinie (Listing): 3 abgelaufene Ausleihen und die bezahlte Gebühr weg, offene bleiben
+   PostgreSQL 19: permission denied for table ausleihe
+K46 bestanden: Richtlinie ohne FOR gilt für alle Befehle: erst GRANT DELETE entscheidet, dann löscht das Programm
+   PostgreSQL 19: permission denied for table aenderung
+   PostgreSQL 19: permission denied for table aenderung
+   PostgreSQL 19: permission denied for function protokolliere
+   PostgreSQL 19: must be owner of table ausleihe
+   PostgreSQL 19: permission denied for table ausleihe
+K45 bestanden: Listing Protokoll: Rückgabe mit Anmeldung bib_programm festgehalten; Programm kann Protokoll nicht lesen, löschen, Funktion nicht rufen, Trigger nicht abschalten; TRUNCATE ohne Eintrag
+K50 bestanden: Funktion ohne Superuser als Eigentümer protokolliert weiter; nach DELETE steht die Mitgliedsnummer im Protokoll, bis dessen Einträge eigens gelöscht werden
+   PostgreSQL 19: permission denied for function intern
+K51 bestanden: neue Funktion: von jeder Rolle ausführbar, nach REVOKE ... FROM PUBLIC abgewiesen
+   PostgreSQL 19: duplicate key value violates unique constraint "t_pkey"
+K52 bestanden: zweite erlaubende Richtlinie öffnet die verborgene Zeile, einschränkende schließt sie; INSERT verrät den verborgenen Schlüssel; TRUNCATE leert trotz Zeilenschutz
+   PostgreSQL 19: insert or update on table "zusammen" violates foreign key constraint "zusammen_mandant_id_mitglied_id_fkey"
+   PostgreSQL 19: new row violates row-level security policy for table "zusammen"
+K53 bestanden: Mandant 1 legt mit einfachem Fremdschlüssel einen Verweis auf ein Mitglied von Mandant 2 an; der zusammengesetzte weist ihn ab
+K54 bestanden: LIKE mit Parameter: % liefert alle 3 Namen, maskiert keinen; maskierte gewöhnliche Eingabe findet weiterhin
+K14 bestanden: Dateikopie ohne WAL-Datei enthält 1 von 2 Zeilen, VACUUM INTO beide
+K15 bestanden: SQLite: gelöschter Text bleibt in der Datei bis VACUUM; mit secure_delete=ON nicht
+Server: PostgreSQL 17.12
+K29 bestanden: bestätigte Änderung erst nach dem Wechsel der WAL-Datei im Archiv (archive_timeout nicht gesetzt)
+K16 bestanden: Listing dump (pg_dump -Fc, createdb, pg_restore): 8 Tabellen mit gleicher Zeilenzahl und Prüfsumme
+K48 bestanden: nach entfernter CHECK-Regel und zurückgesetzter Sequenz bleiben Zeilenzahlen und Prüfsummen gleich; erst der Vergleich des Katalogs zeigt den Unterschied
+K17 bestanden: die 4 gelöschten Ausleihen sind zurück, das danach angelegte Mitglied fehlt
+   pg_restore: error: could not read from input file: end of file
+K18 bestanden: abgeschnittener Abzug: pg_restore -l läuft ohne Fehler, das Zurückspielen scheitert
+   warning: errors ignored on restore: 9
+K19 bestanden: Standard: halb gefüllte Datenbank; --single-transaction: nichts angelegt
+   pg_dump: error: query failed: ERROR:  query would be affected by row-level security policy for table "ausleihe"
+K20 bestanden: pg_dump bricht bei Zeilenschutz ab; mit --enable-row-security fehlt 1 von 2 Zeilen ohne Fehlermeldung
+K21 bestanden: ohne oder mit falschem Kennwort keine Anmeldung; DELETE wird abgewiesen
+   pg_verifybackup: error: checksum mismatch for file "PG_VERSION"
+K22 bestanden: pg_verifybackup nimmt die Basissicherung an und meldet eine veränderte Datei
+K23 bestanden: PITR bis zum Wiederherstellungspunkt: Stand mit dem neuen Mitglied, vor dem Löschen
+   ERROR:  role "bib_besitzer" does not exist
+K24 bestanden: ohne Rollen scheitert das Zurückspielen; nach pg_dumpall --globals-only gelingt es
+K25 bestanden: Mitglied 3 ist nach dem Rückspielen wieder da und wird anhand des Protokolls erneut gelöscht
+K26 bestanden: nach DELETE und CHECKPOINT findet SELECT nichts, die Tabellendatei enthält den Text noch
+   nach VACUUM in der Tabellendatei: erste Anordnung false, zweite true
+K33 bestanden: auch nach VACUUM können die Bytes in der Tabellendatei stehen; im WAL stehen sie weiterhin
+K32 bestanden: während pg_dump läuft, gehen Lesen und Schreiben weiter; ALTER TABLE läuft in lock_timeout
+Messung (Median aus 3 Läufen): Ausleihen; Datenbank MiB; Abzug MiB; pg_dump s; pg_restore s
+   10000; 10.5; 0.12; 0.79; 1.36
+   100000; 25.8; 0.63; 0.64; 5.33
+   1000000; 174.5; 5.76; 1.62; 62.63
+Spannweite der 3 Läufe: Ausleihen; pg_dump s von-bis; pg_restore s von-bis
+   10000; 0.73-1.00; 1.21-1.46
+   100000; 0.63-0.71; 5.21-5.35
+   1000000; 1.37-1.90; 59.85-63.11
+   Rechner: Windows, 22 logische Prozessoren, 63 GiB Arbeitsspeicher
+K49 bestanden: Standby (asynchron) erhält die Zeilen und danach ihr Löschen; Schreiben wird dort abgewiesen
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Serverstart fehlgeschlagen, siehe Protokoll
+
+1 !== 0
+
+    at start (file:///<paket>/pruefprogramme/kapitel-11.mjs:649:10)
+    at file:///<paket>/pruefprogramme/kapitel-11.mjs:1018:3
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0
+
+==== kapitel-12.mjs (Exitcode 0) ====
+PostgreSQL 17.12 (PGlite), SQLite 3.51.3, Node v24.15.0
+M1 bestanden: SQLite ohne Einschalten: Waise angenommen und bleibt; je Verbindung, nicht in offener Transaktion; node:sqlite schaltet selbst ein
+M2 bestanden: SQLite (WAL): lesen neben dem Schreiber; zweiter Schreiber erhält "database is locked"
+   zweiter Server: PostgreSQL 17.12
+M3 bestanden: PostgreSQL: zwei Schreiber an zwei Zeilen zugleich; dieselbe Zeile wartet; Lesen geht weiter
+M16 bestanden: UNLOGGED: nach geordnetem Neustart noch da, nach hartem Abbruch (immediate) leer
+M4 bestanden: PostgreSQL vergibt Rechte an Rollen; SQLite kennt GRANT und REVOKE nicht
+M5 bestanden: Listing jsonb: Tippfehler "sprahce" wird angenommen; die Abfrage übergeht den Datensatz ohne Meldung
+M6 bestanden: Listing jsonb: CHECK erst nach Korrektur und Altbestand; lehnt Fehlendes ab, prüft den Wert nicht
+M20 bestanden: ? allein trifft Zeichenkette und Liste; die Regel mit jsonb_typeof weist beide ab
+M21 bestanden: || ersetzt das gleichnamige Feld samt Inhalt (hoehe ist weg), andere Felder bleiben
+M7 bestanden: eingebettete Anschrift: nach einer Teiländerung hat ein Mitglied zwei Anschriften
+M8 bestanden: nachgestellt: über den Schlüssel ein Zugriff, über den Inhalt muss das Programm alles lesen
+   to_tsvector('german', 'Die Gärten am Meer') = 'gart':2 'meer':4
+M9 bestanden: LIKE findet nur "Der Garten"; deutsche Volltextsuche auch "Gärten", nicht "Gärtnern"
+M10 bestanden: FTS5 (unicode61): "Garten" trifft "Gärten" durch Entfernen der Punkte; "Meere" trifft nichts
+   Tippfehler "Gaten": Der Garten 0.44; Die Gärten am Meer 0.33
+M11 bestanden: Tippfehler: Volltext findet nichts, Trigramm-Ähnlichkeit stellt "Der Garten" voran
+   Kosinusabstand zur Anfrage (0.9; 0.3): Der Garten 0.005; Beete anlegen 0.010; Das Meer 0.581
+M12 bestanden: Ähnlichkeit als Rechnung: nächste Nachbarn nach Kosinusabstand
+M22 bestanden: Listing Suche: der GIN-Index wird nur bei to_tsvector('german', titel) benutzt (enable_seqscan = off)
+M23 bestanden: Partitionierung: PRIMARY KEY (nr) abgewiesen; mit (nr, von) ist nr nicht mehr allein eindeutig; ein Jahr lässt sich abtrennen
+M18 bestanden: SQLite mit Rollback-Journal: COMMIT scheitert neben einem Leser; während exklusiver Sperre liest niemand
+M19 bestanden: WAL: Lesetransaktion kann nach fremdem COMMIT nicht schreiben, ohne die Wartezeit von 2 s auszuschöpfen; mit BEGIN IMMEDIATE gelingt es
+M13 bestanden: Listing Entscheidung: ab dem Stichtag in der Abfrage; kein Eintrag ersetzt sich selbst
+M17 bestanden: Listing Entscheidung: Ersetzen nur durch höhere Nummer, kein Ring; mit "nicht sich selbst" fiele ein Ring aus der Wiedervorlage
+M14 bestanden: SQLite ohne STRICT nimmt Text in eine integer-Spalte, mit STRICT nicht
+M15 bestanden: eindeutiger Teilindex gegen eine zweite offene Ausleihe in SQLite und PostgreSQL
+
+==== gesamtablauf.mjs (Exitcode 0) ====
+Server: PostgreSQL 17.12
+Z1 bestanden: leerer Cluster (PostgreSQL 17.12), Datenbank bib, buecherei.sql: 8 Tabellen, 2 Trigger
+   bib_programm: permission denied for table mitglied; must be owner of table ausleihe
+Z2 bestanden: Rollen nach Listing Rechte; bib_programm meldet sich mit Kennwort an, löscht keine Mitglieder und ändert das Schema nicht
+   abgewiesen: schon fünf offene Ausleihen; Frist bei Beginn: 28 Tage; conflicting key value violates exclusion constraint "ausleihe_ohne_ueberschneidung"
+Z3 bestanden: als bib_programm: sechste offene Ausleihe (R2), falsche Frist (R3) und überlappender Nachtrag (S5) abgewiesen
+Z4 bestanden: Listing Protokoll: Rückgabe mit Anmeldung bib_programm festgehalten; Programm kann das Protokoll weder lesen noch den Trigger abschalten
+Z5 bestanden: Löschlauf als bib_loeschlauf: Ausleihen 1 und 4 und die bezahlte Gebühr gelöscht, Statistik 2, offene Gebühr bleibt; das Protokoll nennt beide Löschungen mit Anmeldung
+Z6 bestanden: pg_dump -Fc, pg_dumpall --globals-only und pg_hba.conf gesichert; Sollwerte für 10 Tabellen (Zeilen: aenderung 3, ausleih_statistik 2, ausleihe 6, exemplar 7, gebuehr 1, mitglied 3, person 0, vormerkung 0, werk 7, werk_person 0)
+   ohne Rollen: role "bib_besitzer" does not exist
+   Rollen eingespielt; erwartete Meldung: role "postgres" already exists
+Z7 bestanden: Cluster gelöscht; im neuen Cluster scheitert pg_restore ohne Rollen und hinterlässt nichts (--single-transaction); Rollen aus pg_dumpall eingespielt
+Z8 bestanden: im neuen Cluster: alle Tabellen mit gleichen Zeilenzahlen und Prüfsummen; altes Kennwort, Rechte, Trigger R2, Protokoll und Zeilenschutz wirken wie vorher; die neue Ausleihe erhält Nummer 12, wie im alten Cluster
+Gesamtablauf bestanden, Server gestoppt.
+
+==== uebertragen.mjs (Exitcode 0) ====
+PostgreSQL 17.12
+   23514: new row for relation "buchung" violates check constraint "buchung_check"
+   23P01: conflicting key value violates exclusion constraint "buchung_int8range_tstzrange_excl"
+U1 bestanden: Telefon in einer Zeile der Gruppe; Ende = Beginn 23514; Saal 19-21 Uhr 23P01, ab 20 Uhr angenommen
+   23P01: conflicting key value violates exclusion constraint "buchung_int8range_tstzrange_excl"
+U2 bestanden: nach der Absage Saal 18:30-19:30 Uhr vergeben, abgesagte Buchung bleibt stehen; Absage zurücknehmen 23P01
+U3 bestanden: 28.3.2027 1:30 bis 3:30 Uhr in Europe/Berlin: Dauer 01:00:00
+U4 bestanden: Listing freie Räume, 4.12.2026 18-20 Uhr: Keller, Kursraum
+   23505: duplicate key value violates unique constraint "eine_adresse"
+U5 bestanden: eindeutiger Index über lower(email): dieselbe Adresse mit großem Anfangsbuchstaben 23505
+   23505: duplicate key value violates unique constraint "eine_aktive_anmeldung"
+   23514: new row for relation "anmeldung" violates check constraint "anmeldung_check"
+U6 bestanden: zweite offene Anmeldung derselben Person 23505, nach Abmeldung erneut möglich; Abmeldung vor Anmeldung 23514
+   23514: Kurs ist voll
+   23514: Kurs ist voll
+U7 bestanden: dritte Anmeldung im Kurs mit 2 Plätzen 23514; nach einer Abmeldung angenommen; Abmeldung zurücknehmen 23514
+U8 bestanden: Listing freie Plätze: Spanisch A1 12, Töpfern 0 (mit count(*) wären es 11 beim Sprachkurs); Plätze auf 1 verringert: angenommen, -1 frei

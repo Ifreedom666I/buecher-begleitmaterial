@@ -1,0 +1,24 @@
+Python 3.14.4, Windows
+ok   R1 die Standardroute 0.0.0.0/0 enthält jede IPv4-Adresse
+ok   R2 Nachbar im eigenen Netz: direkt, nicht über den Router
+ok   R3 fremdes Ziel: nur die Standardroute passt, also zum Router
+ok   R4 mehrere Einträge passen: das längste Präfix gewinnt (/24 vor /16 vor /0)
+ok   R5 gleich lange Einträge: die kleinere Metrik gewinnt
+ok   R6 ohne passenden Eintrag gibt es keinen Weg
+ok   R7 mit Hop-Limit 1, 2, 3, 4 meldet sich je der nächste Router
+ok   R8 mit Hop-Limit 5 kommt das Paket durch vier Router an
+ok   R9 auch in einer Schleife endet ein Paket spätestens nach 255 Stationen
+ok   R10 jedes System trägt seine Nummer vorn an den Pfad; der Ursprung steht hinten
+ok   R11 kein Pfad enthält dieselbe Nummer zweimal
+ok   R12 fällt eine Leitung aus, bleibt ein längerer Weg
+ok   R13 zieht der Ursprung seine Ankündigung zurück, hat niemand mehr einen Weg
+ok   R14 64496 bis 64511 sind für Beispiele reserviert
+ok   R15 ein längeres Präfix eines Fremden zieht die Pakete an sich
+ok   R16 richtige Nummer und Länge: Valid
+ok   R17 fremde Nummer oder zu langes Präfix: Invalid
+ok   R18 nichts hinterlegt: NotFound
+ok   R19 Get-NetRoute: 30 IPv4-Einträge, 3 Standardroute, Felder vorhanden
+ok   R20 route print zeigt eine Zeile 0.0.0.0 mit Maske 0.0.0.0
+ok   R21 tracert -d zu example.com: 5 Zeilen, davon 0 nur mit Sternchen
+ok   R22 RIPEstat zu 104.20.23.154 (example.com): Präfix 104.20.16.0/20, autonomes System 13335
+0 Fehler

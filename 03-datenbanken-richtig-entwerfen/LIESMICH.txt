@@ -1,0 +1,8 @@
+Begleitpaket zu „Datenbanken richtig entwerfen – Von der ersten Tabelle bis zum laufenden Betrieb“
+B.Eng. Arthur Hardy Kotsch
+Fassung 1.1.0 vom 5.12.2026
+
+Anfangen:           README.md (Überblick) und INSTALLATION.md (Schritt für Schritt)
+Einstiegslabor:     starte-einstieg.cmd (Windows) oder sh starte-einstieg.sh
+Alle Prüfungen:     starte-alle.cmd (Windows) oder sh starte-alle.sh
+Nutzungsrechte:     LIZENZ.md (noch keine Lizenz gewählt: alle Rechte vorbehalten)

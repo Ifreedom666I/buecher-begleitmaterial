@@ -1,0 +1,21 @@
+Python 3.14.4, Windows
+ok   V1 eine IPv6-Adresse ist 16 Byte lang, also 128 Bit
+ok   V2 340.282.366.920.938.463.463.374.607.431.768.211.456 Adressen, das sind 2 hoch 96 je IPv4-Adresse
+ok   V3 führende Nullen weg, lange Nullfolge als ::  ->  2001:db8::1
+ok   V4 ein einzelnes Nullfeld wird nicht zu ::
+ok   V5 gekürzt wird die längste Nullfolge
+ok   V6 bei gleich langen Folgen die erste
+ok   V7 Großbuchstaben werden klein geschrieben
+ok   V8 ein /56 enthält 256 Netze /64, ein /48 65.536
+ok   V9 die ersten 64 Bit sind das Netz, die letzten 64 die Schnittstellenkennung
+ok   V10 Beispieladressen liegen in ihren Blöcken; fd.. gehört zu fc00::/7
+ok   V11 ::1 ist Loopback, :: ist unbestimmt, ff02::1 Multicast, fe80::1 link-local
+ok   V12 Lösungen der fünf Kürzungsaufgaben
+ok   V13 Köpfe ohne Zusätze: IPv4 20 Byte, IPv6 40 Byte
+ok   V14 aus der Geräteadresse abgeleitet: fe80::200:5eff:fe00:5301; man sieht sie darin wieder
+ok   V15 1000 zufällige Kennungen im selben Präfix sind alle verschieden
+ok   V16 IPv6 gesund: IPv6 gewinnt; IPv6 tot: IPv4 nach 250 ms plus eigener Zeit
+ok   V17 ein Datagramm an ::1 kommt beim eigenen Rechner an
+info keine IPv6-Adressen zu example.com erhalten: [Errno 11004] getaddrinfo failed
+
+0 Fehler

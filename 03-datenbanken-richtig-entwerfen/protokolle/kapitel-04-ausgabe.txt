@@ -1,0 +1,30 @@
+==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 24 bestanden, 0 übersprungen ====
+PostgreSQL 19.0, SQLite 3.51.3
+B1 bestanden: zwei Mitglieder mit gleichen Angaben unterscheidet nur die Nummer
+B2 bestanden: Schlüssel nur aus Werk und Person weist die zweite Rolle ab, mit Rolle nicht
+B3 bestanden: zwei Übersetzungen eines Originals; Vorlage ohne zugehöriges Werk abgewiesen
+B4 bestanden: Selbstbezug abgewiesen, gegenseitiger Bezug zweier Werke angenommen
+B5 bestanden: Verbund der drei Paarlisten liefert vier Zeilen, eine davon nie erfasst
+B6 bestanden: nach der zweiten Ausleihe ist die erste am Exemplar nicht mehr zu finden
+B7 bestanden: Paar als Schlüssel weist die zweite Ausleihe ab, eigene Nummer nimmt sie an
+B8 bestanden: halboffen: kein Überschneiden, aber angrenzend; geschlossen: Überschneidung; Normalform halboffen (PostgreSQL)
+   PostgreSQL: syntax error at or near "SYSTEM"
+   PostgreSQL: syntax error at or near "ROW"
+B9 bestanden: Systemzeit nach Standardschreibweise wird von PostgreSQL nicht verstanden
+B10 bestanden: ohne UNIQUE zwei Ausweise je Mitglied, mit UNIQUE nur einer
+B11 bestanden: Exemplar ohne Werk: ohne NOT NULL angenommen, mit NOT NULL abgewiesen
+   Zielschema: 12 Prüfbedingungen, Trigger ausleihe.ausleihe_frist, ausleihe.ausleihe_grenze, 1 Ausschlussregel
+B12 bestanden: 7 Tabellen, 6 Fremdschlüssel; im Zielschema dieselben Spalten und Schlüssel, dazu praesenz, belegt und die Regeln aus Kapitel 7
+B13 bestanden: Mitglied mit zurückgegebener Ausleihe ist nicht löschbar, ohne Ausleihe schon
+B14 bestanden: PostgreSQL legt für ausleihe nur ausleihe_pkey an
+B15 bestanden: ein Werk ohne Exemplar wird angenommen und per Abfrage gefunden
+B16 bestanden: verfügbare Exemplare folgen allein aus den Ausleihen
+B22 bestanden: Zielschema: Präsenzexemplar G-P gilt als verfügbar, mit AND NOT e.praesenz nicht
+B17 bestanden: achte Tabelle wie im Zielschema; zweite Vormerkung desselben Werks durch dasselbe Mitglied abgewiesen
+B18 bestanden: auch nach Erledigung bleibt die erneute Vormerkung gesperrt
+B19 bestanden: UNIQUE: ein Platz nur einmal belegt, mehrfach NULL erlaubt; NULLS NOT DISTINCT nur einmal (PostgreSQL)
+B20 bestanden: n:m: mehrere Wörter je Werk und mehrere Werke je Wort
+B21 bestanden: Bandnummer 1 je Werk einmal, bei verschiedenen Werken mehrfach
+B23 bestanden: EAV: Text als Jahr, vertipptes Merkmal und fehlender Titel angenommen; Spalten weisen ab (PostgreSQL)
+B24 bestanden: polymorpher Verweis ins Leere angenommen; zwei Fremdschlüssel mit CHECK weisen ab; Listing ausgeführt

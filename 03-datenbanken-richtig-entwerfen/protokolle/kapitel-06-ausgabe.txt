@@ -1,0 +1,32 @@
+==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 26 bestanden, 0 übersprungen ====
+PostgreSQL 19.0, SQLite 3.51.3
+D1 bestanden: titel -> werk_id galt nur, bis ein zweites Werk gleich hieß
+D2 bestanden: Hülle, Schlüssel und Normalform aller Beispiele nachgerechnet
+D3 bestanden: Gleichheit findet 1 statt 2 Werke, LIKE %Weber% findet 3
+D4 bestanden: trotz UNIQUE: Doppelte, Leeres und zweite Schreibweise im Text angenommen
+D5 bestanden: eine Zeile je Autor: 2 Treffer, doppelte Zuordnung abgelehnt; Listing ausgeführt
+D6 bestanden: Korrektur in einer Zeile: Werk 1 hat zwei Titel
+D7 bestanden: ein Werk ohne beteiligte Person lässt sich nicht eintragen
+D8 bestanden: letzte Beteiligung gelöscht: der Titel ist verschwunden
+D9 bestanden: über werk_id verlustfrei; über rolle 5 statt 3 Zeilen
+D10 bestanden: Widerspruch und Verlust vorher; Zerlegung verlustfrei
+D11 bestanden: ein zweiter Ort zur selben Postleitzahl wird abgelehnt
+D12 bestanden: BCNF-Zerlegung verlustfrei, aber die Regel je Gebiet geht verloren
+D13 bestanden: nach der Regeländerung: festgeschrieben 100, neu gerechnet 150
+D14 bestanden: Regelverlauf rechnet 100 nach, bis jemand eine alte Zeile ändert
+D15 bestanden: Sicht stets aktuell; generierte Spalte nur aus der eigenen Zeile
+D16 bestanden: PostgreSQL: veraltet (3) bis REFRESH (4); SQLite kennt sie nicht
+D17 bestanden: Trigger nur für INSERT: Zähler weicht ab; leeren Zähler findet nur IS DISTINCT FROM
+D18 bestanden: große Tabelle in vier Relationen, Verbund liefert sie zurück
+D19 bestanden: Aufgaben 2 und 3 nachgerechnet
+D20 bestanden: Hülle von (signatur, von) vollständig; signatur allein nicht
+D21 bestanden: Synthese: vier Relationen; Mitwirkende erst mit Schlüsselrelation vollständig
+   A -> BC ableitbar: Erweiterung nur links false, XZ -> YZ true
+D22 bestanden: A -> BC folgt erst mit der Erweiterung XZ -> YZ; nur links erweitert nicht
+   PostgreSQL: w ohne DISTINCT, EXCEPT beidseitig 0, Zeilen 3 / 5
+   SQLite: w ohne DISTINCT, EXCEPT beidseitig 0, Zeilen 3 / 5
+D23 bestanden: EXCEPT beidseitig leer, aber 3 statt 5 Zeilen; der Vergleich mit Vielfachheit merkt es
+D24 bestanden: zwei verschiedene minimale Überdeckungen derselben Abhängigkeiten
+D25 bestanden: beide Relationen mit Fremdschlüssel setzen beide Regeln durch; Listing ausgeführt
+D26 bestanden: BCNF, aber nicht 4NF: Zerlegung verlustfrei genau bei erfüllter Abhängigkeit

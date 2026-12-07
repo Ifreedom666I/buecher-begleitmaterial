@@ -1,0 +1,81 @@
+==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 35 bestanden, 0 übersprungen ====
+PostgreSQL 19.0, SQLite 3.51.3
+T1 bestanden: Listing 1 läuft; jede Zeile hat dieselben benannten Spalten
+   PostgreSQL: invalid input syntax for type integer: "zwölf"
+T2 bestanden: Typ: PostgreSQL weist Text in integer ab, SQLite speichert ihn
+T3 bestanden: eine Tabelle ohne Schlüssel nimmt zwei gleiche Zeilen an
+T30 bestanden: Bedingung über den Wert trifft beide gleichen Zeilen; ctid bzw. rowid trennt sie
+   PostgreSQL: duplicate key value violates unique constraint "mitglied_pkey"
+   SQLite: UNIQUE constraint failed: mitglied.mitglied_id
+T4 bestanden: derselbe Wert im Primärschlüssel wird abgelehnt
+T5 bestanden: ein zweiter gleicher Name wird angenommen; die Suche liefert zwei Zeilen
+   PostgreSQL: multiple primary keys for table "zwei" are not allowed
+   SQLite: table "zwei" has more than one primary key
+T6 bestanden: ein zweiter Primärschlüssel wird abgelehnt
+   PostgreSQL: duplicate key value violates unique constraint "mitglied_ausweis_key"
+   SQLite: UNIQUE constraint failed: mitglied.ausweis
+T7 bestanden: UNIQUE sichert einen weiteren Schlüssel
+   PostgreSQL: null value in column "ausweis" of relation "mitglied" violates not-null constraint
+   SQLite: NOT NULL constraint failed: mitglied.ausweis
+   PostgreSQL: duplicate key value violates unique constraint "nur_einmal_ausweis_key"
+T31 bestanden: UNIQUE allein: zwei Zeilen ohne Ausweis; mit NOT NULL oder NULLS NOT DISTINCT abgewiesen
+   PostgreSQL: duplicate key value violates unique constraint "standplatz_pkey"
+   SQLite: UNIQUE constraint failed: standplatz.regal, standplatz.fach
+T8 bestanden: zusammengesetzter Schlüssel: erst das Paar ist eindeutig
+   PostgreSQL: null value in column "code" of relation "kennung" violates not-null constraint
+   SQLite: NOT NULL constraint failed: ohne.code
+   SQLite: NOT NULL constraint failed: streng.code
+   SQLite: NOT NULL constraint failed: gesetzt.code
+T9 bestanden: NULL im Schlüssel: PostgreSQL lehnt ab; SQLite je nach Tabelle
+   PostgreSQL: insert or update on table "ausleihe" violates foreign key constraint "ausleihe_mitglied_id_fkey"
+   SQLite: FOREIGN KEY constraint failed
+T10 bestanden: SQLite prüft den Fremdschlüssel erst nach PRAGMA foreign_keys; Meldungen wie im Listing
+   PostgreSQL: insert or update on table "ueber_ausweis" violates foreign key constraint "ueber_ausweis_ausweis_fkey"
+   SQLite: FOREIGN KEY constraint failed
+   PostgreSQL: there is no unique constraint matching given keys for referenced table "mitglied"
+   SQLite: foreign key mismatch - "ueber_ort" referencing "mitglied"
+T11 bestanden: Verweis auf UNIQUE geht, auf eine nicht eindeutige Spalte nicht
+T12 bestanden: ohne NOT NULL geht NULL am Fremdschlüssel durch
+   PostgreSQL: insert or update on table "band" violates foreign key constraint "band_regal_fach_fkey"
+   PostgreSQL: null value in column "fach" of relation "band_streng" violates not-null constraint
+   SQLite: FOREIGN KEY constraint failed
+   SQLite: NOT NULL constraint failed: band_streng.fach
+   PostgreSQL: insert or update on table "band_voll" violates foreign key constraint "band_voll_regal_fach_fkey"
+T32 bestanden: Verweis (99, NULL) angenommen; NOT NULL oder MATCH FULL weisen ihn ab
+   PostgreSQL: update or delete on table "mitglied" violates foreign key constraint "ausleihe_mitglied_id_fkey" on table "ausleihe"
+   SQLite: FOREIGN KEY constraint failed
+T13 bestanden: ein Mitglied mit Ausleihen lässt sich nicht löschen
+   PostgreSQL: insert or update on table "person" violates foreign key constraint "person_buerge_id_fkey"
+   SQLite: FOREIGN KEY constraint failed
+T14 bestanden: selbstbezüglicher Fremdschlüssel
+T15 bestanden: WHERE wählt die passenden Zeilen, ORDER BY sortiert
+T16 bestanden: die Spaltenwahl behält Doppelte, DISTINCT entfernt sie
+T17 bestanden: der Verbund führt Zeilen zusammen; Ben Roth fehlt darin
+T18 bestanden: alle drei Operationen zusammen; ein Verbund über den Namen mischt Ausleihen
+T19 bestanden: Vergleiche mit NULL treffen nicht, IS NULL trifft
+T33 bestanden: DISTINCT, GROUP BY, UNION fassen NULL zusammen; IS NOT DISTINCT FROM trifft
+T20 bestanden: AND, OR und NOT mit unbekannt
+T21 bestanden: die leere Zeichenkette ist ein Wert und nicht NULL
+   PostgreSQL: duplicate key value violates unique constraint "ausleihe_pkey"
+   SQLite: UNIQUE constraint failed: ausleihe.ausleihe_id
+T22 bestanden: nach ROLLBACK ist auch die gelungene Einfügung verschwunden
+T23 bestanden: nach COMMIT wirken beide Schritte
+   PostgreSQL: duplicate key value violates unique constraint "ausleihe_pkey"
+   SQLite: UNIQUE constraint failed: ausleihe.ausleihe_id
+T24 bestanden: eine einzelne Anweisung wirkt ganz oder gar nicht
+   PostgreSQL: duplicate key value violates unique constraint "ausleihe_pkey"
+   SQLite: UNIQUE constraint failed: ausleihe.ausleihe_id
+   PostgreSQL: current transaction is aborted, commands ignored until end of transaction block
+T25 bestanden: COMMIT nach Fehler: PostgreSQL verwirft alles, SQLite nicht
+   SQLite, zweite Verbindung: vor COMMIT 2 Ausleihen, danach 3
+   PostgreSQL 19.0 (Server), zweite Sitzung: vor COMMIT 2, danach 3
+T26 bestanden: unbestätigte Änderungen sieht die zweite Verbindung nicht
+   einstieg.mjs: 14 Ausgabezeilen wie im Listing, darunter Fehler 23505: duplicate key value violates unique constraint "mitglied_ausweis_key"; Fehler 23503: insert or update on table "ausleihe" violates foreign key constraint "ausleihe_mitglied_id_fkey"
+T34 bestanden: Einstiegslabor: einstieg.mjs gibt zu Listing 1.1 und den fünf Schritten genau die gedruckten Zeilen aus
+T35 bestanden: Labor in SQLite: mit Prüfung wie gedruckt; ohne sie Mitglied 9 angenommen, drei Ausleihen
+T27 bestanden: Aufgabe 2: zwei Namen, mit OR ort IS NULL drei
+T28 bestanden: Aufgabe 3: zwei Zeilen, beide Ada Berg mit A-1
+   PostgreSQL: insert or update on table "ausleihe" violates foreign key constraint "ausleihe_mitglied_id_fkey"
+   SQLite: FOREIGN KEY constraint failed
+T29 bestanden: Aufgabe 5: PostgreSQL keine, SQLite die erste Ausleihe

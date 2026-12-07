@@ -1,0 +1,16 @@
+==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 8 bestanden, 0 übersprungen ====
+Server: PostgreSQL 19.0
+Z1 bestanden: leerer Cluster (PostgreSQL 19.0), Datenbank bib, buecherei.sql: 8 Tabellen, 2 Trigger
+   bib_programm: permission denied for table mitglied; must be owner of table ausleihe
+Z2 bestanden: Rollen nach Listing Rechte; bib_programm meldet sich mit Kennwort an, löscht keine Mitglieder und ändert das Schema nicht
+   abgewiesen: schon fünf offene Ausleihen; Frist bei Beginn: 28 Tage; conflicting key value violates exclusion constraint "ausleihe_ohne_ueberschneidung"
+Z3 bestanden: als bib_programm: sechste offene Ausleihe (R2), falsche Frist (R3) und überlappender Nachtrag (S5) abgewiesen
+Z4 bestanden: Listing Protokoll: Rückgabe mit Anmeldung bib_programm festgehalten; Programm kann das Protokoll weder lesen noch den Trigger abschalten
+Z5 bestanden: Löschlauf als bib_loeschlauf: Ausleihen 1 und 4 und die bezahlte Gebühr gelöscht, Statistik 2, offene Gebühr bleibt; das Protokoll nennt beide Löschungen mit Anmeldung
+Z6 bestanden: pg_dump -Fc, pg_dumpall --globals-only und pg_hba.conf gesichert; Sollwerte für 10 Tabellen (Zeilen: aenderung 3, ausleih_statistik 2, ausleihe 6, exemplar 7, gebuehr 1, mitglied 3, person 0, vormerkung 0, werk 7, werk_person 0)
+   ohne Rollen: role "bib_besitzer" does not exist
+   Rollen eingespielt; erwartete Meldung: role "postgres" already exists
+Z7 bestanden: Cluster gelöscht; im neuen Cluster scheitert pg_restore ohne Rollen und hinterlässt nichts (--single-transaction); Rollen aus pg_dumpall eingespielt
+Z8 bestanden: im neuen Cluster: alle Tabellen mit gleichen Zeilenzahlen und Prüfsummen; altes Kennwort, Rechte, Trigger R2, Protokoll und Zeilenschutz wirken wie vorher; die neue Ausleihe erhält Nummer 12, wie im alten Cluster
+Gesamtablauf bestanden, Server gestoppt.

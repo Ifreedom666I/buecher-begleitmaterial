@@ -1,0 +1,34 @@
+merkmal;wert
+cpu;Intel(R) Core(TM) Ultra 7 155H
+logische Kerne;22
+Hauptspeicher GiB;63
+Betriebssystem;Windows_NT 10.0.26300
+node;v24.15.0
+datum;2026-12-05T19:19:40.790Z
+server_version;19.0
+shared_buffers;128MB
+work_mem;4MB
+maintenance_work_mem;64MB
+fsync;on
+synchronous_commit;on
+full_page_writes;on
+wal_level;replica
+max_wal_size;1GB
+checkpoint_timeout;5min
+autovacuum;on
+jit;off
+CPU-Last % vor: ADD COLUMN, feste Vorgabe;14.7
+CPU-Last % vor: ADD COLUMN, flüchtige Vorgabe;18.1
+CPU-Last % vor: ADD CHECK, sofort geprüft;20.3
+CPU-Last % vor: ADD CHECK, NOT VALID;12.7
+CPU-Last % vor: VALIDATE CONSTRAINT;10.8
+CPU-Last % vor: SET NOT NULL ohne CHECK;18.3
+CPU-Last % vor: SET NOT NULL mit gültigem CHECK;16.6
+CPU-Last % vor: NOT NULL NOT VALID;24.3
+CPU-Last % vor: VALIDATE NOT NULL;14.6
+CPU-Last % vor: Umfüllen Durchgang 0;16.6
+CPU-Last % vor: Umfüllen Durchgang 1;11.5
+CPU-Last % vor: Umfüllen Durchgang 2;31.9
+CPU-Last % vor: Umfüllen Durchgang 3;20.9
+CPU-Last % vor: Umfüllen Durchgang 4;32.0
+CPU-Last % vor: Umfüllen Durchgang 5;10.2

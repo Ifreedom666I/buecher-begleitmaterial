@@ -1,0 +1,79 @@
+==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 40 bestanden, 0 übersprungen ====
+PostgreSQL 19.0 (PGlite), SQLite 3.51.3
+C1 bestanden: ISBN als Schlüssel weist den zweiten Band ab, Signatur trennt sie; Listing ausgeführt
+C2 bestanden: Beispiel 978-92-95055-12: Summe 126, Prüfziffer 4; UNIQUE prüft nicht
+C35 bestanden: ohne Formregel zwei Schreibweisen derselben ISBN; das gemeinsame Schema verlangt 13 Ziffern ab 978 oder 979
+C3 bestanden: natürlicher Schlüssel: Änderung abgewiesen, mit CASCADE nachgezogen
+   Nummern nach Abbruch und Fehler: 1, 4
+C4 bestanden: Identität: kein eigener Wert ohne Zusatz, Lücken nach Abbruch
+C38 bestanden: BY DEFAULT: Wert von Hand führt später zu doppeltem Schlüssel
+C39 bestanden: SQLite: NULL im Primärschlüssel möglich; mit NOT NULL, WITHOUT ROWID, STRICT nicht
+C5 bestanden: SQLite vergibt die höchste Nummer neu, mit AUTOINCREMENT nicht
+C6 bestanden: int endet bei 2147483647; 4 und 8 Byte; 1000 je Tag > 5000 Jahre
+C7 bestanden: uuidv7 aufsteigend, uuidv4 ungeordnet; 16 Byte, als Text 36 Zeichen
+   Indexgröße in MiB nach Zeilen (Block 8 KiB, je 1000 Zeilen):
+   bigint: 40000:0.88  80000:1.73  120000:2.58  160000:3.45  200000:4.30
+   uuidv7: 40000:1.22  80000:2.43  120000:3.63  160000:4.83  200000:6.04
+   uuidv4: 40000:1.66  80000:3.25  120000:4.39  160000:6.46  200000:8.34
+   Verhältnis uuidv4/uuidv7: 1.38, uuidv7/bigint: 1.40
+C8 bestanden: bei 200000 Zeilen: Index bigint < uuidv7 < uuidv4
+C9 bestanden: timestamptz: ein Zeitpunkt, Anzeige nach Sitzungszone
+C10 bestanden: timestamp verwirft den Versatz; SQLite rechnet nach UTC um
+C11 bestanden: Umstellung 28.3.2027: 1 Tag und 24 Stunden sind verschieden; Listing ausgeführt
+C40 bestanden: 02:30 fehlt im März und kommt im Oktober zweimal; 1 day je nach Sitzungszone 23 oder 24 h
+C12 bestanden: Frist als date; BETWEEN zählt Mitternacht des Folgetags mit
+C32 bestanden: CURRENT_DATE hängt an der Zeitzone der Sitzung
+   zehnmal 0,10: float8 0.9999999999999999, numeric 1.00
+C13 bestanden: Gleitkomma trifft Zehntel nicht, numeric und Cent schon
+   10,00 / 6: money $1.66, numeric gerundet 1.67
+C14 bestanden: numeric rundet die Mitte von null weg, float8 zur geraden Zahl
+   CHECK (betrag > 0) mit NaN und 2,50: Summe NaN, Maximum NaN
+C33 bestanden: NaN besteht betrag > 0 und macht die Summe zu NaN; mit <> NaN abgewiesen
+   gemeinsames Schema: eintritt infinity 23514, rueckgabe infinity 23514, erfasst -infinity 23514
+C34 bestanden: infinity besteht faellig >= von, -infinity steht vorn; das gemeinsame Schema weist beide ab
+C15 bestanden: Rest verteilt: 334 + 333 + 333 = 1000 Cent; gerundet nur 9,99; bei -1000 nur -999
+C16 bestanden: WHERE behält nur wahr; eine Zeile fällt aus beiden Hälften
+C17 bestanden: NOT IN mit NULL liefert nichts, NOT EXISTS das Mitglied 2
+C18 bestanden: CHECK und UNIQUE lassen NULL durch; NULL schlägt die Vorgabe
+C36 bestanden: UNIQUE (a, b) nimmt (1, NULL) zweimal; ISBN darf fehlen, Signatur nicht
+C19 bestanden: Zeichen sind nicht Bytes; als Zahl verliert 01067 die Null
+C20 bestanden: zerlegtes ü erst normalisiert gleich; IS NFC NORMALIZED weist es ab; passt nicht in varchar(6)
+C21 bestanden: SQLite NOCASE faltet nur die ASCII-Buchstaben
+C22 bestanden: Index über lower(): Normalform bleibt; Kollation C lässt Ü groß
+C24 bestanden: ein Monat nach dem 31.3.: PostgreSQL 30.4., SQLite ohne floor 1.5.
+C25 bestanden: erst runden, dann addieren: 0,39; erst addieren: 0,38
+C26 bestanden: leerer Text ist nicht NULL; CHECK mit btrim, Tabulator bleibt
+C31 bestanden: SQLite: Index erbt die Sortierfolge der Spalte
+C27 bestanden: zusammengesetzter Schlüssel: zwei Rollen ja, dieselbe zweimal nein
+C23 bestanden: Lösung der Übung: sieben falsche Einfügungen scheitern
+PostgreSQL 19.0 on x86_64-windows
+   ICU-Kollationsversion von de_wb: 153.136
+   "C": Mueller, Muffler, Muller, Mulz, Müller, Zander, muster, Özdemir
+   de_wb: Mueller, Muffler, Muller, Müller, Mulz, muster, Özdemir, Zander
+   de_tb: Mueller, Müller, Muffler, Muller, Mulz, muster, Özdemir, Zander
+C28 bestanden: Byte-Folge, Wörterbuch und Telefonbuch ordnen verschieden; Listing ausgeführt
+C29 bestanden: nichtdeterministische Kollation: Vergleich und UNIQUE ohne Groß
+   Plan mit C: Limit |   ->  Index Only Scan using gross_c on gross
+   Plan mit de_wb: Limit |   ->  Sort |         Sort Key: name COLLATE de_wb |         ->  Bitmap Heap Scan on gross |               ->  Bitmap Index Scan on gross_c
+C30 bestanden: ein Index dient nur Abfragen mit seiner Kollation
+   Einstellungen: block_size=8192, shared_buffers=128MB, fsync=on, synchronous_commit=on, full_page_writes=on, autovacuum=on, max_parallel_workers_per_gather=2
+   Lauf 1 bigint: 0.88  1.73  2.58  3.45  4.30 MiB, Blattdichte 89.95 %
+   Lauf 1 uuidv7: 1.22  2.43  3.63  4.83  6.04 MiB, Blattdichte 89.91 %
+   Lauf 1 uuidv4: 1.50  3.11  4.63  6.16  8.27 MiB, Blattdichte 65.77 %
+   Lauf 2 uuidv7: 1.22  2.43  3.63  4.83  6.04 MiB, Blattdichte 89.91 %
+   Lauf 2 uuidv4: 1.52  3.03  4.59  6.13  8.41 MiB, Blattdichte 64.66 %
+   Lauf 2 bigint: 0.88  1.73  2.58  3.45  4.30 MiB, Blattdichte 89.95 %
+   Lauf 3 uuidv4: 1.51  3.01  4.66  6.09  8.28 MiB, Blattdichte 65.64 %
+   Lauf 3 bigint: 0.88  1.73  2.58  3.45  4.30 MiB, Blattdichte 89.95 %
+   Lauf 3 uuidv7: 1.22  2.43  3.63  4.83  6.04 MiB, Blattdichte 89.91 %
+   Lauf 4 bigint: 0.88  1.73  2.58  3.45  4.30 MiB, Blattdichte 89.95 %
+   Lauf 4 uuidv7: 1.22  2.43  3.63  4.83  6.04 MiB, Blattdichte 89.91 %
+   Lauf 4 uuidv4: 1.55  3.08  4.65  6.03  8.24 MiB, Blattdichte 65.95 %
+   Lauf 5 uuidv7: 1.22  2.43  3.63  4.83  6.04 MiB, Blattdichte 89.91 %
+   Lauf 5 uuidv4: 1.52  3.02  4.63  6.06  8.39 MiB, Blattdichte 64.78 %
+   Lauf 5 bigint: 0.88  1.73  2.58  3.45  4.30 MiB, Blattdichte 89.95 %
+   Median bigint: 0.88  1.73  2.58  3.45  4.30 MiB; bei 200000 Zeilen 4.30 bis 4.30; Blattdichte Median 90.0 %
+   Median uuidv7: 1.22  2.43  3.63  4.83  6.04 MiB; bei 200000 Zeilen 6.04 bis 6.04; Blattdichte Median 89.9 %
+   Median uuidv4: 1.52  3.03  4.63  6.09  8.28 MiB; bei 200000 Zeilen 8.24 bis 8.41; Blattdichte Median 65.6 %
+C37 bestanden: fünf Läufe: Index bigint < uuidv7 < uuidv4, Blattseiten bei uuidv4 schlechter gefüllt

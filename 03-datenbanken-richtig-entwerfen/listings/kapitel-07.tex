@@ -1,0 +1,131 @@
+% Auszug aus kapitel-07.tex (Buch „Datenbanken richtig entwerfen“, B.Eng. Arthur Hardy Kotsch),
+% Begleitpaket 1.1.0 vom 5.12.2026: nur die Listings, unverändert, in der Reihenfolge des Buchs.
+
+\begin{lstlisting}[language=SQL,caption={Präsenzexemplare lassen sich nicht verleihen},label={lst:k07-praesenz},float=htb]
+ALTER TABLE exemplar
+  ADD UNIQUE (exemplar_id, praesenz);
+ALTER TABLE ausleihe
+  ADD COLUMN praesenz boolean NOT NULL DEFAULT false
+    CONSTRAINT kein_praesenzexemplar CHECK (NOT praesenz),
+  DROP CONSTRAINT ausleihe_exemplar_id_fkey,
+  ADD CONSTRAINT ausleihe_exemplar_fkey
+    FOREIGN KEY (exemplar_id, praesenz)
+    REFERENCES exemplar (exemplar_id, praesenz);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Verworfen: den Verweis beim Löschen leeren},label={lst:k07-anonym},float=htb]
+CREATE TABLE ausleihe (
+  ausleihe_id int PRIMARY KEY,
+  mitglied_id int REFERENCES mitglied ON DELETE SET NULL,
+  rueckgabe   date,
+  CONSTRAINT offen_braucht_mitglied
+    CHECK (rueckgabe IS NOT NULL OR mitglied_id IS NOT NULL));
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Eindeutig nur unter den offenen Ausleihen},label={lst:k07-teil},float=htb]
+CREATE UNIQUE INDEX eine_offene_ausleihe
+  ON ausleihe (exemplar_id) WHERE rueckgabe IS NULL;
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Ausschlussregel über Exemplar und Zeitraum},label={lst:k07-excl},float=htb]
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+CREATE TABLE belegung (
+  exemplar_id int NOT NULL,
+  zeitraum    daterange NOT NULL,
+  CONSTRAINT keine_ueberschneidung
+    EXCLUDE USING gist (exemplar_id WITH =, zeitraum WITH &&));
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Höchstens fünf offene Ausleihen je Mitglied},label={lst:k07-trigger},float=htb]
+CREATE FUNCTION hoechstens_fuenf() RETURNS trigger
+  LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.rueckgabe IS NULL THEN
+    UPDATE mitglied SET name = name
+      WHERE mitglied_id = NEW.mitglied_id;
+    IF (SELECT count(*) FROM ausleihe
+        WHERE mitglied_id = NEW.mitglied_id
+          AND rueckgabe IS NULL
+          AND ausleihe_id IS DISTINCT FROM NEW.ausleihe_id) >= 5 THEN
+      RAISE EXCEPTION 'schon fünf offene Ausleihen'
+        USING ERRCODE = 'check_violation';
+    END IF;
+  END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER ausleihe_grenze
+  BEFORE INSERT OR UPDATE OF mitglied_id, rueckgabe ON ausleihe
+  FOR EACH ROW EXECUTE FUNCTION hoechstens_fuenf();
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Frist bei Beginn: 28 Tage},label={lst:k07-frist},float=htb]
+CREATE FUNCTION frist_bei_beginn() RETURNS trigger
+  LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.faellig <> NEW.von + 28 THEN
+    RAISE EXCEPTION 'Frist bei Beginn: 28 Tage'
+      USING ERRCODE = 'check_violation';
+  END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER ausleihe_frist
+  BEFORE INSERT ON ausleihe
+  FOR EACH ROW EXECUTE FUNCTION frist_bei_beginn();
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Zeitraum als berechnete Spalte (ab PostgreSQL~18)},label={lst:k07-overlaps},float=htb]
+CREATE TABLE verleih (
+  exemplar_id int  NOT NULL,
+  von         date NOT NULL,
+  rueckgabe   date,
+  zeitraum    daterange
+    GENERATED ALWAYS AS (daterange(von, rueckgabe)) STORED,
+  CONSTRAINT verleih_ohne_ueberschneidung
+    UNIQUE (exemplar_id, zeitraum WITHOUT OVERLAPS));
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Überschneidungen im Schema der Bücherei},label={lst:k07-belegt},float=htb]
+ALTER TABLE ausleihe
+  ADD COLUMN belegt daterange NOT NULL
+    GENERATED ALWAYS AS (CASE WHEN rueckgabe <= von
+      THEN daterange(von, von, '[]')
+      ELSE daterange(von, rueckgabe) END) STORED,
+  ADD CONSTRAINT ausleihe_ohne_ueberschneidung
+    EXCLUDE USING gist (int8range(exemplar_id, exemplar_id, '[]') WITH =,
+                        belegt WITH &&);
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Ändern nur, wenn der Stand noch stimmt},label={lst:k07-version},float=htb]
+UPDATE ausleihe SET faellig = $1, version = version + 1
+WHERE ausleihe_id = $2 AND version = $3;
+-- 1 Zeile: gespeichert. 0 Zeilen: neu lesen.
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Eine ganze Transaktion höchstens dreimal versuchen},label={lst:k07-wiederholen},float=htb]
+async function wiederholen(transaktion, hoechstens = 3) {
+  for (let versuch = 1; ; versuch++) {
+    try {
+      return await transaktion();  // BEGIN ... COMMIT, sonst ROLLBACK
+    } catch (fehler) {
+      const kurz = ['40001', '40P01'].includes(fehler.code);
+      if (!kurz || versuch === hoechstens) throw fehler;
+      await new Promise(r => setTimeout(r,
+        2 ** versuch * 10 + Math.random() * 10));
+    }
+  }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=SQL,caption={Eine Anfrage nur einmal wirken lassen},label={lst:k07-anfrage},float=htb]
+CREATE TABLE anfrage (
+  anfrage_id  uuid PRIMARY KEY,
+  inhalt      text NOT NULL,
+  ausleihe_id int REFERENCES ausleihe);
+
+BEGIN;
+INSERT INTO anfrage (anfrage_id, inhalt) VALUES ($1, $2)
+  ON CONFLICT (anfrage_id) DO NOTHING;
+-- 0 Zeilen: vorhandene Antwort lesen, sonst:
+-- Ausleihe eintragen und in anfrage vermerken
+COMMIT;
+\end{lstlisting}

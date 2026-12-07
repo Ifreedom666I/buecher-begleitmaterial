@@ -1,0 +1,769 @@
+reihe;variante;parameter;phase;lauf;wert;einheit
+anweisung;ADD COLUMN, feste Vorgabe;;aufwaermen;1;2.59;ms
+anweisung;ADD COLUMN, feste Vorgabe;;aufwaermen;2;0.54;ms
+anweisung;ADD COLUMN, feste Vorgabe;;aufwaermen;3;0.3;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;4;0.29;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;5;0.51;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;6;0.42;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;7;0.47;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;8;0.33;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;9;0.32;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;10;0.27;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;11;0.27;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;12;0.51;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;13;0.4;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;14;0.29;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;15;0.26;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;16;0.25;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;17;0.23;ms
+anweisung;ADD COLUMN, feste Vorgabe;;gewertet;18;0.39;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;aufwaermen;1;1652.92;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;aufwaermen;2;1089.59;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;aufwaermen;3;1272.42;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;4;1094.08;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;5;1642.7;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;6;1135.55;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;7;1216.55;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;8;1081.47;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;9;1067.44;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;10;1136.63;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;11;1317.87;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;12;1093.86;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;13;979.82;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;14;1131.56;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;15;1106.94;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;16;1060.91;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;17;1077.56;ms
+anweisung;ADD COLUMN, flüchtige Vorgabe;;gewertet;18;1139.83;ms
+anweisung;ADD CHECK, sofort geprüft;;aufwaermen;1;46.22;ms
+anweisung;ADD CHECK, sofort geprüft;;aufwaermen;2;43.34;ms
+anweisung;ADD CHECK, sofort geprüft;;aufwaermen;3;34.48;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;4;38.13;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;5;37.5;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;6;35.26;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;7;34.62;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;8;36.87;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;9;40.04;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;10;34.54;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;11;40.42;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;12;39.2;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;13;34.85;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;14;34.68;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;15;36;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;16;37.31;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;17;36.46;ms
+anweisung;ADD CHECK, sofort geprüft;;gewertet;18;37.89;ms
+anweisung;ADD CHECK, NOT VALID;;aufwaermen;1;0.44;ms
+anweisung;ADD CHECK, NOT VALID;;aufwaermen;2;0.41;ms
+anweisung;ADD CHECK, NOT VALID;;aufwaermen;3;0.36;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;4;0.33;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;5;0.31;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;6;0.34;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;7;0.41;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;8;0.22;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;9;0.21;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;10;0.26;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;11;0.34;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;12;0.3;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;13;0.28;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;14;0.21;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;15;0.25;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;16;0.22;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;17;0.25;ms
+anweisung;ADD CHECK, NOT VALID;;gewertet;18;0.21;ms
+anweisung;VALIDATE CONSTRAINT;;aufwaermen;1;42.02;ms
+anweisung;VALIDATE CONSTRAINT;;aufwaermen;2;43.05;ms
+anweisung;VALIDATE CONSTRAINT;;aufwaermen;3;41.51;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;4;39.53;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;5;39.61;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;6;35.38;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;7;44.69;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;8;40.54;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;9;39.8;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;10;37.27;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;11;37.05;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;12;37.9;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;13;42.24;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;14;39.04;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;15;35.53;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;16;38.95;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;17;43.87;ms
+anweisung;VALIDATE CONSTRAINT;;gewertet;18;42.43;ms
+anweisung;SET NOT NULL ohne CHECK;;aufwaermen;1;34.67;ms
+anweisung;SET NOT NULL ohne CHECK;;aufwaermen;2;26.85;ms
+anweisung;SET NOT NULL ohne CHECK;;aufwaermen;3;32.81;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;4;27.68;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;5;26.74;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;6;28.74;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;7;27.25;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;8;26.78;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;9;28.21;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;10;25.42;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;11;26.45;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;12;31.3;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;13;26.7;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;14;29.76;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;15;30.56;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;16;33.59;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;17;34.57;ms
+anweisung;SET NOT NULL ohne CHECK;;gewertet;18;36.49;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;aufwaermen;1;0.27;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;aufwaermen;2;0.47;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;aufwaermen;3;0.35;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;4;0.34;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;5;0.3;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;6;0.16;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;7;0.3;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;8;0.17;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;9;0.25;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;10;0.3;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;11;0.15;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;12;0.26;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;13;0.16;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;14;0.17;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;15;0.17;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;16;0.15;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;17;0.15;ms
+anweisung;SET NOT NULL mit gültigem CHECK;;gewertet;18;0.22;ms
+anweisung;NOT NULL NOT VALID;;aufwaermen;1;0.41;ms
+anweisung;NOT NULL NOT VALID;;aufwaermen;2;0.36;ms
+anweisung;NOT NULL NOT VALID;;aufwaermen;3;0.32;ms
+anweisung;NOT NULL NOT VALID;;gewertet;4;0.29;ms
+anweisung;NOT NULL NOT VALID;;gewertet;5;0.32;ms
+anweisung;NOT NULL NOT VALID;;gewertet;6;0.29;ms
+anweisung;NOT NULL NOT VALID;;gewertet;7;0.28;ms
+anweisung;NOT NULL NOT VALID;;gewertet;8;0.35;ms
+anweisung;NOT NULL NOT VALID;;gewertet;9;0.28;ms
+anweisung;NOT NULL NOT VALID;;gewertet;10;0.28;ms
+anweisung;NOT NULL NOT VALID;;gewertet;11;0.27;ms
+anweisung;NOT NULL NOT VALID;;gewertet;12;0.17;ms
+anweisung;NOT NULL NOT VALID;;gewertet;13;0.27;ms
+anweisung;NOT NULL NOT VALID;;gewertet;14;0.25;ms
+anweisung;NOT NULL NOT VALID;;gewertet;15;0.17;ms
+anweisung;NOT NULL NOT VALID;;gewertet;16;0.16;ms
+anweisung;NOT NULL NOT VALID;;gewertet;17;0.27;ms
+anweisung;NOT NULL NOT VALID;;gewertet;18;1.88;ms
+anweisung;VALIDATE NOT NULL;;aufwaermen;1;44.27;ms
+anweisung;VALIDATE NOT NULL;;aufwaermen;2;31.84;ms
+anweisung;VALIDATE NOT NULL;;aufwaermen;3;34.12;ms
+anweisung;VALIDATE NOT NULL;;gewertet;4;32.96;ms
+anweisung;VALIDATE NOT NULL;;gewertet;5;30.48;ms
+anweisung;VALIDATE NOT NULL;;gewertet;6;29.83;ms
+anweisung;VALIDATE NOT NULL;;gewertet;7;31.19;ms
+anweisung;VALIDATE NOT NULL;;gewertet;8;29.49;ms
+anweisung;VALIDATE NOT NULL;;gewertet;9;33.74;ms
+anweisung;VALIDATE NOT NULL;;gewertet;10;28.6;ms
+anweisung;VALIDATE NOT NULL;;gewertet;11;28.72;ms
+anweisung;VALIDATE NOT NULL;;gewertet;12;30.07;ms
+anweisung;VALIDATE NOT NULL;;gewertet;13;27.84;ms
+anweisung;VALIDATE NOT NULL;;gewertet;14;24.56;ms
+anweisung;VALIDATE NOT NULL;;gewertet;15;25.27;ms
+anweisung;VALIDATE NOT NULL;;gewertet;16;25.66;ms
+anweisung;VALIDATE NOT NULL;;gewertet;17;26.63;ms
+anweisung;VALIDATE NOT NULL;;gewertet;18;28.44;ms
+umfuellen;eine Anweisung;;aufwaermen;1;6873.01;ms
+umfuellen;Portion;1/1;aufwaermen;1;46.8;ms
+umfuellen;Portion;1/2;aufwaermen;1;41.59;ms
+umfuellen;Portion;1/3;aufwaermen;1;57.43;ms
+umfuellen;Portion;1/4;aufwaermen;1;56.95;ms
+umfuellen;Portion;1/5;aufwaermen;1;60.85;ms
+umfuellen;Portion;1/6;aufwaermen;1;57.05;ms
+umfuellen;Portion;1/7;aufwaermen;1;48.17;ms
+umfuellen;Portion;1/8;aufwaermen;1;46.24;ms
+umfuellen;Portion;1/9;aufwaermen;1;39.34;ms
+umfuellen;Portion;1/10;aufwaermen;1;43.48;ms
+umfuellen;Portion;1/11;aufwaermen;1;71.25;ms
+umfuellen;Portion;1/12;aufwaermen;1;51.45;ms
+umfuellen;Portion;1/13;aufwaermen;1;61.55;ms
+umfuellen;Portion;1/14;aufwaermen;1;63.4;ms
+umfuellen;Portion;1/15;aufwaermen;1;62.84;ms
+umfuellen;Portion;1/16;aufwaermen;1;46.77;ms
+umfuellen;Portion;1/17;aufwaermen;1;67.16;ms
+umfuellen;Portion;1/18;aufwaermen;1;71.45;ms
+umfuellen;Portion;1/19;aufwaermen;1;44.88;ms
+umfuellen;Portion;1/20;aufwaermen;1;64.94;ms
+umfuellen;Portion;1/21;aufwaermen;1;57.91;ms
+umfuellen;Portion;1/22;aufwaermen;1;56.81;ms
+umfuellen;Portion;1/23;aufwaermen;1;51.25;ms
+umfuellen;Portion;1/24;aufwaermen;1;68.9;ms
+umfuellen;Portion;1/25;aufwaermen;1;67.03;ms
+umfuellen;Portion;1/26;aufwaermen;1;64.38;ms
+umfuellen;Portion;1/27;aufwaermen;1;54.06;ms
+umfuellen;Portion;1/28;aufwaermen;1;60.49;ms
+umfuellen;Portion;1/29;aufwaermen;1;64.59;ms
+umfuellen;Portion;1/30;aufwaermen;1;46.5;ms
+umfuellen;Portion;1/31;aufwaermen;1;52.37;ms
+umfuellen;Portion;1/32;aufwaermen;1;42.92;ms
+umfuellen;Portion;1/33;aufwaermen;1;43.78;ms
+umfuellen;Portion;1/34;aufwaermen;1;43.16;ms
+umfuellen;Portion;1/35;aufwaermen;1;40.91;ms
+umfuellen;Portion;1/36;aufwaermen;1;50.56;ms
+umfuellen;Portion;1/37;aufwaermen;1;52.33;ms
+umfuellen;Portion;1/38;aufwaermen;1;63.44;ms
+umfuellen;Portion;1/39;aufwaermen;1;62.85;ms
+umfuellen;Portion;1/40;aufwaermen;1;47.38;ms
+umfuellen;Portion;1/41;aufwaermen;1;46.91;ms
+umfuellen;Portion;1/42;aufwaermen;1;64.13;ms
+umfuellen;Portion;1/43;aufwaermen;1;47.11;ms
+umfuellen;Portion;1/44;aufwaermen;1;45.03;ms
+umfuellen;Portion;1/45;aufwaermen;1;48.2;ms
+umfuellen;Portion;1/46;aufwaermen;1;45.94;ms
+umfuellen;Portion;1/47;aufwaermen;1;52.68;ms
+umfuellen;Portion;1/48;aufwaermen;1;51.39;ms
+umfuellen;Portion;1/49;aufwaermen;1;43.76;ms
+umfuellen;Portion;1/50;aufwaermen;1;70.5;ms
+umfuellen;Portion;1/51;aufwaermen;1;57.49;ms
+umfuellen;Portion;1/52;aufwaermen;1;51.91;ms
+umfuellen;Portion;1/53;aufwaermen;1;54.92;ms
+umfuellen;Portion;1/54;aufwaermen;1;43.87;ms
+umfuellen;Portion;1/55;aufwaermen;1;48.33;ms
+umfuellen;Portion;1/56;aufwaermen;1;54.97;ms
+umfuellen;Portion;1/57;aufwaermen;1;49.1;ms
+umfuellen;Portion;1/58;aufwaermen;1;59.67;ms
+umfuellen;Portion;1/59;aufwaermen;1;46.36;ms
+umfuellen;Portion;1/60;aufwaermen;1;56.94;ms
+umfuellen;Portion;1/61;aufwaermen;1;53.54;ms
+umfuellen;Portion;1/62;aufwaermen;1;49.86;ms
+umfuellen;Portion;1/63;aufwaermen;1;63.34;ms
+umfuellen;Portion;1/64;aufwaermen;1;50.11;ms
+umfuellen;Portion;1/65;aufwaermen;1;63.46;ms
+umfuellen;Portion;1/66;aufwaermen;1;46.12;ms
+umfuellen;Portion;1/67;aufwaermen;1;53.36;ms
+umfuellen;Portion;1/68;aufwaermen;1;48.13;ms
+umfuellen;Portion;1/69;aufwaermen;1;70.26;ms
+umfuellen;Portion;1/70;aufwaermen;1;47.21;ms
+umfuellen;Portion;1/71;aufwaermen;1;62.1;ms
+umfuellen;Portion;1/72;aufwaermen;1;50.42;ms
+umfuellen;Portion;1/73;aufwaermen;1;62.06;ms
+umfuellen;Portion;1/74;aufwaermen;1;50.68;ms
+umfuellen;Portion;1/75;aufwaermen;1;52.51;ms
+umfuellen;Portion;1/76;aufwaermen;1;46.91;ms
+umfuellen;Portion;1/77;aufwaermen;1;55.8;ms
+umfuellen;Portion;1/78;aufwaermen;1;65.03;ms
+umfuellen;Portion;1/79;aufwaermen;1;49.69;ms
+umfuellen;Portion;1/80;aufwaermen;1;44.37;ms
+umfuellen;Portion;1/81;aufwaermen;1;43.31;ms
+umfuellen;Portion;1/82;aufwaermen;1;65.32;ms
+umfuellen;Portion;1/83;aufwaermen;1;49.24;ms
+umfuellen;Portion;1/84;aufwaermen;1;51.06;ms
+umfuellen;Portion;1/85;aufwaermen;1;67.32;ms
+umfuellen;Portion;1/86;aufwaermen;1;52.23;ms
+umfuellen;Portion;1/87;aufwaermen;1;53.27;ms
+umfuellen;Portion;1/88;aufwaermen;1;51.28;ms
+umfuellen;Portion;1/89;aufwaermen;1;47.35;ms
+umfuellen;Portion;1/90;aufwaermen;1;47.54;ms
+umfuellen;Portion;1/91;aufwaermen;1;47.49;ms
+umfuellen;Portion;1/92;aufwaermen;1;58.23;ms
+umfuellen;Portion;1/93;aufwaermen;1;66.2;ms
+umfuellen;Portion;1/94;aufwaermen;1;49.9;ms
+umfuellen;Portion;1/95;aufwaermen;1;57.07;ms
+umfuellen;Portion;1/96;aufwaermen;1;79.82;ms
+umfuellen;Portion;1/97;aufwaermen;1;49.74;ms
+umfuellen;Portion;1/98;aufwaermen;1;47.73;ms
+umfuellen;Portion;1/99;aufwaermen;1;50.08;ms
+umfuellen;Portion;1/100;aufwaermen;1;56.56;ms
+umfuellen;eine Anweisung;;gewertet;2;8407.77;ms
+umfuellen;Portion;2/1;gewertet;2;37.36;ms
+umfuellen;Portion;2/2;gewertet;2;32.52;ms
+umfuellen;Portion;2/3;gewertet;2;43.07;ms
+umfuellen;Portion;2/4;gewertet;2;35.47;ms
+umfuellen;Portion;2/5;gewertet;2;34.3;ms
+umfuellen;Portion;2/6;gewertet;2;35.79;ms
+umfuellen;Portion;2/7;gewertet;2;34.53;ms
+umfuellen;Portion;2/8;gewertet;2;35.17;ms
+umfuellen;Portion;2/9;gewertet;2;37.22;ms
+umfuellen;Portion;2/10;gewertet;2;36.44;ms
+umfuellen;Portion;2/11;gewertet;2;32.18;ms
+umfuellen;Portion;2/12;gewertet;2;35.36;ms
+umfuellen;Portion;2/13;gewertet;2;34.9;ms
+umfuellen;Portion;2/14;gewertet;2;36.99;ms
+umfuellen;Portion;2/15;gewertet;2;33.25;ms
+umfuellen;Portion;2/16;gewertet;2;32.27;ms
+umfuellen;Portion;2/17;gewertet;2;34.16;ms
+umfuellen;Portion;2/18;gewertet;2;34.65;ms
+umfuellen;Portion;2/19;gewertet;2;35.4;ms
+umfuellen;Portion;2/20;gewertet;2;35.93;ms
+umfuellen;Portion;2/21;gewertet;2;35.46;ms
+umfuellen;Portion;2/22;gewertet;2;35.37;ms
+umfuellen;Portion;2/23;gewertet;2;39.24;ms
+umfuellen;Portion;2/24;gewertet;2;35.21;ms
+umfuellen;Portion;2/25;gewertet;2;42.39;ms
+umfuellen;Portion;2/26;gewertet;2;34.78;ms
+umfuellen;Portion;2/27;gewertet;2;38.17;ms
+umfuellen;Portion;2/28;gewertet;2;38.62;ms
+umfuellen;Portion;2/29;gewertet;2;34.63;ms
+umfuellen;Portion;2/30;gewertet;2;37.69;ms
+umfuellen;Portion;2/31;gewertet;2;33.8;ms
+umfuellen;Portion;2/32;gewertet;2;34.76;ms
+umfuellen;Portion;2/33;gewertet;2;34.15;ms
+umfuellen;Portion;2/34;gewertet;2;34.65;ms
+umfuellen;Portion;2/35;gewertet;2;34.79;ms
+umfuellen;Portion;2/36;gewertet;2;41.78;ms
+umfuellen;Portion;2/37;gewertet;2;33.7;ms
+umfuellen;Portion;2/38;gewertet;2;37.43;ms
+umfuellen;Portion;2/39;gewertet;2;36.77;ms
+umfuellen;Portion;2/40;gewertet;2;35.61;ms
+umfuellen;Portion;2/41;gewertet;2;59.61;ms
+umfuellen;Portion;2/42;gewertet;2;39.88;ms
+umfuellen;Portion;2/43;gewertet;2;37.92;ms
+umfuellen;Portion;2/44;gewertet;2;32.9;ms
+umfuellen;Portion;2/45;gewertet;2;38.17;ms
+umfuellen;Portion;2/46;gewertet;2;35.21;ms
+umfuellen;Portion;2/47;gewertet;2;34.81;ms
+umfuellen;Portion;2/48;gewertet;2;34.75;ms
+umfuellen;Portion;2/49;gewertet;2;33.39;ms
+umfuellen;Portion;2/50;gewertet;2;39.48;ms
+umfuellen;Portion;2/51;gewertet;2;42.63;ms
+umfuellen;Portion;2/52;gewertet;2;38.45;ms
+umfuellen;Portion;2/53;gewertet;2;34.37;ms
+umfuellen;Portion;2/54;gewertet;2;37.2;ms
+umfuellen;Portion;2/55;gewertet;2;40.55;ms
+umfuellen;Portion;2/56;gewertet;2;38.46;ms
+umfuellen;Portion;2/57;gewertet;2;33.07;ms
+umfuellen;Portion;2/58;gewertet;2;34.68;ms
+umfuellen;Portion;2/59;gewertet;2;35.68;ms
+umfuellen;Portion;2/60;gewertet;2;34.61;ms
+umfuellen;Portion;2/61;gewertet;2;39.51;ms
+umfuellen;Portion;2/62;gewertet;2;35.32;ms
+umfuellen;Portion;2/63;gewertet;2;37.11;ms
+umfuellen;Portion;2/64;gewertet;2;37.16;ms
+umfuellen;Portion;2/65;gewertet;2;36.92;ms
+umfuellen;Portion;2/66;gewertet;2;41.2;ms
+umfuellen;Portion;2/67;gewertet;2;33.71;ms
+umfuellen;Portion;2/68;gewertet;2;36.07;ms
+umfuellen;Portion;2/69;gewertet;2;34.94;ms
+umfuellen;Portion;2/70;gewertet;2;36.65;ms
+umfuellen;Portion;2/71;gewertet;2;31.97;ms
+umfuellen;Portion;2/72;gewertet;2;33.61;ms
+umfuellen;Portion;2/73;gewertet;2;31.76;ms
+umfuellen;Portion;2/74;gewertet;2;37.23;ms
+umfuellen;Portion;2/75;gewertet;2;33.28;ms
+umfuellen;Portion;2/76;gewertet;2;39.84;ms
+umfuellen;Portion;2/77;gewertet;2;35.31;ms
+umfuellen;Portion;2/78;gewertet;2;37.24;ms
+umfuellen;Portion;2/79;gewertet;2;31.84;ms
+umfuellen;Portion;2/80;gewertet;2;33.72;ms
+umfuellen;Portion;2/81;gewertet;2;31.35;ms
+umfuellen;Portion;2/82;gewertet;2;35.37;ms
+umfuellen;Portion;2/83;gewertet;2;35.53;ms
+umfuellen;Portion;2/84;gewertet;2;37.64;ms
+umfuellen;Portion;2/85;gewertet;2;32.15;ms
+umfuellen;Portion;2/86;gewertet;2;31.01;ms
+umfuellen;Portion;2/87;gewertet;2;32.25;ms
+umfuellen;Portion;2/88;gewertet;2;34.2;ms
+umfuellen;Portion;2/89;gewertet;2;34.03;ms
+umfuellen;Portion;2/90;gewertet;2;34.65;ms
+umfuellen;Portion;2/91;gewertet;2;35.15;ms
+umfuellen;Portion;2/92;gewertet;2;33.1;ms
+umfuellen;Portion;2/93;gewertet;2;39.91;ms
+umfuellen;Portion;2/94;gewertet;2;39.68;ms
+umfuellen;Portion;2/95;gewertet;2;40.7;ms
+umfuellen;Portion;2/96;gewertet;2;40.76;ms
+umfuellen;Portion;2/97;gewertet;2;34.55;ms
+umfuellen;Portion;2/98;gewertet;2;37.16;ms
+umfuellen;Portion;2/99;gewertet;2;34.19;ms
+umfuellen;Portion;2/100;gewertet;2;35.07;ms
+umfuellen;eine Anweisung;;gewertet;3;8216.53;ms
+umfuellen;Portion;3/1;gewertet;3;49.33;ms
+umfuellen;Portion;3/2;gewertet;3;56;ms
+umfuellen;Portion;3/3;gewertet;3;63.25;ms
+umfuellen;Portion;3/4;gewertet;3;59.85;ms
+umfuellen;Portion;3/5;gewertet;3;47.04;ms
+umfuellen;Portion;3/6;gewertet;3;42.14;ms
+umfuellen;Portion;3/7;gewertet;3;54.82;ms
+umfuellen;Portion;3/8;gewertet;3;49.38;ms
+umfuellen;Portion;3/9;gewertet;3;59.03;ms
+umfuellen;Portion;3/10;gewertet;3;48.75;ms
+umfuellen;Portion;3/11;gewertet;3;68.25;ms
+umfuellen;Portion;3/12;gewertet;3;52.78;ms
+umfuellen;Portion;3/13;gewertet;3;61.92;ms
+umfuellen;Portion;3/14;gewertet;3;66.17;ms
+umfuellen;Portion;3/15;gewertet;3;55.04;ms
+umfuellen;Portion;3/16;gewertet;3;48.75;ms
+umfuellen;Portion;3/17;gewertet;3;63.12;ms
+umfuellen;Portion;3/18;gewertet;3;63.62;ms
+umfuellen;Portion;3/19;gewertet;3;64.18;ms
+umfuellen;Portion;3/20;gewertet;3;49.92;ms
+umfuellen;Portion;3/21;gewertet;3;53.6;ms
+umfuellen;Portion;3/22;gewertet;3;54.28;ms
+umfuellen;Portion;3/23;gewertet;3;70.82;ms
+umfuellen;Portion;3/24;gewertet;3;56.89;ms
+umfuellen;Portion;3/25;gewertet;3;42.07;ms
+umfuellen;Portion;3/26;gewertet;3;57.66;ms
+umfuellen;Portion;3/27;gewertet;3;41.38;ms
+umfuellen;Portion;3/28;gewertet;3;48.43;ms
+umfuellen;Portion;3/29;gewertet;3;61.28;ms
+umfuellen;Portion;3/30;gewertet;3;47.27;ms
+umfuellen;Portion;3/31;gewertet;3;55.68;ms
+umfuellen;Portion;3/32;gewertet;3;53.72;ms
+umfuellen;Portion;3/33;gewertet;3;41.53;ms
+umfuellen;Portion;3/34;gewertet;3;45.39;ms
+umfuellen;Portion;3/35;gewertet;3;43.48;ms
+umfuellen;Portion;3/36;gewertet;3;46.9;ms
+umfuellen;Portion;3/37;gewertet;3;48.37;ms
+umfuellen;Portion;3/38;gewertet;3;41.78;ms
+umfuellen;Portion;3/39;gewertet;3;43.77;ms
+umfuellen;Portion;3/40;gewertet;3;47.45;ms
+umfuellen;Portion;3/41;gewertet;3;45.02;ms
+umfuellen;Portion;3/42;gewertet;3;44.43;ms
+umfuellen;Portion;3/43;gewertet;3;43.42;ms
+umfuellen;Portion;3/44;gewertet;3;45.31;ms
+umfuellen;Portion;3/45;gewertet;3;49.83;ms
+umfuellen;Portion;3/46;gewertet;3;42.18;ms
+umfuellen;Portion;3/47;gewertet;3;47.02;ms
+umfuellen;Portion;3/48;gewertet;3;53.05;ms
+umfuellen;Portion;3/49;gewertet;3;47.56;ms
+umfuellen;Portion;3/50;gewertet;3;57.13;ms
+umfuellen;Portion;3/51;gewertet;3;47.08;ms
+umfuellen;Portion;3/52;gewertet;3;43.83;ms
+umfuellen;Portion;3/53;gewertet;3;42.71;ms
+umfuellen;Portion;3/54;gewertet;3;49.09;ms
+umfuellen;Portion;3/55;gewertet;3;37.18;ms
+umfuellen;Portion;3/56;gewertet;3;35.82;ms
+umfuellen;Portion;3/57;gewertet;3;34.11;ms
+umfuellen;Portion;3/58;gewertet;3;108.35;ms
+umfuellen;Portion;3/59;gewertet;3;52.46;ms
+umfuellen;Portion;3/60;gewertet;3;44.16;ms
+umfuellen;Portion;3/61;gewertet;3;46.76;ms
+umfuellen;Portion;3/62;gewertet;3;56.89;ms
+umfuellen;Portion;3/63;gewertet;3;51.48;ms
+umfuellen;Portion;3/64;gewertet;3;52.28;ms
+umfuellen;Portion;3/65;gewertet;3;47.7;ms
+umfuellen;Portion;3/66;gewertet;3;45.26;ms
+umfuellen;Portion;3/67;gewertet;3;49.81;ms
+umfuellen;Portion;3/68;gewertet;3;45.56;ms
+umfuellen;Portion;3/69;gewertet;3;41.79;ms
+umfuellen;Portion;3/70;gewertet;3;41.51;ms
+umfuellen;Portion;3/71;gewertet;3;46.04;ms
+umfuellen;Portion;3/72;gewertet;3;41.15;ms
+umfuellen;Portion;3/73;gewertet;3;56.92;ms
+umfuellen;Portion;3/74;gewertet;3;45.48;ms
+umfuellen;Portion;3/75;gewertet;3;49.63;ms
+umfuellen;Portion;3/76;gewertet;3;54.96;ms
+umfuellen;Portion;3/77;gewertet;3;46.68;ms
+umfuellen;Portion;3/78;gewertet;3;36.06;ms
+umfuellen;Portion;3/79;gewertet;3;32.44;ms
+umfuellen;Portion;3/80;gewertet;3;41.06;ms
+umfuellen;Portion;3/81;gewertet;3;38.88;ms
+umfuellen;Portion;3/82;gewertet;3;44.26;ms
+umfuellen;Portion;3/83;gewertet;3;58.71;ms
+umfuellen;Portion;3/84;gewertet;3;43.53;ms
+umfuellen;Portion;3/85;gewertet;3;52.77;ms
+umfuellen;Portion;3/86;gewertet;3;40.51;ms
+umfuellen;Portion;3/87;gewertet;3;49.11;ms
+umfuellen;Portion;3/88;gewertet;3;51.95;ms
+umfuellen;Portion;3/89;gewertet;3;36;ms
+umfuellen;Portion;3/90;gewertet;3;52.79;ms
+umfuellen;Portion;3/91;gewertet;3;62.61;ms
+umfuellen;Portion;3/92;gewertet;3;56.8;ms
+umfuellen;Portion;3/93;gewertet;3;60.52;ms
+umfuellen;Portion;3/94;gewertet;3;45.65;ms
+umfuellen;Portion;3/95;gewertet;3;49.22;ms
+umfuellen;Portion;3/96;gewertet;3;51.15;ms
+umfuellen;Portion;3/97;gewertet;3;54.93;ms
+umfuellen;Portion;3/98;gewertet;3;58.1;ms
+umfuellen;Portion;3/99;gewertet;3;44.99;ms
+umfuellen;Portion;3/100;gewertet;3;50.86;ms
+umfuellen;eine Anweisung;;gewertet;4;8919.79;ms
+umfuellen;Portion;4/1;gewertet;4;51.78;ms
+umfuellen;Portion;4/2;gewertet;4;79.73;ms
+umfuellen;Portion;4/3;gewertet;4;66.53;ms
+umfuellen;Portion;4/4;gewertet;4;52.43;ms
+umfuellen;Portion;4/5;gewertet;4;51.17;ms
+umfuellen;Portion;4/6;gewertet;4;50.34;ms
+umfuellen;Portion;4/7;gewertet;4;49.95;ms
+umfuellen;Portion;4/8;gewertet;4;46.77;ms
+umfuellen;Portion;4/9;gewertet;4;51.16;ms
+umfuellen;Portion;4/10;gewertet;4;49.83;ms
+umfuellen;Portion;4/11;gewertet;4;43.64;ms
+umfuellen;Portion;4/12;gewertet;4;49.25;ms
+umfuellen;Portion;4/13;gewertet;4;44.85;ms
+umfuellen;Portion;4/14;gewertet;4;47.23;ms
+umfuellen;Portion;4/15;gewertet;4;60.15;ms
+umfuellen;Portion;4/16;gewertet;4;42.42;ms
+umfuellen;Portion;4/17;gewertet;4;42.62;ms
+umfuellen;Portion;4/18;gewertet;4;49.92;ms
+umfuellen;Portion;4/19;gewertet;4;51.14;ms
+umfuellen;Portion;4/20;gewertet;4;41.46;ms
+umfuellen;Portion;4/21;gewertet;4;43.76;ms
+umfuellen;Portion;4/22;gewertet;4;44.39;ms
+umfuellen;Portion;4/23;gewertet;4;49.72;ms
+umfuellen;Portion;4/24;gewertet;4;55.49;ms
+umfuellen;Portion;4/25;gewertet;4;45.82;ms
+umfuellen;Portion;4/26;gewertet;4;46.61;ms
+umfuellen;Portion;4/27;gewertet;4;59.96;ms
+umfuellen;Portion;4/28;gewertet;4;50.58;ms
+umfuellen;Portion;4/29;gewertet;4;41.71;ms
+umfuellen;Portion;4/30;gewertet;4;52.53;ms
+umfuellen;Portion;4/31;gewertet;4;82.78;ms
+umfuellen;Portion;4/32;gewertet;4;76.13;ms
+umfuellen;Portion;4/33;gewertet;4;70.05;ms
+umfuellen;Portion;4/34;gewertet;4;77.52;ms
+umfuellen;Portion;4/35;gewertet;4;59.95;ms
+umfuellen;Portion;4/36;gewertet;4;45.09;ms
+umfuellen;Portion;4/37;gewertet;4;54.11;ms
+umfuellen;Portion;4/38;gewertet;4;53.82;ms
+umfuellen;Portion;4/39;gewertet;4;46.76;ms
+umfuellen;Portion;4/40;gewertet;4;48.77;ms
+umfuellen;Portion;4/41;gewertet;4;46.49;ms
+umfuellen;Portion;4/42;gewertet;4;68.12;ms
+umfuellen;Portion;4/43;gewertet;4;40.5;ms
+umfuellen;Portion;4/44;gewertet;4;79.89;ms
+umfuellen;Portion;4/45;gewertet;4;41.78;ms
+umfuellen;Portion;4/46;gewertet;4;50.19;ms
+umfuellen;Portion;4/47;gewertet;4;77.6;ms
+umfuellen;Portion;4/48;gewertet;4;75.09;ms
+umfuellen;Portion;4/49;gewertet;4;67.68;ms
+umfuellen;Portion;4/50;gewertet;4;56.43;ms
+umfuellen;Portion;4/51;gewertet;4;49.26;ms
+umfuellen;Portion;4/52;gewertet;4;57.57;ms
+umfuellen;Portion;4/53;gewertet;4;56.87;ms
+umfuellen;Portion;4/54;gewertet;4;46.2;ms
+umfuellen;Portion;4/55;gewertet;4;56.95;ms
+umfuellen;Portion;4/56;gewertet;4;52.15;ms
+umfuellen;Portion;4/57;gewertet;4;63.7;ms
+umfuellen;Portion;4/58;gewertet;4;68.9;ms
+umfuellen;Portion;4/59;gewertet;4;47.78;ms
+umfuellen;Portion;4/60;gewertet;4;47.41;ms
+umfuellen;Portion;4/61;gewertet;4;56.83;ms
+umfuellen;Portion;4/62;gewertet;4;47.22;ms
+umfuellen;Portion;4/63;gewertet;4;46.28;ms
+umfuellen;Portion;4/64;gewertet;4;29.92;ms
+umfuellen;Portion;4/65;gewertet;4;43.88;ms
+umfuellen;Portion;4/66;gewertet;4;43.58;ms
+umfuellen;Portion;4/67;gewertet;4;41.73;ms
+umfuellen;Portion;4/68;gewertet;4;59.24;ms
+umfuellen;Portion;4/69;gewertet;4;42.43;ms
+umfuellen;Portion;4/70;gewertet;4;45.02;ms
+umfuellen;Portion;4/71;gewertet;4;42.96;ms
+umfuellen;Portion;4/72;gewertet;4;43.57;ms
+umfuellen;Portion;4/73;gewertet;4;72.78;ms
+umfuellen;Portion;4/74;gewertet;4;67.2;ms
+umfuellen;Portion;4/75;gewertet;4;45.41;ms
+umfuellen;Portion;4/76;gewertet;4;73.25;ms
+umfuellen;Portion;4/77;gewertet;4;73.4;ms
+umfuellen;Portion;4/78;gewertet;4;45.98;ms
+umfuellen;Portion;4/79;gewertet;4;43.95;ms
+umfuellen;Portion;4/80;gewertet;4;55.57;ms
+umfuellen;Portion;4/81;gewertet;4;45.73;ms
+umfuellen;Portion;4/82;gewertet;4;50.75;ms
+umfuellen;Portion;4/83;gewertet;4;50.07;ms
+umfuellen;Portion;4/84;gewertet;4;46.1;ms
+umfuellen;Portion;4/85;gewertet;4;47.43;ms
+umfuellen;Portion;4/86;gewertet;4;40.05;ms
+umfuellen;Portion;4/87;gewertet;4;63.36;ms
+umfuellen;Portion;4/88;gewertet;4;58.08;ms
+umfuellen;Portion;4/89;gewertet;4;44.38;ms
+umfuellen;Portion;4/90;gewertet;4;75.01;ms
+umfuellen;Portion;4/91;gewertet;4;84.82;ms
+umfuellen;Portion;4/92;gewertet;4;74.08;ms
+umfuellen;Portion;4/93;gewertet;4;98.22;ms
+umfuellen;Portion;4/94;gewertet;4;56.13;ms
+umfuellen;Portion;4/95;gewertet;4;49.89;ms
+umfuellen;Portion;4/96;gewertet;4;71.58;ms
+umfuellen;Portion;4/97;gewertet;4;77.63;ms
+umfuellen;Portion;4/98;gewertet;4;70.27;ms
+umfuellen;Portion;4/99;gewertet;4;44.92;ms
+umfuellen;Portion;4/100;gewertet;4;47.81;ms
+umfuellen;eine Anweisung;;gewertet;5;8111.39;ms
+umfuellen;Portion;5/1;gewertet;5;62.67;ms
+umfuellen;Portion;5/2;gewertet;5;49.82;ms
+umfuellen;Portion;5/3;gewertet;5;73.88;ms
+umfuellen;Portion;5/4;gewertet;5;61.15;ms
+umfuellen;Portion;5/5;gewertet;5;53.24;ms
+umfuellen;Portion;5/6;gewertet;5;48.91;ms
+umfuellen;Portion;5/7;gewertet;5;36.54;ms
+umfuellen;Portion;5/8;gewertet;5;40.05;ms
+umfuellen;Portion;5/9;gewertet;5;69.13;ms
+umfuellen;Portion;5/10;gewertet;5;61.64;ms
+umfuellen;Portion;5/11;gewertet;5;50.48;ms
+umfuellen;Portion;5/12;gewertet;5;62.47;ms
+umfuellen;Portion;5/13;gewertet;5;66.29;ms
+umfuellen;Portion;5/14;gewertet;5;41.1;ms
+umfuellen;Portion;5/15;gewertet;5;42.09;ms
+umfuellen;Portion;5/16;gewertet;5;42.59;ms
+umfuellen;Portion;5/17;gewertet;5;52.92;ms
+umfuellen;Portion;5/18;gewertet;5;41.35;ms
+umfuellen;Portion;5/19;gewertet;5;60.76;ms
+umfuellen;Portion;5/20;gewertet;5;44.4;ms
+umfuellen;Portion;5/21;gewertet;5;53.94;ms
+umfuellen;Portion;5/22;gewertet;5;48.09;ms
+umfuellen;Portion;5/23;gewertet;5;49.88;ms
+umfuellen;Portion;5/24;gewertet;5;74.2;ms
+umfuellen;Portion;5/25;gewertet;5;76.79;ms
+umfuellen;Portion;5/26;gewertet;5;62.77;ms
+umfuellen;Portion;5/27;gewertet;5;45.88;ms
+umfuellen;Portion;5/28;gewertet;5;37.2;ms
+umfuellen;Portion;5/29;gewertet;5;42.7;ms
+umfuellen;Portion;5/30;gewertet;5;46.34;ms
+umfuellen;Portion;5/31;gewertet;5;46.11;ms
+umfuellen;Portion;5/32;gewertet;5;42.75;ms
+umfuellen;Portion;5/33;gewertet;5;51.92;ms
+umfuellen;Portion;5/34;gewertet;5;46.99;ms
+umfuellen;Portion;5/35;gewertet;5;50.93;ms
+umfuellen;Portion;5/36;gewertet;5;45.13;ms
+umfuellen;Portion;5/37;gewertet;5;45.21;ms
+umfuellen;Portion;5/38;gewertet;5;48.22;ms
+umfuellen;Portion;5/39;gewertet;5;57.23;ms
+umfuellen;Portion;5/40;gewertet;5;56.96;ms
+umfuellen;Portion;5/41;gewertet;5;56.41;ms
+umfuellen;Portion;5/42;gewertet;5;53.96;ms
+umfuellen;Portion;5/43;gewertet;5;59.03;ms
+umfuellen;Portion;5/44;gewertet;5;57.65;ms
+umfuellen;Portion;5/45;gewertet;5;58.46;ms
+umfuellen;Portion;5/46;gewertet;5;67.48;ms
+umfuellen;Portion;5/47;gewertet;5;63.91;ms
+umfuellen;Portion;5/48;gewertet;5;58.31;ms
+umfuellen;Portion;5/49;gewertet;5;58.34;ms
+umfuellen;Portion;5/50;gewertet;5;66.84;ms
+umfuellen;Portion;5/51;gewertet;5;63.66;ms
+umfuellen;Portion;5/52;gewertet;5;66.91;ms
+umfuellen;Portion;5/53;gewertet;5;64.16;ms
+umfuellen;Portion;5/54;gewertet;5;58.35;ms
+umfuellen;Portion;5/55;gewertet;5;50.62;ms
+umfuellen;Portion;5/56;gewertet;5;53.71;ms
+umfuellen;Portion;5/57;gewertet;5;53.46;ms
+umfuellen;Portion;5/58;gewertet;5;58.09;ms
+umfuellen;Portion;5/59;gewertet;5;55.74;ms
+umfuellen;Portion;5/60;gewertet;5;48.59;ms
+umfuellen;Portion;5/61;gewertet;5;50.58;ms
+umfuellen;Portion;5/62;gewertet;5;61.59;ms
+umfuellen;Portion;5/63;gewertet;5;56.83;ms
+umfuellen;Portion;5/64;gewertet;5;60.39;ms
+umfuellen;Portion;5/65;gewertet;5;48.72;ms
+umfuellen;Portion;5/66;gewertet;5;58.66;ms
+umfuellen;Portion;5/67;gewertet;5;45.55;ms
+umfuellen;Portion;5/68;gewertet;5;41.56;ms
+umfuellen;Portion;5/69;gewertet;5;60.58;ms
+umfuellen;Portion;5/70;gewertet;5;51.96;ms
+umfuellen;Portion;5/71;gewertet;5;43.49;ms
+umfuellen;Portion;5/72;gewertet;5;50.93;ms
+umfuellen;Portion;5/73;gewertet;5;48.05;ms
+umfuellen;Portion;5/74;gewertet;5;60.24;ms
+umfuellen;Portion;5/75;gewertet;5;48.23;ms
+umfuellen;Portion;5/76;gewertet;5;102.86;ms
+umfuellen;Portion;5/77;gewertet;5;77.23;ms
+umfuellen;Portion;5/78;gewertet;5;66.06;ms
+umfuellen;Portion;5/79;gewertet;5;78.73;ms
+umfuellen;Portion;5/80;gewertet;5;79.39;ms
+umfuellen;Portion;5/81;gewertet;5;60.36;ms
+umfuellen;Portion;5/82;gewertet;5;53.7;ms
+umfuellen;Portion;5/83;gewertet;5;78.66;ms
+umfuellen;Portion;5/84;gewertet;5;73.55;ms
+umfuellen;Portion;5/85;gewertet;5;83.4;ms
+umfuellen;Portion;5/86;gewertet;5;56.96;ms
+umfuellen;Portion;5/87;gewertet;5;74.39;ms
+umfuellen;Portion;5/88;gewertet;5;57.31;ms
+umfuellen;Portion;5/89;gewertet;5;43.97;ms
+umfuellen;Portion;5/90;gewertet;5;45.5;ms
+umfuellen;Portion;5/91;gewertet;5;48.38;ms
+umfuellen;Portion;5/92;gewertet;5;47.19;ms
+umfuellen;Portion;5/93;gewertet;5;62.71;ms
+umfuellen;Portion;5/94;gewertet;5;48.95;ms
+umfuellen;Portion;5/95;gewertet;5;53.38;ms
+umfuellen;Portion;5/96;gewertet;5;49.38;ms
+umfuellen;Portion;5/97;gewertet;5;46.37;ms
+umfuellen;Portion;5/98;gewertet;5;48.6;ms
+umfuellen;Portion;5/99;gewertet;5;66.95;ms
+umfuellen;Portion;5/100;gewertet;5;66.54;ms
+umfuellen;eine Anweisung;;gewertet;6;8270.55;ms
+umfuellen;Portion;6/1;gewertet;6;46.56;ms
+umfuellen;Portion;6/2;gewertet;6;57.26;ms
+umfuellen;Portion;6/3;gewertet;6;82.38;ms
+umfuellen;Portion;6/4;gewertet;6;75.98;ms
+umfuellen;Portion;6/5;gewertet;6;66.69;ms
+umfuellen;Portion;6/6;gewertet;6;44.29;ms
+umfuellen;Portion;6/7;gewertet;6;51.28;ms
+umfuellen;Portion;6/8;gewertet;6;41.09;ms
+umfuellen;Portion;6/9;gewertet;6;45.22;ms
+umfuellen;Portion;6/10;gewertet;6;42.29;ms
+umfuellen;Portion;6/11;gewertet;6;44.79;ms
+umfuellen;Portion;6/12;gewertet;6;45.51;ms
+umfuellen;Portion;6/13;gewertet;6;73.18;ms
+umfuellen;Portion;6/14;gewertet;6;60.27;ms
+umfuellen;Portion;6/15;gewertet;6;49.26;ms
+umfuellen;Portion;6/16;gewertet;6;49.58;ms
+umfuellen;Portion;6/17;gewertet;6;54.81;ms
+umfuellen;Portion;6/18;gewertet;6;48.78;ms
+umfuellen;Portion;6/19;gewertet;6;65.94;ms
+umfuellen;Portion;6/20;gewertet;6;67.82;ms
+umfuellen;Portion;6/21;gewertet;6;75.52;ms
+umfuellen;Portion;6/22;gewertet;6;42.96;ms
+umfuellen;Portion;6/23;gewertet;6;62.32;ms
+umfuellen;Portion;6/24;gewertet;6;49.83;ms
+umfuellen;Portion;6/25;gewertet;6;40.29;ms
+umfuellen;Portion;6/26;gewertet;6;45.02;ms
+umfuellen;Portion;6/27;gewertet;6;60.11;ms
+umfuellen;Portion;6/28;gewertet;6;72.09;ms
+umfuellen;Portion;6/29;gewertet;6;48.97;ms
+umfuellen;Portion;6/30;gewertet;6;49.66;ms
+umfuellen;Portion;6/31;gewertet;6;45.15;ms
+umfuellen;Portion;6/32;gewertet;6;39.34;ms
+umfuellen;Portion;6/33;gewertet;6;38.28;ms
+umfuellen;Portion;6/34;gewertet;6;41.04;ms
+umfuellen;Portion;6/35;gewertet;6;49.46;ms
+umfuellen;Portion;6/36;gewertet;6;57.93;ms
+umfuellen;Portion;6/37;gewertet;6;63.4;ms
+umfuellen;Portion;6/38;gewertet;6;76.13;ms
+umfuellen;Portion;6/39;gewertet;6;56.08;ms
+umfuellen;Portion;6/40;gewertet;6;62.08;ms
+umfuellen;Portion;6/41;gewertet;6;35.35;ms
+umfuellen;Portion;6/42;gewertet;6;45.43;ms
+umfuellen;Portion;6/43;gewertet;6;77.61;ms
+umfuellen;Portion;6/44;gewertet;6;60.08;ms
+umfuellen;Portion;6/45;gewertet;6;51.76;ms
+umfuellen;Portion;6/46;gewertet;6;40.19;ms
+umfuellen;Portion;6/47;gewertet;6;60.7;ms
+umfuellen;Portion;6/48;gewertet;6;51.53;ms
+umfuellen;Portion;6/49;gewertet;6;53.76;ms
+umfuellen;Portion;6/50;gewertet;6;40.15;ms
+umfuellen;Portion;6/51;gewertet;6;43.1;ms
+umfuellen;Portion;6/52;gewertet;6;53.81;ms
+umfuellen;Portion;6/53;gewertet;6;44.74;ms
+umfuellen;Portion;6/54;gewertet;6;47.21;ms
+umfuellen;Portion;6/55;gewertet;6;54.37;ms
+umfuellen;Portion;6/56;gewertet;6;48.37;ms
+umfuellen;Portion;6/57;gewertet;6;46.36;ms
+umfuellen;Portion;6/58;gewertet;6;46.76;ms
+umfuellen;Portion;6/59;gewertet;6;45.13;ms
+umfuellen;Portion;6/60;gewertet;6;41.25;ms
+umfuellen;Portion;6/61;gewertet;6;50.71;ms
+umfuellen;Portion;6/62;gewertet;6;65.55;ms
+umfuellen;Portion;6/63;gewertet;6;59.25;ms
+umfuellen;Portion;6/64;gewertet;6;49.88;ms
+umfuellen;Portion;6/65;gewertet;6;53.09;ms
+umfuellen;Portion;6/66;gewertet;6;65.77;ms
+umfuellen;Portion;6/67;gewertet;6;81.1;ms
+umfuellen;Portion;6/68;gewertet;6;82.14;ms
+umfuellen;Portion;6/69;gewertet;6;59.93;ms
+umfuellen;Portion;6/70;gewertet;6;63.41;ms
+umfuellen;Portion;6/71;gewertet;6;49.51;ms
+umfuellen;Portion;6/72;gewertet;6;47.01;ms
+umfuellen;Portion;6/73;gewertet;6;79.19;ms
+umfuellen;Portion;6/74;gewertet;6;90.77;ms
+umfuellen;Portion;6/75;gewertet;6;80.83;ms
+umfuellen;Portion;6/76;gewertet;6;92.11;ms
+umfuellen;Portion;6/77;gewertet;6;62.2;ms
+umfuellen;Portion;6/78;gewertet;6;70.34;ms
+umfuellen;Portion;6/79;gewertet;6;59.6;ms
+umfuellen;Portion;6/80;gewertet;6;51.82;ms
+umfuellen;Portion;6/81;gewertet;6;45.3;ms
+umfuellen;Portion;6/82;gewertet;6;48.05;ms
+umfuellen;Portion;6/83;gewertet;6;46.04;ms
+umfuellen;Portion;6/84;gewertet;6;58.44;ms
+umfuellen;Portion;6/85;gewertet;6;52.66;ms
+umfuellen;Portion;6/86;gewertet;6;53.33;ms
+umfuellen;Portion;6/87;gewertet;6;54.72;ms
+umfuellen;Portion;6/88;gewertet;6;41.46;ms
+umfuellen;Portion;6/89;gewertet;6;53.18;ms
+umfuellen;Portion;6/90;gewertet;6;49.15;ms
+umfuellen;Portion;6/91;gewertet;6;43.15;ms
+umfuellen;Portion;6/92;gewertet;6;42.42;ms
+umfuellen;Portion;6/93;gewertet;6;42.07;ms
+umfuellen;Portion;6/94;gewertet;6;50.98;ms
+umfuellen;Portion;6/95;gewertet;6;63.51;ms
+umfuellen;Portion;6/96;gewertet;6;75.76;ms
+umfuellen;Portion;6/97;gewertet;6;44.94;ms
+umfuellen;Portion;6/98;gewertet;6;45.08;ms
+umfuellen;Portion;6/99;gewertet;6;45.64;ms
+umfuellen;Portion;6/100;gewertet;6;51.73;ms

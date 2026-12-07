@@ -1,0 +1,19 @@
+==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 8 bestanden, 0 übersprungen ====
+PostgreSQL 19.0
+   23514: new row for relation "buchung" violates check constraint "buchung_check"
+   23P01: conflicting key value violates exclusion constraint "buchung_int8range_tstzrange_excl"
+U1 bestanden: Telefon in einer Zeile der Gruppe; Ende = Beginn 23514; Saal 19-21 Uhr 23P01, ab 20 Uhr angenommen
+   23P01: conflicting key value violates exclusion constraint "buchung_int8range_tstzrange_excl"
+U2 bestanden: nach der Absage Saal 18:30-19:30 Uhr vergeben, abgesagte Buchung bleibt stehen; Absage zurücknehmen 23P01
+U3 bestanden: 28.3.2027 1:30 bis 3:30 Uhr in Europe/Berlin: Dauer 01:00:00
+U4 bestanden: Listing freie Räume, 4.12.2026 18-20 Uhr: Keller, Kursraum
+   23505: duplicate key value violates unique constraint "eine_adresse"
+U5 bestanden: eindeutiger Index über lower(email): dieselbe Adresse mit großem Anfangsbuchstaben 23505
+   23505: duplicate key value violates unique constraint "eine_aktive_anmeldung"
+   23514: new row for relation "anmeldung" violates check constraint "anmeldung_check"
+U6 bestanden: zweite offene Anmeldung derselben Person 23505, nach Abmeldung erneut möglich; Abmeldung vor Anmeldung 23514
+   23514: Kurs ist voll
+   23514: Kurs ist voll
+U7 bestanden: dritte Anmeldung im Kurs mit 2 Plätzen 23514; nach einer Abmeldung angenommen; Abmeldung zurücknehmen 23514
+U8 bestanden: Listing freie Plätze: Spanisch A1 12, Töpfern 0 (mit count(*) wären es 11 beim Sprachkurs); Plätze auf 1 verringert: angenommen, -1 frei

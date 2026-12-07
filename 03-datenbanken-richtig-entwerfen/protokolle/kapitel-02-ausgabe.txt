@@ -1,0 +1,32 @@
+==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 27 bestanden, 0 übersprungen ====
+PostgreSQL 19.0, SQLite 3.51.3
+P1 bestanden: vier benannte Spalten, die Zeilenzahl wächst von 0 auf 2
+   PostgreSQL: date/time field value out of range: "2026-13-01"
+P2 bestanden: den Monat 13 lehnt PostgreSQL ab, SQLite nimmt ihn an
+P3 bestanden: PostgreSQL rechnet 31 Tage; SQLite speichert das Datum als Text
+P4 bestanden: PostgreSQL ohne ORDER BY: neue Reihenfolge ohne neuen Wert
+P5 bestanden: beide Abfragen: zwei Ausleihen, "Der Garten" zählt 2
+P6 bestanden: zwei vollständig gleiche Zeilen werden angenommen
+P7 bestanden: eine Anschrift in zwei Schreibweisen gilt als zwei Anschriften
+P8 bestanden: nur eine Zeile geändert: Ada Berg hat zwei Anschriften
+P9 bestanden: Ändern über den Namen trifft auch die Namensgleiche
+P10 bestanden: Mitglied ohne Ausleihe: Zeile mit NULL, count(*) zählt sie mit
+P11 bestanden: letzte Ausleihe gelöscht: die Anschrift ist mit verschwunden
+P12 bestanden: zwei Tabellen: ändern, löschen und anlegen ohne Verlust
+P13 bestanden: der Verbund der zwei Tabellen ergibt genau die drei Zeilen, jede einmal
+P27 bestanden: Zerlegung über den Titel: fünf statt drei Zeilen, zwei erfunden
+P25 bestanden: A, A, B und A, B, B: EXCEPT findet nichts, der Vergleich mit Anzahl den Unterschied
+P14 bestanden: Name als Schlüssel: ein zweites Mitglied Ada Berg wird abgewiesen
+P15 bestanden: widersprüchliche Daten verhindern die Aufteilung
+P16 bestanden: abweichende Namensschreibweise bleibt der Suche verborgen
+P17 bestanden: alter Name scheitert; SQLite passt Index, Sicht, Trigger an
+P18 bestanden: eine Sicht mit altem Namen bedient die alte Abfrage weiter
+P19 bestanden: PostgreSQL schreibt die Tabelle beim Typwechsel neu
+P20 bestanden: fester Vorgabewert und varchar(20) zu text ohne, clock_timestamp() mit Neuschreiben
+   Sperre: ADD CHECK und NOT VALID AccessExclusiveLock, VALIDATE ShareUpdateExclusiveLock
+P21 bestanden: neue CHECK-Regel: vorhandene Zeilen geprüft, Tabelle dabei ganz gesperrt
+P22 bestanden: acht Tabellen, acht Verweise zwischen Tabellen wie in der Abbildung
+P23 bestanden: beide Deutungen passen ins Zielschema, die Lücke wird abgewiesen
+P26 bestanden: Rückgabe 15.11. trotz Ausleihe ab 1.11. abgewiesen, Rückgabe am 1.11. angenommen
+P24 bestanden: Volkshochschule: drei Tabellen ohne die drei Anomalien
