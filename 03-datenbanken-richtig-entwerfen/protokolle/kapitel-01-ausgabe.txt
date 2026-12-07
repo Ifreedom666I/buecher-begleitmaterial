@@ -1,4 +1,4 @@
-==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Schlusslauf vom 7.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
 ==== Ergebnis: BESTANDEN; 35 bestanden, 0 übersprungen ====
 PostgreSQL 19.0, SQLite 3.51.3
 T1 bestanden: Listing 1 läuft; jede Zeile hat dieselben benannten Spalten

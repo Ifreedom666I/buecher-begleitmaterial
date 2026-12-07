@@ -1,5 +1,5 @@
 % Auszug aus kapitel-07.tex (Buch „Datenbanken richtig entwerfen“, B.Eng. Arthur Hardy Kotsch),
-% Begleitpaket 1.1.0 vom 5.12.2026: nur die Listings, unverändert, in der Reihenfolge des Buchs.
+% Begleitpaket 1.2.0 vom 7.12.2026: nur die Listings, unverändert, in der Reihenfolge des Buchs.
 
 \begin{lstlisting}[language=SQL,caption={Präsenzexemplare lassen sich nicht verleihen},label={lst:k07-praesenz},float=htb]
 ALTER TABLE exemplar
@@ -37,11 +37,16 @@ CREATE TABLE belegung (
 \end{lstlisting}
 
 \begin{lstlisting}[language=SQL,caption={Höchstens fünf offene Ausleihen je Mitglied},label={lst:k07-trigger},float=htb]
+ALTER TABLE mitglied
+  ADD COLUMN sperrversion bigint NOT NULL DEFAULT 0;
+COMMENT ON COLUMN mitglied.sperrversion IS
+  'Zweck: gleichzeitige Ausleihen ordnen (R2)';
+
 CREATE FUNCTION hoechstens_fuenf() RETURNS trigger
   LANGUAGE plpgsql AS $$
 BEGIN
   IF NEW.rueckgabe IS NULL THEN
-    UPDATE mitglied SET name = name
+    UPDATE mitglied SET sperrversion = sperrversion + 1
       WHERE mitglied_id = NEW.mitglied_id;
     IF (SELECT count(*) FROM ausleihe
         WHERE mitglied_id = NEW.mitglied_id

@@ -67,6 +67,21 @@ assert.equal(await wert('SELECT praesenz FROM exemplar'), false);
 await pg.exec('RESET search_path; DROP SCHEMA l5 CASCADE');
 ok('C1', 'ISBN als Schlüssel weist den zweiten Band ab, Signatur trennt sie; Listing ausgeführt');
 
+// C41: Prüfziffer der ISBN-13 (ergaenzung-isbn.sql)
+{
+  await pg.exec(readFileSync(new URL('./ergaenzung-isbn.sql', import.meta.url), 'utf8'));
+  const g = async (s) => (await pg.query('SELECT isbn13_gueltig($1) AS g', [s])).rows[0].g;
+  const faelle = [['9780306406157', true], ['9780306406158', false], ['9783161484100', true],
+    ['9791090636071', true], ['9790000000001', false], ['12345', false], ['97803064061AB', false],
+    ['978-0306406157', false], ['97803064061570', false], ['9770306406158', false], ['', false], [null, null]];
+  for (const [s, soll] of faelle) assert.equal(await g(s), soll, String(s));
+  await pg.exec('CREATE TABLE ausgabe_isbn (isbn text CHECK (isbn13_gueltig(isbn)))');
+  await pg.exec("INSERT INTO ausgabe_isbn VALUES ('9780306406157'), (NULL)");
+  await scheitert("INSERT INTO ausgabe_isbn VALUES ('9780306406158')", /violates check constraint/);
+  await pg.exec('DROP TABLE ausgabe_isbn; DROP FUNCTION isbn13_gueltig(text)');
+  ok('C41', 'ISBN-13: Prüfziffer, Länge, Zeichen und Präfix geprüft (979-0 abgewiesen); NULL bleibt erlaubt');
+}
+
 const pz = `
   SELECT (10 - sum(substr(z, i, 1)::int
                    * CASE WHEN i % 2 = 1 THEN 1 ELSE 3 END) % 10) % 10

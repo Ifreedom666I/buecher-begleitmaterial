@@ -10,7 +10,7 @@ werden können. Die Bücher sind in Arbeit; Programme und Ergebnisse können sic
 
 Weitere Bände folgen, sobald es zu ihnen etwas Prüfbares gibt.
 
-**Zum Ausprobieren im Browser:** <https://arthurkotsch.online>
+**Webseite:** <https://arthurkotsch.online>
 
 **Fehler gefunden?** Bitte ein Issue anlegen: Band, Kapitel, was nicht stimmt, wie du es geprüft hast.
 

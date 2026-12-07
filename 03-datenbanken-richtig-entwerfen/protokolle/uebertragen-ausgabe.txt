@@ -1,5 +1,5 @@
-==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
-==== Ergebnis: BESTANDEN; 8 bestanden, 0 übersprungen ====
+==== Schlusslauf vom 7.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 11 bestanden, 0 übersprungen ====
 PostgreSQL 19.0
    23514: new row for relation "buchung" violates check constraint "buchung_check"
    23P01: conflicting key value violates exclusion constraint "buchung_int8range_tstzrange_excl"
@@ -17,3 +17,6 @@ U6 bestanden: zweite offene Anmeldung derselben Person 23505, nach Abmeldung ern
    23514: Kurs ist voll
 U7 bestanden: dritte Anmeldung im Kurs mit 2 Plätzen 23514; nach einer Abmeldung angenommen; Abmeldung zurücknehmen 23514
 U8 bestanden: Listing freie Plätze: Spanisch A1 12, Töpfern 0 (mit count(*) wären es 11 beim Sprachkurs); Plätze auf 1 verringert: angenommen, -1 frei
+U9 bestanden: alte Bestelltabelle nimmt Menge -3 ohne Kunde an, Gleitkomma verfehlt 0,3; der Entwurf mit Positionen weist -3 ab
+U10 bestanden: Verbund vor dem Summieren zählt die Versandkosten doppelt (9,80 statt 4,90)
+U11 bestanden: ohne Fremdschlüssel entsteht ein verwaister Auftrag, mit ihm nicht

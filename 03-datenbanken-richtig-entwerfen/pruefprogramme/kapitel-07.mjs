@@ -222,7 +222,7 @@ const mehr = `INSERT INTO exemplar (werk_id, signatur) VALUES
   (1,'G-3'), (1,'G-4'), (2,'M-2'), (2,'M-3'), (2,'M-4')`;
 // gedruckt: Listing lst:k07-trigger, ändert die Mitgliedszeile; zwei Abwandlungen zum Vergleich
 const gedruckt = listing('trigger');
-const zeilenAenderung = /UPDATE mitglied SET name = name\s+WHERE mitglied_id = NEW\.mitglied_id;/;
+const zeilenAenderung = /UPDATE mitglied SET sperrversion = sperrversion \+ 1\s+WHERE mitglied_id = NEW\.mitglied_id;/;
 assert.match(gedruckt, zeilenAenderung);
 const trigger = gedruckt.replace(zeilenAenderung, ''); // ohne Sperre
 const nurSperre = gedruckt.replace(zeilenAenderung,
@@ -702,12 +702,74 @@ const probe = [];
     GRANT SELECT ON mitglied, exemplar TO theke;
     SET ROLE theke`);
   await scheitert(d, leihe(1, 1), '42501');
-  await d.exec('RESET ROLE; GRANT UPDATE (name) ON mitglied TO theke; SET ROLE theke');
+  await d.exec('RESET ROLE; GRANT UPDATE (sperrversion) ON mitglied TO theke; SET ROLE theke');
   await d.exec(leihe(1, 1));
   assert.equal(await wert(d, 'SELECT count(*)::int FROM ausleihe'), 1);
   await d.close();
-  ok('E61', 'der Trigger läuft mit den Rechten des Aufrufers: ohne UPDATE-Recht auf mitglied.name 42501');
+  ok('E61', 'der Trigger läuft mit den Rechten des Aufrufers: ohne UPDATE-Recht auf mitglied.sperrversion 42501');
 }
+
+// ---- Ergänzungen aus den SQL-Dateien (E63 bis E65) ----------------------------
+const datei = (n) => fs.readFileSync(new URL(n, import.meta.url), 'utf8').replace(/\r/g, '');
+const idempotenz = datei('ergaenzung-idempotenz.sql');
+const historie = datei('ergaenzung-statushistorie.sql');
+const zeitpunkte = datei('ergaenzung-zeitpunkte.sql');
+const kennung = '6f1d1c2e-0000-4000-8000-000000000001';
+const einmalLeihen = (m, ex, k = kennung) => `SELECT ausleihen_einmal(${m}, '${k}', ${ex}, DATE '2026-11-02')`;
+{
+  const d = await buecherei(); await d.exec(idempotenz);
+  const erst = await wert(d, einmalLeihen(1, 1));
+  assert.deepEqual(await wert(d, einmalLeihen(1, 1)), erst); // verlorene Antwort: dieselbe Antwort
+  await scheitert(d, einmalLeihen(1, 2), '23505');            // gleiche Kennung, anderer Auftrag
+  assert.equal(await wert(d, 'SELECT count(*)::int FROM ausleihe'), 1);
+  // gleiche Kennung bei einem anderen Mitglied ist ein eigener Vorgang; er scheitert an R1
+  await scheitert(d, einmalLeihen(2, 1), '23505');
+  assert.equal(await wert(d, 'SELECT count(*)::int FROM anfrage'), 1); // nichts bleibt vom Gescheiterten
+  assert.ok((await wert(d, einmalLeihen(2, 2))).ausleihe_id);          // dieselbe Kennung darf erneut
+  assert.equal(await wert(d, 'SELECT count(*)::int FROM ausleihe'), 2);
+  await d.close();
+}
+ok('E63', 'Idempotenz: Wiederholung liefert die erste Antwort, anderer Inhalt wird abgewiesen, '
+  + 'ein gescheiterter Vorgang hinterlässt keine Kennung, Mitglieder sind getrennt');
+{
+  const d = await neu(); await d.exec(historie);
+  await d.exec(`INSERT INTO stueck VALUES (1);
+    INSERT INTO stueck_status VALUES (1, 'ausleihbar', daterange('2026-01-01', NULL));
+    INSERT INTO leihgabe (stueck_id, von, rueckgabe) VALUES (1, '2026-03-01', '2026-03-20')`);
+  // Statuswechsel nach der Rückgabe: Zeitraum teilen, die alte Ausleihe bleibt gültig
+  await d.exec(`BEGIN;
+    UPDATE stueck_status SET gueltig = daterange('2026-01-01', '2026-06-01') WHERE stueck_id = 1;
+    INSERT INTO stueck_status VALUES (1, 'praesenz', daterange('2026-06-01', NULL));
+    COMMIT`);
+  await scheitert(d, "INSERT INTO leihgabe (stueck_id, von) VALUES (1, '2026-07-01')", '23514');
+  await scheitert(d, "UPDATE stueck_status SET status = 'praesenz' WHERE status = 'ausleihbar'", '23514');
+  await scheitert(d, "DELETE FROM stueck_status WHERE status = 'ausleihbar'", '23514');
+  await scheitert(d, "INSERT INTO stueck_status VALUES (1, 'ausleihbar', daterange('2026-05-01', '2026-07-01'))", '23P01');
+  assert.equal(await wert(d, 'SELECT count(*)::int FROM leihgabe'), 1);
+  await d.close();
+}
+ok('E64', 'Statusverlauf: alte Ausleihen bleiben, Wechsel nach Rückgabe möglich, neue Ausleihe im '
+  + 'Präsenzzeitraum und nachträgliche Verletzung abgewiesen, Zeiträume überschneiden sich nicht');
+{
+  const d = await neu(); await d.exec(zeitpunkte);
+  const z = (von, bis = null) => `INSERT INTO ausleihe_zeit (exemplar_id, von, rueckgabe)
+    VALUES (1, '${von}', ${bis ? `'${bis}'` : 'NULL'})`;
+  await d.exec(z('2026-11-02 09:00+01', '2026-11-02 11:00+01'));
+  await d.exec(z('2026-11-02 11:00+01', '2026-11-02 12:00+01')); // unmittelbar anschließend
+  await scheitert(d, z('2026-11-02 11:30+01', '2026-11-02 13:00+01'), '23P01');
+  await scheitert(d, z('2026-11-03 09:00+01', '2026-11-03 09:00+01'), '23514');
+  await scheitert(d, z('infinity'), '23514');
+  await d.exec(z('2026-11-04 09:00+01'));                        // offen
+  await scheitert(d, z('2026-12-01 09:00+01', '2026-12-01 10:00+01'), '23P01');
+  // Ende der Sommerzeit am 25.10.2026: 02:30 gibt es zweimal, als Zeitpunkte eine Stunde Abstand
+  await d.exec(z('2026-10-25 02:30+02', '2026-10-25 02:30+01'));
+  assert.equal(await wert(d, `SELECT extract(epoch FROM timestamptz '2026-10-25 02:30+01'
+    - timestamptz '2026-10-25 02:30+02')::int`), 3600);
+  assert.equal(await wert(d, `SELECT isempty(tsrange('2026-10-25 02:30', '2026-10-25 02:30'))`), true);
+  await d.close();
+}
+ok('E65', 'tstzrange: Anschluss erlaubt, Überschneidung, leerer und unendlicher Zeitraum abgewiesen, '
+  + 'offene Ausleihe belegt; die doppelte Stunde der Zeitumstellung bleibt unterscheidbar');
 
 await db.close();
 
@@ -717,7 +779,7 @@ await db.close();
 const bin = process.env.PGBIN || 'C:\\Program Files\\PostgreSQL\\19\\bin';
 const exe = (n) => path.join(bin, process.platform === 'win32' ? `${n}.exe` : n);
 if (!fs.existsSync(exe('initdb'))) {
-  (await import('./umgebung.mjs')).ueberspringe(['E23', 'E24', 'E25', 'E26', 'E27', 'E28', 'E29', 'E30', 'E31', 'E32', 'E33', 'E34', 'E35', 'E36', 'E37', 'E38', 'E43', 'E44', 'E49', 'E50', 'E55', 'E58', 'E59'], 'Teil 2 braucht einen Server; keine Server-Programme gefunden (PGBIN)');
+  (await import('./umgebung.mjs')).ueberspringe(['E23', 'E24', 'E25', 'E26', 'E27', 'E28', 'E29', 'E30', 'E31', 'E32', 'E33', 'E34', 'E35', 'E36', 'E37', 'E38', 'E43', 'E44', 'E49', 'E50', 'E55', 'E58', 'E59', 'E62', 'E66', 'E67'], 'Teil 2 braucht einen Server; keine Server-Programme gefunden (PGBIN)');
   await new Promise((r) => setTimeout(r, 200));
   process.exit();
 }
@@ -1111,6 +1173,52 @@ try {
     ok('E55', 'Referenzschema mit zwei Sitzungen: in jedem Wettlauf wartet die zweite und wird abgewiesen; '
       + 'kein Endzustand verletzt R1, R2, R4, S4 oder S5');
   }
+
+  // E62: was beim Mehrversionenverfahren wartet und was nicht
+  await frisch();
+  const liesSig = 'SELECT signatur FROM exemplar WHERE exemplar_id = 1';
+  await a.tu('BEGIN');
+  await a.tu("UPDATE exemplar SET signatur = 'G-9' WHERE exemplar_id = 1");
+  assert.equal(await b.tu(liesSig), 'G-1');                 // gewöhnliches Lesen wartet nicht
+  let wartend = b.sende(`${liesSig} FOR UPDATE`);
+  assert.ok(await wartetAufSperre());                    // sperrendes Lesen wartet
+  await a.tu('COMMIT');
+  assert.equal((await wartend()).text, 'G-9');
+  await a.tu('BEGIN');
+  await a.tu('ALTER TABLE exemplar ADD COLUMN notiz text');
+  wartend = b.sende(liesSig);
+  assert.ok(await wartetAufSperre());                    // Schemaänderung sperrt auch Lesende aus
+  await a.tu('ROLLBACK');
+  assert.equal((await wartend()).text, 'G-9');
+  ok('E62', 'gewöhnliches SELECT wartet nicht auf eine Änderung; SELECT FOR UPDATE und, bei ALTER TABLE, auch SELECT warten');
+
+  // E66: dieselbe Kennung gleichzeitig als ganzer Vorgang
+  await frisch();
+  await w.tu(idempotenz.replace(/--.*$/gm, '').trim().replace(/;\s*$/, ''));
+  await a.tu('BEGIN');
+  const ersteAntwort = await a.tu(einmalLeihen(1, 1));
+  wartend = b.sende(einmalLeihen(1, 1));
+  assert.ok(await wartetAufSperre());
+  await a.tu('COMMIT');
+  assert.equal((await wartend()).text, ersteAntwort);
+  assert.equal(await w.tu('SELECT count(*) FROM ausleihe'), '1');
+  ok('E66', 'zwei gleichzeitige Aufrufe mit derselben Kennung: ein Vorgang, dieselbe Antwort');
+
+  // E67: Statuswechsel und neue Ausleihe gleichzeitig
+  await w.tu('DROP SCHEMA public CASCADE; CREATE SCHEMA public');
+  await w.tu(historie.replace(/--.*$/gm, '').trim().replace(/;\s*$/, ''));
+  await w.tu(`INSERT INTO stueck VALUES (1);
+    INSERT INTO stueck_status VALUES (1, 'ausleihbar', daterange('2026-01-01', NULL))`);
+  await beide('BEGIN');
+  await a.tu("INSERT INTO leihgabe (stueck_id, von) VALUES (1, '2026-11-10')");
+  await a.tu('SET CONSTRAINTS ALL IMMEDIATE');
+  await b.tu("UPDATE stueck_status SET status = 'praesenz' WHERE stueck_id = 1");
+  wartend = b.sende('COMMIT');
+  assert.ok(await wartetAufSperre());
+  await a.tu('COMMIT');
+  assert.equal((await wartend()).code, '23514');
+  assert.equal(await w.tu('SELECT status FROM stueck_status'), 'ausleihbar');
+  ok('E67', 'der gleichzeitige Statuswechsel wartet auf die Ausleihe und wird dann abgewiesen');
 
   a.ende(); b.ende(); w.ende();
 } finally {

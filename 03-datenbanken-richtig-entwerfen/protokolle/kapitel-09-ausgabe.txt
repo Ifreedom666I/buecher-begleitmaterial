@@ -1,4 +1,4 @@
-==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Schlusslauf vom 7.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
 ==== Ergebnis: BESTANDEN; 41 bestanden, 0 übersprungen ====
 PostgreSQL 19.0 (PGlite), SQLite 3.51.3, Node 24.15.0
 G1 bestanden: Seq Scan mit Schätzung (cost, rows, width), Ist-Zeilen, Filter und Buffers
@@ -8,11 +8,11 @@ G1 bestanden: Seq Scan mit Schätzung (cost, rows, width), Ist-Zeilen, Filter un
      Buffers: shared hit=1274 dirtied=2 written=1
    Planning:
      Buffers: shared hit=42
-   Planning Time: 1.254 ms
-   Execution Time: 20.164 ms
+   Planning Time: 0.426 ms
+   Execution Time: 6.590 ms
 G2 bestanden: EXPLAIN löscht nichts, EXPLAIN ANALYZE DELETE löscht; ROLLBACK stellt wieder her
 G3 bestanden: innerer Knoten mit loops=3; Zeilen stehen je Durchlauf
-G4 bestanden: Schätzung vor ANALYZE 1, danach 89847, tatsächlich 90000 Zeilen
+G4 bestanden: Schätzung vor ANALYZE 1, danach 90053, tatsächlich 90000 Zeilen
 G5 bestanden: mit Index auf (mitglied_id, von) wird der Index benutzt
    Bitmap Heap Scan on ausleihe
      Recheck Cond: (mitglied_id = 4711)
@@ -28,8 +28,8 @@ G8 bestanden: nur zweite Spalte: bei vielen Werten der ersten Seq Scan, bei vier
      Buffers: shared hit=9 read=7
    Planning:
      Buffers: shared hit=9
-   Planning Time: 0.303 ms
-   Execution Time: 1.689 ms
+   Planning Time: 0.177 ms
+   Execution Time: 1.050 ms
 G9 bestanden: Teilindex nur, wenn die Bedingung der Abfrage seine Bedingung einschließt
 G40 bestanden: Teilindex: mit bekanntem Wert benutzbar, im allgemeinen Plan mit Parameter nicht
 G10 bestanden: lower(name) braucht einen eigenen Ausdrucksindex
@@ -68,8 +68,8 @@ G32 bestanden: Abschlussaufgabe: gleiches Ergebnis, 892 Seiten vorher, 157 nachh
                              Buffers: shared read=2
    Planning:
      Buffers: shared hit=45 read=2
-   Planning Time: 1.150 ms
-   Execution Time: 1.816 ms
+   Planning Time: 0.552 ms
+   Execution Time: 0.826 ms
 G18 bestanden: SQLite: SCAN ausleihe / SEARCH ausleihe USING INDEX i (mitglied_id=?) / SEARCH ausleihe USING COVERING INDEX i (mitglied_id=?) / nur zweite Spalte: SCAN ausleihe
 G19 bestanden: SQLite: Teilindex wie oben; Fremdschlüssel ohne automatischen Index
 
@@ -78,100 +78,100 @@ Teil 2: PostgreSQL 19.0; Intel(R) Core(TM) Ultra 7 155H, 22 logische Kerne, 63 G
    work_mem = 4MB
    max_parallel_workers_per_gather = 0, autovacuum = off (nur für die Messung)
    server_version=19.0; shared_buffers=128MB; work_mem=4MB; maintenance_work_mem=64MB; effective_cache_size=4GB; random_page_cost=4; jit=off; fsync=on; synchronous_commit=on; full_page_writes=on; checkpoint_timeout=5min; max_wal_size=1GB; max_connections=20; autovacuum=off; max_parallel_workers_per_gather=0; server_encoding=UTF8
-   CPU-Last des Rechners vor den Messungen: 9 %; gewertete Läufe je Reihe: 15, Aufwärmläufe: 3
-   n=10000: Treffer 2; ohne Index 64 Seiten, Median 1.033 ms (Q1 0.967, Q3 1.145, min 0.786, max 1.475, n=15, Ausreißer 1)
-   n=10000: mit Index 4 Seiten, Median 0.067 ms (Q1 0.065, Q3 0.068, min 0.051, max 0.169, n=15, Ausreißer 5)
-   n=50000: Treffer 10; ohne Index 319 Seiten, Median 4.747 ms (Q1 4.567, Q3 5.133, min 4.297, max 6.094, n=15, Ausreißer 2)
-   n=50000: mit Index 12 Seiten, Median 0.077 ms (Q1 0.073, Q3 0.081, min 0.041, max 0.157, n=15, Ausreißer 5)
-   n=100000: Treffer 20; ohne Index 637 Seiten, Median 9.251 ms (Q1 8.988, Q3 9.553, min 8.348, max 11.468, n=15, Ausreißer 1)
-   n=100000: mit Index 22 Seiten, Median 0.102 ms (Q1 0.097, Q3 0.107, min 0.094, max 0.265, n=15, Ausreißer 2)
-   n=500000: Treffer 100; ohne Index 3185 Seiten, Median 61.143 ms (Q1 55.428, Q3 63.201, min 50.205, max 71.630, n=15, Ausreißer 0)
-   n=500000: mit Index 104 Seiten, Median 0.231 ms (Q1 0.216, Q3 0.242, min 0.191, max 0.285, n=15, Ausreißer 1)
-   n=1000000: Treffer 200; ohne Index 6370 Seiten, Median 101.984 ms (Q1 96.832, Q3 111.311, min 89.292, max 129.726, n=15, Ausreißer 0)
-   n=1000000: mit Index 204 Seiten, Median 0.398 ms (Q1 0.363, Q3 0.402, min 0.304, max 0.413, n=15, Ausreißer 1)
-   pgfplots ohne: (10000,1.033) (50000,4.747) (100000,9.251) (500000,61.143) (1000000,101.984)
-   pgfplots mit:  (10000,0.067) (50000,0.077) (100000,0.102) (500000,0.231) (1000000,0.398)
+   CPU-Last des Rechners vor den Messungen: 16 %; gewertete Läufe je Reihe: 15, Aufwärmläufe: 3
+   n=10000: Treffer 2; ohne Index 64 Seiten, Median 0.288 ms (Q1 0.252, Q3 0.422, min 0.242, max 0.549, n=15, Ausreißer 0)
+   n=10000: mit Index 4 Seiten, Median 0.038 ms (Q1 0.020, Q3 0.042, min 0.017, max 0.050, n=15, Ausreißer 0)
+   n=50000: Treffer 10; ohne Index 319 Seiten, Median 2.088 ms (Q1 1.718, Q3 2.356, min 1.187, max 2.896, n=15, Ausreißer 0)
+   n=50000: mit Index 12 Seiten, Median 0.025 ms (Q1 0.024, Q3 0.028, min 0.022, max 0.133, n=15, Ausreißer 3)
+   n=100000: Treffer 20; ohne Index 637 Seiten, Median 3.056 ms (Q1 2.553, Q3 3.393, min 2.413, max 6.956, n=15, Ausreißer 1)
+   n=100000: mit Index 22 Seiten, Median 0.040 ms (Q1 0.032, Q3 0.065, min 0.029, max 0.110, n=15, Ausreißer 0)
+   n=500000: Treffer 100; ohne Index 3185 Seiten, Median 24.152 ms (Q1 16.548, Q3 26.677, min 14.025, max 34.238, n=15, Ausreißer 0)
+   n=500000: mit Index 104 Seiten, Median 0.103 ms (Q1 0.092, Q3 0.118, min 0.070, max 0.225, n=15, Ausreißer 3)
+   n=1000000: Treffer 200; ohne Index 6370 Seiten, Median 34.680 ms (Q1 30.822, Q3 36.166, min 28.492, max 41.004, n=15, Ausreißer 0)
+   n=1000000: mit Index 204 Seiten, Median 0.182 ms (Q1 0.177, Q3 0.193, min 0.173, max 0.312, n=15, Ausreißer 2)
+   pgfplots ohne: (10000,0.288) (50000,2.088) (100000,3.056) (500000,24.152) (1000000,34.680)
+   pgfplots mit:  (10000,0.038) (50000,0.025) (100000,0.040) (500000,0.103) (1000000,0.182)
 G20 bestanden: ohne Index wächst die Zeit mit der Tabelle, mit Index kaum
 Plan vorher:
-Sort  (cost=9438.32..9438.57 rows=100 width=24) (actual time=49.763..49.774 rows=100.00 loops=1)
+Sort  (cost=9438.32..9438.57 rows=100 width=24) (actual time=22.074..22.079 rows=100.00 loops=1)
   Sort Key: von DESC
   Sort Method: quicksort  Memory: 28kB
   Buffers: shared hit=3185
-  ->  Seq Scan on ausleihe  (cost=0.00..9435.00 rows=100 width=24) (actual time=0.334..49.684 rows=100.00 loops=1)
+  ->  Seq Scan on ausleihe  (cost=0.00..9435.00 rows=100 width=24) (actual time=0.144..22.031 rows=100.00 loops=1)
         Filter: (mitglied_id = 4711)
         Rows Removed by Filter: 499900
         Buffers: shared hit=3185
 Planning:
-  Buffers: shared hit=34
-Planning Time: 3.414 ms
-Execution Time: 49.827 ms
+  Buffers: shared hit=35
+Planning Time: 1.780 ms
+Execution Time: 22.103 ms
 Plan nachher:
-Sort  (cost=353.41..353.66 rows=100 width=24) (actual time=0.505..0.515 rows=100.00 loops=1)
+Sort  (cost=353.41..353.66 rows=100 width=24) (actual time=0.162..0.164 rows=100.00 loops=1)
   Sort Key: von DESC
   Sort Method: quicksort  Memory: 28kB
   Buffers: shared hit=100 read=4
-  ->  Bitmap Heap Scan on ausleihe  (cost=5.20..350.09 rows=100 width=24) (actual time=0.172..0.455 rows=100.00 loops=1)
+  ->  Bitmap Heap Scan on ausleihe  (cost=5.20..350.09 rows=100 width=24) (actual time=0.058..0.142 rows=100.00 loops=1)
         Recheck Cond: (mitglied_id = 4711)
         Heap Blocks: exact=100
         Buffers: shared hit=100 read=4
-        ->  Bitmap Index Scan on ausleihe_mitglied_von  (cost=0.00..5.17 rows=100 width=0) (actual time=0.122..0.122 rows=100.00 loops=1)
+        ->  Bitmap Index Scan on ausleihe_mitglied_von  (cost=0.00..5.17 rows=100 width=0) (actual time=0.041..0.041 rows=100.00 loops=1)
               Index Cond: (mitglied_id = 4711)
               Index Searches: 1
               Buffers: shared read=4
 Planning:
-  Buffers: shared hit=54 read=1
-Planning Time: 5.257 ms
-Execution Time: 0.564 ms
+  Buffers: shared hit=58 read=1
+Planning Time: 1.960 ms
+Execution Time: 0.181 ms
    Tabelle ausleihe: 25 MB, Index: 11 MB
 G21 bestanden: Pläne vor und nach dem Index: 3185 gegen 104 Seiten, Kosten 9435
-   (mitglied_id, von): 30 Seiten, 27 Zeilen, Median 0.084 ms (Q1 0.080, Q3 0.087, min 0.069, max 0.098, n=15, Ausreißer 0)
-   (von, mitglied_id) erzwungen: 555 Seiten, Median 5.128 ms (Q1 4.884, Q3 5.256, min 4.360, max 5.432, n=15, Ausreißer 0)
-   (von, mitglied_id) freie Wahl: 555 Seiten, Index Scan, Index Searches: 82, Median 5.282 ms (Q1 4.932, Q3 5.574, min 4.420, max 6.718, n=15, Ausreißer 1)
+   (mitglied_id, von): 30 Seiten, 27 Zeilen, Median 0.050 ms (Q1 0.049, Q3 0.054, min 0.045, max 0.060, n=15, Ausreißer 0)
+   (von, mitglied_id) erzwungen: 555 Seiten, Median 2.047 ms (Q1 2.022, Q3 2.295, min 1.166, max 3.163, n=15, Ausreißer 3)
+   (von, mitglied_id) freie Wahl: 555 Seiten, Index Scan, Index Searches: 82, Median 1.208 ms (Q1 1.184, Q3 1.733, min 1.153, max 2.508, n=15, Ausreißer 0)
 G22 bestanden: gleiche Abfrage, andere Spaltenreihenfolge: ein Vielfaches an Seiten
 Plan nur mit eine_offene_ausleihe:
-Bitmap Heap Scan on ausleihe  (cost=56.99..3388.92 rows=3168 width=24) (actual time=0.206..0.734 rows=738.00 loops=1)
+Bitmap Heap Scan on ausleihe  (cost=54.28..3274.47 rows=2655 width=24) (actual time=0.096..0.332 rows=738.00 loops=1)
   Recheck Cond: (rueckgabe IS NULL)
   Filter: (faellig < '2026-12-04'::date)
   Rows Removed by Filter: 2262
   Heap Blocks: exact=20
   Buffers: shared hit=30
-  ->  Bitmap Index Scan on eine_offene_ausleihe  (cost=0.00..56.20 rows=3183 width=0) (actual time=0.179..0.179 rows=3000.00 loops=1)
+  ->  Bitmap Index Scan on eine_offene_ausleihe  (cost=0.00..53.62 rows=2667 width=0) (actual time=0.084..0.084 rows=3000.00 loops=1)
         Index Searches: 1
         Buffers: shared hit=10
-Planning Time: 0.115 ms
-Execution Time: 0.811 ms
-   ohne passenden Index: 3185 S., Median 56.848 ms (Q1 54.819, Q3 61.394, min 40.875, max 71.690, n=15, Ausreißer 2)
-   ganzer Index (3576 KiB): 3185 S., Median 52.349 ms (Q1 49.302, Q3 54.936, min 39.119, max 61.611, n=15, Ausreißer 1)
-   Teilindex (40 KiB): 8 S., Median 0.263 ms (Q1 0.262, Q3 0.268, min 0.204, max 0.289, n=15, Ausreißer 5)
-   nur eine_offene_ausleihe: 30 S., Median 0.787 ms (Q1 0.771, Q3 0.805, min 0.749, max 0.910, n=15, Ausreißer 2); Treffer 738
+Planning Time: 0.053 ms
+Execution Time: 0.369 ms
+   ohne passenden Index: 3185 S., Median 16.579 ms (Q1 15.322, Q3 19.921, min 14.397, max 30.110, n=15, Ausreißer 2)
+   ganzer Index (3576 KiB): 3185 S., Median 15.123 ms (Q1 14.692, Q3 16.948, min 13.846, max 25.386, n=15, Ausreißer 1)
+   Teilindex (40 KiB): 8 S., Median 0.104 ms (Q1 0.103, Q3 0.128, min 0.066, max 0.162, n=15, Ausreißer 1)
+   nur eine_offene_ausleihe: 30 S., Median 0.503 ms (Q1 0.471, Q3 0.567, min 0.414, max 0.666, n=15, Ausreißer 0); Treffer 738
 G23 bestanden: Teilindex nur über offene Ausleihen ist viel kleiner als der ganze Index
-   0 Indizes (0.0 MiB), 100000 Zeilen: Median 206 ms (Q1 183, Q3 215, min 162, max 249, n=15, Ausreißer 0)
-   1 Indizes (1.9 MiB), 100000 Zeilen: Median 671 ms (Q1 637, Q3 692, min 583, max 756, n=15, Ausreißer 0)
-   3 Indizes (3.8 MiB), 100000 Zeilen: Median 1406 ms (Q1 1375, Q3 1517, min 1319, max 1560, n=15, Ausreißer 0)
-   5 Indizes (5.5 MiB), 100000 Zeilen: Median 2162 ms (Q1 2135, Q3 2191, min 2036, max 2267, n=15, Ausreißer 1)
+   0 Indizes (0.0 MiB), 100000 Zeilen: Median 89 ms (Q1 65, Q3 113, min 56, max 133, n=15, Ausreißer 0)
+   1 Indizes (1.9 MiB), 100000 Zeilen: Median 260 ms (Q1 244, Q3 293, min 233, max 462, n=15, Ausreißer 2)
+   3 Indizes (3.8 MiB), 100000 Zeilen: Median 631 ms (Q1 566, Q3 697, min 514, max 952, n=15, Ausreißer 2)
+   5 Indizes (5.5 MiB), 100000 Zeilen: Median 1067 ms (Q1 915, Q3 1116, min 736, max 1313, n=15, Ausreißer 0)
    Tabelle ziel: 5096 kB
-   pgfplots Einfügen: (0,206) (1,671) (3,1406) (5,2162)
+   pgfplots Einfügen: (0,89) (1,260) (3,631) (5,1067)
 G24 bestanden: jeder weitere Index verteuert das Einfügen und belegt Platz
-   N=20: 21 Anweisungen Median 9.5 ms (Q1 9.2, Q3 9.8, min 8.6, max 10.3, n=15, Ausreißer 0)
-   N=20: eine Anweisung Median 0.94 ms (Q1 0.89, Q3 0.95, min 0.66, max 1.00, n=15, Ausreißer 2)
-   N=100: 101 Anweisungen Median 39.8 ms (Q1 37.2, Q3 41.6, min 36.1, max 44.2, n=15, Ausreißer 0)
-   N=100: eine Anweisung Median 1.52 ms (Q1 1.40, Q3 1.54, min 1.32, max 1.62, n=15, Ausreißer 0)
-   N=500: 501 Anweisungen Median 189.1 ms (Q1 183.9, Q3 196.9, min 164.0, max 212.4, n=15, Ausreißer 1)
-   N=500: eine Anweisung Median 3.61 ms (Q1 3.50, Q3 3.77, min 3.33, max 4.01, n=15, Ausreißer 0)
-   N=2000: 2001 Anweisungen Median 729.6 ms (Q1 684.9, Q3 757.9, min 335.8, max 808.7, n=15, Ausreißer 2)
-   N=2000: eine Anweisung Median 7.08 ms (Q1 6.73, Q3 7.52, min 3.12, max 11.72, n=15, Ausreißer 5)
-   pgfplots N+1: (20,9.5) (100,39.8) (500,189.1) (2000,729.6)
-   pgfplots eine: (20,0.9) (100,1.5) (500,3.6) (2000,7.1)
+   N=20: 21 Anweisungen Median 3.1 ms (Q1 2.8, Q3 3.4, min 2.4, max 3.8, n=15, Ausreißer 0)
+   N=20: eine Anweisung Median 0.34 ms (Q1 0.30, Q3 0.42, min 0.27, max 0.55, n=15, Ausreißer 0)
+   N=100: 101 Anweisungen Median 12.2 ms (Q1 8.9, Q3 15.4, min 7.3, max 29.0, n=15, Ausreißer 2)
+   N=100: eine Anweisung Median 0.43 ms (Q1 0.39, Q3 0.54, min 0.34, max 1.02, n=15, Ausreißer 2)
+   N=500: 501 Anweisungen Median 60.5 ms (Q1 55.4, Q3 66.3, min 51.3, max 73.8, n=15, Ausreißer 0)
+   N=500: eine Anweisung Median 1.01 ms (Q1 0.96, Q3 1.70, min 0.83, max 2.66, n=15, Ausreißer 0)
+   N=2000: 2001 Anweisungen Median 240.8 ms (Q1 215.2, Q3 292.8, min 193.6, max 410.3, n=15, Ausreißer 1)
+   N=2000: eine Anweisung Median 2.24 ms (Q1 1.83, Q3 2.67, min 1.66, max 3.08, n=15, Ausreißer 0)
+   pgfplots N+1: (20,3.1) (100,12.2) (500,60.5) (2000,240.8)
+   pgfplots eine: (20,0.3) (100,0.4) (500,1.0) (2000,2.2)
 G25 bestanden: N+1 Anweisungen dauern länger als eine, trotz Schlüsselsuche und lokaler Verbindung
-   10000 volle Zeilen: Median 64.17 ms (Q1 62.30, Q3 65.09, min 59.22, max 72.97, n=15, Ausreißer 1)
-   10 Zeilen mit 2 Spalten: Median 0.57 ms (Q1 0.52, Q3 0.62, min 0.47, max 0.73, n=15, Ausreißer 0)
-   OFFSET 0: 4 S., Median 0.041 ms (Q1 0.040, Q3 0.043, min 0.033, max 0.074, n=15, Ausreißer 3)
-   OFFSET 400000: 3643 S., Median 135.481 ms (Q1 133.666, Q3 136.306, min 130.478, max 137.935, n=15, Ausreißer 0)
-   ab Schlüssel: 4 S., Median 0.041 ms (Q1 0.040, Q3 0.044, min 0.025, max 0.066, n=15, Ausreißer 3)
+   10000 volle Zeilen: Median 35.97 ms (Q1 28.14, Q3 39.96, min 20.22, max 43.91, n=15, Ausreißer 0)
+   10 Zeilen mit 2 Spalten: Median 0.29 ms (Q1 0.23, Q3 0.33, min 0.18, max 0.59, n=15, Ausreißer 1)
+   OFFSET 0: 4 S., Median 0.028 ms (Q1 0.027, Q3 0.029, min 0.014, max 0.033, n=15, Ausreißer 4)
+   OFFSET 400000: 3643 S., Median 49.944 ms (Q1 47.707, Q3 55.703, min 41.883, max 83.211, n=15, Ausreißer 3)
+   ab Schlüssel: 4 S., Median 0.021 ms (Q1 0.020, Q3 0.025, min 0.019, max 0.030, n=15, Ausreißer 0)
 G26 bestanden: übersprungene Zeilen werden berechnet; Blättern ab Schlüssel nicht
-   DELETE eines unbenutzten Exemplars ohne Index: Median 56.078 ms (Q1 51.081, Q3 58.495, min 46.378, max 71.182, n=15, Ausreißer 1)
-   DELETE eines unbenutzten Exemplars mit Index: Median 0.125 ms (Q1 0.121, Q3 0.131, min 0.099, max 0.274, n=15, Ausreißer 4)
-   Trigger ohne Index (letzter Lauf, 51.351 ms): ausleihe_exemplar_id_fkey 51.209 ms
+   DELETE eines unbenutzten Exemplars ohne Index: Median 16.734 ms (Q1 15.236, Q3 19.766, min 13.459, max 23.684, n=15, Ausreißer 0)
+   DELETE eines unbenutzten Exemplars mit Index: Median 0.074 ms (Q1 0.063, Q3 0.105, min 0.051, max 0.151, n=15, Ausreißer 0)
+   Trigger ohne Index (letzter Lauf, 23.684 ms): ausleihe_exemplar_id_fkey 23.627 ms
 G27 bestanden: die Fremdschlüsselprüfung durchsucht ohne Index die verweisende Tabelle; der Teilindex eine_offene_ausleihe hilft ihr nicht
    mit offener Transaktion: tuples: 0 removed, 400000 remain, 300000 are dead but not yet removable
    nach COMMIT: tuples: 300000 removed, 100000 remain, 0 are dead but not yet removable
@@ -184,9 +184,203 @@ G41 bestanden: Read Committed: nur lesend offen hält nichts fest, nach einem Sc
 G33 bestanden: ein Index auf der geänderten Spalte verhindert die HOT-Änderung
    idx_scan: heiss_b = 0, heiss_pkey = 5
 G34 bestanden: pg_stat_user_indexes zeigt den nie benutzten Index mit 0 Zugriffen
-   je Abfrage, neue Verbindung: Median 100.719 ms (Q1 95.130, Q3 105.887, min 78.647, max 126.457, n=200, Ausreißer 2)
-   je Abfrage, bestehende Verbindung: Median 0.208 ms (Q1 0.196, Q3 0.253, min 0.143, max 1.636, n=200, Ausreißer 9)
+   je Abfrage, neue Verbindung: Median 44.165 ms (Q1 41.344, Q3 47.157, min 37.475, max 79.979, n=200, Ausreißer 18)
+   je Abfrage, bestehende Verbindung: Median 0.049 ms (Q1 0.045, Q3 0.074, min 0.044, max 0.231, n=200, Ausreißer 19)
    max_connections = 20: 19 weitere angenommen, dann: sorry, too many clients already
 G29 bestanden: neue Verbindungen kosten Zeit; über der Grenze weist der Server ab
-   CPU-Last des Rechners vor den Messreihen: Median 10 %, höchstens 15 % (31 Reihen)
+   CPU-Last des Rechners vor den Messreihen: Median 14 %, höchstens 20 % (31 Reihen)
+G39 bestanden: pg_stat_statements fasst 200 Aufrufe mit verschiedenen Werten zu einer Zeile zusammen
+
+==== Messlauf vom 5.12.2026, Quelle der im Buch gedruckten Messwerte (gleicher Messteil, Server: PostgreSQL 19.0) ====
+Anmerkung: "autovacuum=on" in der Einstellungszeile wurde unmittelbar nach pg_reload_conf gelesen; gesetzt war off.
+Das Prüfprogramm wartet seither, bis der Wert gilt. Der Schlusslauf oben lief unter hoher Fremdlast.
+PostgreSQL 19.0 (PGlite), SQLite 3.51.3, Node 24.15.0
+G1 bestanden: Seq Scan mit Schätzung (cost, rows, width), Ist-Zeilen, Filter und Buffers
+   Seq Scan on ausleihe  (cost=0.00..1887.00 rows=20 width=24) (actual rows=20.00 loops=1)
+     Filter: (mitglied_id = 4711)
+     Rows Removed by Filter: 99980
+     Buffers: shared hit=1274 dirtied=2 written=1
+   Planning:
+     Buffers: shared hit=42
+   Planning Time: 0.668 ms
+   Execution Time: 7.002 ms
+G2 bestanden: EXPLAIN löscht nichts, EXPLAIN ANALYZE DELETE löscht; ROLLBACK stellt wieder her
+G3 bestanden: innerer Knoten mit loops=3; Zeilen stehen je Durchlauf
+G4 bestanden: Schätzung vor ANALYZE 1, danach 90040, tatsächlich 90000 Zeilen
+G5 bestanden: mit Index auf (mitglied_id, von) wird der Index benutzt
+   Bitmap Heap Scan on ausleihe
+     Recheck Cond: (mitglied_id = 4711)
+     ->  Bitmap Index Scan on ausleihe_mitglied_von
+           Index Cond: (mitglied_id = 4711)
+G6 bestanden: ORDER BY von DESC LIMIT 5 ohne Sortierschritt (Index rückwärts)
+G7 bestanden: für fast alle Zeilen bleibt es beim Seq Scan trotz Index
+G8 bestanden: nur zweite Spalte: bei vielen Werten der ersten Seq Scan, bei vier Werten Skip Scan
+   Index Only Scan using s_xy on s  (cost=0.29..21.51 rows=1 width=8) (actual rows=1.00 loops=1)
+     Index Cond: (y = 7700)
+     Heap Fetches: 0
+     Index Searches: 6
+     Buffers: shared hit=9 read=7
+   Planning:
+     Buffers: shared hit=9
+   Planning Time: 0.102 ms
+   Execution Time: 0.503 ms
+G9 bestanden: Teilindex nur, wenn die Bedingung der Abfrage seine Bedingung einschließt
+G40 bestanden: Teilindex: mit bekanntem Wert benutzbar, im allgemeinen Plan mit Parameter nicht
+G10 bestanden: lower(name) braucht einen eigenen Ausdrucksindex
+G11 bestanden: Index Only Scan nach VACUUM mit Heap Fetches: 0
+G12 bestanden: Fremdschlüssel gebuehr.ausleihe_id hat von selbst keinen Index
+G13 bestanden: UPDATE erzeugt eine neue Zeilenversion: ctid (0,1) -> (0,2)
+G14 bestanden: Größe in KiB: geladen 1384, nach UPDATE 2760, nach VACUUM 2760, nach weiterem UPDATE 2760
+G15 bestanden: Zeitgrenzen für offene Transaktionen sind in der Vorgabe abgeschaltet (0)
+G16 bestanden: pg_stat_user_indexes führt je Index einen Zähler idx_scan
+G17 bestanden: CREATE INDEX CONCURRENTLY läuft nicht in einem Transaktionsblock
+G35 bestanden: LIKE 'Mitglied 12%' grenzt im Index ein, LIKE '%12' nicht
+G36 bestanden: OR über zwei Spalten: zwei Indizes werden mit BitmapOr zusammengeführt
+G37 bestanden: Verbund: ein Mitglied -> Nested Loop, alle Mitglieder -> Hash Join
+G38 bestanden: Vorgaben: Autovacuum ab 50 + 0,2 mal Zeilen (500000 Zeilen: 100050); Protokoll langsamer Anweisungen aus
+G30 bestanden: Fremdschlüssel ohne ganzen Index: ausleihe.exemplar_id, ausleihe.mitglied_id, exemplar.werk_id, gebuehr.ausleihe_id, vormerkung.mitglied_id, werk_person.person_id; ganzer Index zählt, Teilindex nicht
+G31 bestanden: Aufgabe 2: Teilindex (mitglied_id, faellig) liefert ohne Sortierschritt
+G32 bestanden: Abschlussaufgabe: gleiches Ergebnis, 892 Seiten vorher, 157 nachher
+   Aggregate  (cost=153.85..153.86 rows=1 width=32) (actual rows=1.00 loops=1)
+     Buffers: shared hit=148 read=9
+     ->  Hash Join  (cost=74.59..153.84 rows=1 width=7) (actual rows=20.00 loops=1)
+           Hash Cond: (g.ausleihe_id = a.ausleihe_id)
+           Buffers: shared hit=148 read=9
+           ->  Index Scan using gebuehr_ausleihe_id_idx on gebuehr g  (cost=0.28..74.28 rows=2000 width=11) (actual rows=2000.00 loops=1)
+                 Index Searches: 1
+                 Buffers: shared hit=128 read=7
+           ->  Hash  (cost=74.07..74.07 rows=20 width=4) (actual rows=20.00 loops=1)
+                 Buckets: 1024  Batches: 1  Memory Usage: 5kB
+                 Buffers: shared hit=20 read=2
+                 ->  Bitmap Heap Scan on ausleihe a  (cost=4.45..74.07 rows=20 width=4) (actual rows=20.00 loops=1)
+                       Recheck Cond: (mitglied_id = 4711)
+                       Heap Blocks: exact=20
+                       Buffers: shared hit=20 read=2
+                       ->  Bitmap Index Scan on ausleihe_mitglied_id_idx  (cost=0.00..4.44 rows=20 width=0) (actual rows=20.00 loops=1)
+                             Index Cond: (mitglied_id = 4711)
+                             Index Searches: 1
+                             Buffers: shared read=2
+   Planning:
+     Buffers: shared hit=45 read=2
+   Planning Time: 0.378 ms
+   Execution Time: 0.553 ms
+G18 bestanden: SQLite: SCAN ausleihe / SEARCH ausleihe USING INDEX i (mitglied_id=?) / SEARCH ausleihe USING COVERING INDEX i (mitglied_id=?) / nur zweite Spalte: SCAN ausleihe
+G19 bestanden: SQLite: Teilindex wie oben; Fremdschlüssel ohne automatischen Index
+
+Teil 2: PostgreSQL 19.0; Intel(R) Core(TM) Ultra 7 155H, 22 logische Kerne, 63 GiB, Windows_NT 10.0.26300
+   shared_buffers = 128MB
+   work_mem = 4MB
+   max_parallel_workers_per_gather = 0, autovacuum = off (nur für die Messung)
+   server_version=19.0; shared_buffers=128MB; work_mem=4MB; maintenance_work_mem=64MB; effective_cache_size=4GB; random_page_cost=4; jit=off; fsync=on; synchronous_commit=on; full_page_writes=on; checkpoint_timeout=5min; max_wal_size=1GB; max_connections=20; autovacuum=on; max_parallel_workers_per_gather=0; server_encoding=UTF8
+   CPU-Last des Rechners vor den Messungen: 36 %; gewertete Läufe je Reihe: 15, Aufwärmläufe: 3
+   n=10000: Treffer 2; ohne Index 64 Seiten, Median 0.495 ms (Q1 0.418, Q3 0.528, min 0.272, max 0.875, n=15, Ausreißer 1)
+   n=10000: mit Index 4 Seiten, Median 0.032 ms (Q1 0.029, Q3 0.034, min 0.022, max 0.087, n=15, Ausreißer 3)
+   n=50000: Treffer 10; ohne Index 319 Seiten, Median 2.517 ms (Q1 2.216, Q3 2.759, min 1.580, max 3.303, n=15, Ausreißer 0)
+   n=50000: mit Index 12 Seiten, Median 0.040 ms (Q1 0.022, Q3 0.048, min 0.020, max 0.057, n=15, Ausreißer 0)
+   n=100000: Treffer 20; ohne Index 637 Seiten, Median 3.176 ms (Q1 2.696, Q3 3.675, min 2.533, max 5.139, n=15, Ausreißer 0)
+   n=100000: mit Index 22 Seiten, Median 0.048 ms (Q1 0.035, Q3 0.052, min 0.032, max 0.074, n=15, Ausreißer 0)
+   n=500000: Treffer 100; ohne Index 3185 Seiten, Median 21.766 ms (Q1 18.936, Q3 26.867, min 15.819, max 37.070, n=15, Ausreißer 0)
+   n=500000: mit Index 104 Seiten, Median 0.109 ms (Q1 0.094, Q3 0.131, min 0.079, max 0.182, n=15, Ausreißer 0)
+   n=1000000: Treffer 200; ohne Index 6370 Seiten, Median 43.214 ms (Q1 37.447, Q3 47.332, min 30.425, max 64.845, n=15, Ausreißer 2)
+   n=1000000: mit Index 204 Seiten, Median 0.186 ms (Q1 0.161, Q3 0.232, min 0.155, max 0.263, n=15, Ausreißer 0)
+   pgfplots ohne: (10000,0.495) (50000,2.517) (100000,3.176) (500000,21.766) (1000000,43.214)
+   pgfplots mit:  (10000,0.032) (50000,0.040) (100000,0.048) (500000,0.109) (1000000,0.186)
+G20 bestanden: ohne Index wächst die Zeit mit der Tabelle, mit Index kaum
+Plan vorher:
+Sort  (cost=9438.32..9438.57 rows=100 width=24) (actual time=20.657..20.663 rows=100.00 loops=1)
+  Sort Key: von DESC
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=3185
+  ->  Seq Scan on ausleihe  (cost=0.00..9435.00 rows=100 width=24) (actual time=0.137..20.620 rows=100.00 loops=1)
+        Filter: (mitglied_id = 4711)
+        Rows Removed by Filter: 499900
+        Buffers: shared hit=3185
+Planning:
+  Buffers: shared hit=34
+Planning Time: 2.152 ms
+Execution Time: 20.687 ms
+Plan nachher:
+Sort  (cost=353.41..353.66 rows=100 width=24) (actual time=0.185..0.189 rows=100.00 loops=1)
+  Sort Key: von DESC
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=100 read=4
+  ->  Bitmap Heap Scan on ausleihe  (cost=5.20..350.09 rows=100 width=24) (actual time=0.068..0.160 rows=100.00 loops=1)
+        Recheck Cond: (mitglied_id = 4711)
+        Heap Blocks: exact=100
+        Buffers: shared hit=100 read=4
+        ->  Bitmap Index Scan on ausleihe_mitglied_von  (cost=0.00..5.17 rows=100 width=0) (actual time=0.048..0.049 rows=100.00 loops=1)
+              Index Cond: (mitglied_id = 4711)
+              Index Searches: 1
+              Buffers: shared read=4
+Planning:
+  Buffers: shared hit=56 read=1
+Planning Time: 2.770 ms
+Execution Time: 0.208 ms
+   Tabelle ausleihe: 25 MB, Index: 11 MB
+G21 bestanden: Pläne vor und nach dem Index: 3185 gegen 104 Seiten, Kosten 9435
+   (mitglied_id, von): 30 Seiten, 27 Zeilen, Median 0.037 ms (Q1 0.034, Q3 0.040, min 0.028, max 0.049, n=15, Ausreißer 0)
+   (von, mitglied_id) erzwungen: 555 Seiten, Median 2.078 ms (Q1 2.043, Q3 2.177, min 1.304, max 2.299, n=15, Ausreißer 2)
+   (von, mitglied_id) freie Wahl: 555 Seiten, Index Scan, Index Searches: 82, Median 2.083 ms (Q1 1.674, Q3 2.122, min 1.198, max 2.562, n=15, Ausreißer 0)
+G22 bestanden: gleiche Abfrage, andere Spaltenreihenfolge: ein Vielfaches an Seiten
+Plan nur mit eine_offene_ausleihe:
+Bitmap Heap Scan on ausleihe  (cost=55.59..3337.91 rows=2904 width=24) (actual time=0.080..0.278 rows=738.00 loops=1)
+  Recheck Cond: (rueckgabe IS NULL)
+  Filter: (faellig < '2026-12-04'::date)
+  Rows Removed by Filter: 2262
+  Heap Blocks: exact=20
+  Buffers: shared hit=30
+  ->  Bitmap Index Scan on eine_offene_ausleihe  (cost=0.00..54.87 rows=2917 width=0) (actual time=0.070..0.070 rows=3000.00 loops=1)
+        Index Searches: 1
+        Buffers: shared hit=10
+Planning Time: 0.041 ms
+Execution Time: 0.308 ms
+   ohne passenden Index: 3185 S., Median 20.806 ms (Q1 19.291, Q3 23.814, min 16.274, max 27.754, n=15, Ausreißer 0)
+   ganzer Index (3576 KiB): 3185 S., Median 27.582 ms (Q1 25.851, Q3 33.492, min 18.718, max 36.562, n=15, Ausreißer 0)
+   Teilindex (40 KiB): 8 S., Median 0.114 ms (Q1 0.081, Q3 0.122, min 0.068, max 0.219, n=15, Ausreißer 1)
+   nur eine_offene_ausleihe: 30 S., Median 0.202 ms (Q1 0.197, Q3 0.309, min 0.195, max 0.313, n=15, Ausreißer 0); Treffer 738
+G23 bestanden: Teilindex nur über offene Ausleihen ist viel kleiner als der ganze Index
+   0 Indizes (0.0 MiB), 100000 Zeilen: Median 111 ms (Q1 104, Q3 127, min 77, max 183, n=15, Ausreißer 1)
+   1 Indizes (1.9 MiB), 100000 Zeilen: Median 371 ms (Q1 342, Q3 400, min 291, max 454, n=15, Ausreißer 0)
+   3 Indizes (3.8 MiB), 100000 Zeilen: Median 786 ms (Q1 772, Q3 886, min 734, max 955, n=15, Ausreißer 0)
+   5 Indizes (5.5 MiB), 100000 Zeilen: Median 1166 ms (Q1 1129, Q3 1307, min 1072, max 1529, n=15, Ausreißer 0)
+   Tabelle ziel: 5096 kB
+   pgfplots Einfügen: (0,111) (1,371) (3,786) (5,1166)
+G24 bestanden: jeder weitere Index verteuert das Einfügen und belegt Platz
+   N=20: 21 Anweisungen Median 3.3 ms (Q1 3.1, Q3 3.9, min 1.9, max 4.2, n=15, Ausreißer 0)
+   N=20: eine Anweisung Median 0.37 ms (Q1 0.27, Q3 0.44, min 0.22, max 0.55, n=15, Ausreißer 0)
+   N=100: 101 Anweisungen Median 16.9 ms (Q1 15.9, Q3 19.2, min 14.2, max 22.6, n=15, Ausreißer 0)
+   N=100: eine Anweisung Median 0.64 ms (Q1 0.54, Q3 0.70, min 0.41, max 0.99, n=15, Ausreißer 2)
+   N=500: 501 Anweisungen Median 77.8 ms (Q1 75.4, Q3 89.6, min 66.3, max 134.6, n=15, Ausreißer 2)
+   N=500: eine Anweisung Median 1.40 ms (Q1 1.25, Q3 2.09, min 0.87, max 2.53, n=15, Ausreißer 0)
+   N=2000: 2001 Anweisungen Median 475.9 ms (Q1 451.5, Q3 491.2, min 394.2, max 510.2, n=15, Ausreißer 0)
+   N=2000: eine Anweisung Median 3.76 ms (Q1 2.85, Q3 4.09, min 2.58, max 5.12, n=15, Ausreißer 0)
+   pgfplots N+1: (20,3.3) (100,16.9) (500,77.8) (2000,475.9)
+   pgfplots eine: (20,0.4) (100,0.6) (500,1.4) (2000,3.8)
+G25 bestanden: N+1 Anweisungen dauern länger als eine, trotz Schlüsselsuche und lokaler Verbindung
+   10000 volle Zeilen: Median 34.72 ms (Q1 31.41, Q3 37.88, min 22.82, max 44.18, n=15, Ausreißer 0)
+   10 Zeilen mit 2 Spalten: Median 0.31 ms (Q1 0.23, Q3 0.33, min 0.20, max 0.38, n=15, Ausreißer 0)
+   OFFSET 0: 4 S., Median 0.025 ms (Q1 0.025, Q3 0.029, min 0.022, max 0.039, n=15, Ausreißer 1)
+   OFFSET 400000: 3643 S., Median 70.448 ms (Q1 63.584, Q3 76.904, min 58.587, max 83.902, n=15, Ausreißer 0)
+   ab Schlüssel: 4 S., Median 0.015 ms (Q1 0.014, Q3 0.017, min 0.012, max 0.024, n=15, Ausreißer 1)
+G26 bestanden: übersprungene Zeilen werden berechnet; Blättern ab Schlüssel nicht
+   DELETE eines unbenutzten Exemplars ohne Index: Median 14.787 ms (Q1 13.570, Q3 16.123, min 13.226, max 18.053, n=15, Ausreißer 0)
+   DELETE eines unbenutzten Exemplars mit Index: Median 0.049 ms (Q1 0.042, Q3 0.065, min 0.040, max 0.119, n=15, Ausreißer 1)
+   Trigger ohne Index (letzter Lauf, 13.397 ms): ausleihe_exemplar_id_fkey 13.360 ms
+G27 bestanden: die Fremdschlüsselprüfung durchsucht ohne Index die verweisende Tabelle; der Teilindex eine_offene_ausleihe hilft ihr nicht
+   mit offener Transaktion: tuples: 0 removed, 400000 remain, 300000 are dead but not yet removable
+   nach COMMIT: tuples: 300000 removed, 100000 remain, 0 are dead but not yet removable
+   Größe in MiB: 3.5 -> 6.9 -> 10.4 -> 13.8; nach VACUUM 13.8; nach weiterem UPDATE 13.8
+G28 bestanden: eine offene Momentaufnahme hält alle späteren toten Versionen fest
+   Read Committed, nur gelesen: tuples: 100000 removed, 174915 remain, 0 are dead but not yet removable
+   Read Committed, hat geschrieben: tuples: 0 removed, 287359 remain, 100000 are dead but not yet removable
+G41 bestanden: Read Committed: nur lesend offen hält nichts fest, nach einem Schreibzugriff schon
+   Änderung an a (ohne Index): 1000 Zeilen, davon HOT 1000; an b (mit Index): 1000, davon HOT 0
+G33 bestanden: ein Index auf der geänderten Spalte verhindert die HOT-Änderung
+   idx_scan: heiss_b = 0, heiss_pkey = 5
+G34 bestanden: pg_stat_user_indexes zeigt den nie benutzten Index mit 0 Zugriffen
+   je Abfrage, neue Verbindung: Median 42.605 ms (Q1 41.201, Q3 44.522, min 38.295, max 82.258, n=200, Ausreißer 10)
+   je Abfrage, bestehende Verbindung: Median 0.051 ms (Q1 0.050, Q3 0.081, min 0.049, max 0.180, n=200, Ausreißer 4)
+   max_connections = 20: 19 weitere angenommen, dann: sorry, too many clients already
+G29 bestanden: neue Verbindungen kosten Zeit; über der Grenze weist der Server ab
+   CPU-Last des Rechners vor den Messreihen: Median 28 %, höchstens 35 % (31 Reihen)
 G39 bestanden: pg_stat_statements fasst 200 Aufrufe mit verschiedenen Werten zu einer Zeile zusammen

@@ -41,7 +41,7 @@ const ABGLEICH = TABELLEN.map((t) => `SELECT '${t}' AS tabelle, count(*) AS zeil
 // Die Listings werden aus dem Kapitel gelesen und so ausgeführt, wie sie gedruckt sind.
 const tex = (await import('./umgebung.mjs')).kapitelText(11).replaceAll('\r', '');
 const listing = (name) => {
-  const m = tex.match(new RegExp(`label=\\{lst:k11-${name}\\},float=htb\\]\n([\\s\\S]*?)\\\\end\\{lstlisting\\}`));
+  const m = tex.match(new RegExp(`label=\\{lst:k11-${name}\\},float=htb[^\n]*\\]\n([\\s\\S]*?)\\\\end\\{lstlisting\\}`));
   assert.ok(m, `Listing ${name} fehlt`);
   return m[1];
 };
@@ -141,7 +141,11 @@ await als('bib_portal', async () => {
   await x("SET buecherei.mitglied = '3'");
   assert.equal((await q('SELECT * FROM ausleihe')).length, 1);
 });
-ok('K6', 'die Einstellung kann die Sitzung selbst ändern: kein Schutz gegen ein übernommenes Programm');
+await als('bib_portal', async () => {
+  await x("SET buecherei.mitglied = 'abc'");
+  await assert.rejects(q('SELECT * FROM ausleihe'), /invalid input syntax for type integer/);
+});
+ok('K6', 'die Einstellung kann die Sitzung selbst ändern: kein Schutz gegen ein übernommenes Programm; ein ungültiger Wert führt zum Fehler');
 
 await als('bib_besitzer', async () =>
   assert.equal((await q('SELECT * FROM ausleihe')).length, 4));
@@ -433,24 +437,38 @@ await xn(`INSERT INTO ausleihe (exemplar_id, mitglied_id, von, faellig, rueckgab
     VALUES (3, 2, '2025-09-01', '2025-09-29', '2025-10-02');
   INSERT INTO gebuehr (ausleihe_id, betrag, entstanden, bezahlt) VALUES (5, 0.50, '2025-10-02', '2025-10-02');`);
 const konto = listing('loeschkonto').replaceAll('current_date', "DATE '2026-12-04'");
-const kSchnitt = konto.indexOf('CREATE POLICY');
-assert.ok(kSchnitt > 0);
-await xn(konto.slice(0, kSchnitt));
+const richtlinie = konto.match(/CREATE POLICY loeschen[\s\S]*?;\n/)[0];
 const bestand = async () => (await qn('SELECT ausleihe_id FROM ausleihe ORDER BY 1')).map((z) => z.ausleihe_id);
+await xn(listing('protokoll'));
+await xn("UPDATE ausleihe SET faellig = faellig + 0"); // je Ausleihe ein Eintrag mit alten Werten
+await xn(konto.replace(richtlinie, ''));
 assert.deepEqual(await bestand(), [1, 2, 3, 4, 5]);
-await xn('SET ROLE bib_loeschlauf');
-await xn(laufRest); // läuft ohne Fehler ...
-await xn('RESET ROLE');
-assert.deepEqual(await bestand(), [1, 2, 3, 4, 5]); // ... und löscht nichts
-assert.equal((await qn('SELECT count(*)::int n FROM ausleih_statistik'))[0].n, 0);
-await xn(konto.slice(kSchnitt));
-await xn('SET ROLE bib_loeschlauf');
-await xn(laufRest);
-await xn('RESET ROLE');
+const lauf36 = async () => {
+  await xn('SET ROLE bib_loeschlauf');
+  const n = (await qn('SELECT loesche_abgelaufene() AS n'))[0].n;
+  await xn('RESET ROLE');
+  return n;
+};
+assert.equal(await lauf36(), 0); // läuft ohne Fehler und löscht nichts
+assert.deepEqual(await bestand(), [1, 2, 3, 4, 5]);
+await xn(richtlinie);
+assert.equal(await lauf36(), 3);
+assert.equal(await lauf36(), 0); // zweiter Lauf ändert nichts
 assert.deepEqual(await bestand(), [2, 3]);
 assert.deepEqual((await qn('SELECT ausleihe_id FROM gebuehr ORDER BY 1')).map((z) => z.ausleihe_id), [2]);
 assert.equal((await qn('SELECT sum(anzahl)::int n FROM ausleih_statistik'))[0].n, 3);
-ok('K36', 'Löschkonto ohne Richtlinie: Lauf ohne Fehler, 0 Zeilen gelöscht; mit Richtlinie (Listing): 3 abgelaufene Ausleihen und die bezahlte Gebühr weg, offene bleiben');
+await xn('SET ROLE bib_loeschlauf');
+for (const direkt of ['SELECT * FROM ausleihe', 'DELETE FROM gebuehr', 'DELETE FROM ausleihe',
+  'UPDATE ausleih_statistik SET anzahl = 0', 'DELETE FROM aenderung']) {
+  await scheitertN(xn(direkt), /permission denied/);
+}
+await xn('RESET ROLE');
+const spur36 = await qn(`SELECT vorgang, count(*)::int n, count(vorher)::int v, count(nachher)::int h
+  FROM aenderung WHERE schluessel IN (1, 4, 5) GROUP BY vorgang`);
+assert.deepEqual(spur36, [{ vorgang: 'DELETE', n: 3, v: 0, h: 0 }]);
+ok('K36', 'Löschlauf: ohne Richtlinie 0 Zeilen; mit Richtlinie 3 abgelaufene Ausleihen samt bezahlter Gebühr, offene bleiben; '
+  + 'das Konto darf nichts direkt; Protokoll behält je Ausleihe nur den Löscheintrag ohne Werte');
+await xn('DROP TRIGGER ausleihe_protokoll ON ausleihe; DROP FUNCTION protokolliere(); DROP TABLE aenderung');
 
 // K46: Die Richtlinie "alles" nennt keine Befehlsart; ein späteres GRANT DELETE wirkt auf alle Zeilen.
 await xn('SET ROLE bib_programm');
@@ -478,8 +496,8 @@ await xn('TRUNCATE gebuehr, ausleihe');
 assert.equal((await qn('SELECT count(*)::int n FROM aenderung'))[0].n, 1);
 ok('K45', 'Listing Protokoll: Rückgabe mit Anmeldung bib_programm festgehalten; Programm kann Protokoll nicht lesen, löschen, Funktion nicht rufen, Trigger nicht abschalten; TRUNCATE ohne Eintrag');
 
-// K50: Eigentum an Funktion und Tabelle ohne Superuser; das Löschen schreibt selbst einen Eintrag
-// mit der Mitgliedsnummer, den der Löschlauf eigens entfernen muss.
+// K50: Eigentum an Funktion und Tabelle ohne Superuser; der Eintrag zum Löschen
+// enthält keine Werte der gelöschten Zeile.
 await xn(`DO $$ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'bib_besitzer') THEN CREATE ROLE bib_besitzer NOLOGIN; END IF;
   END $$;
@@ -488,11 +506,11 @@ assert.equal((await qn("SELECT r.rolsuper FROM pg_proc p JOIN pg_roles r ON r.oi
 const neu50 = (await qn(`INSERT INTO ausleihe (exemplar_id, mitglied_id, von, faellig, rueckgabe)
   VALUES (1, 2, '2025-01-01', '2025-01-29', '2025-01-20') RETURNING ausleihe_id`))[0].ausleihe_id;
 await xn(`DELETE FROM ausleihe WHERE ausleihe_id = ${neu50}`);
-const rest50 = await qn(`SELECT vorgang, vorher->>'mitglied_id' AS m FROM aenderung WHERE schluessel = ${neu50} ORDER BY aenderung_id`);
-assert.deepEqual(rest50, [{ vorgang: 'INSERT', m: null }, { vorgang: 'DELETE', m: '2' }]);
-await xn(`DELETE FROM aenderung WHERE schluessel = ${neu50}`);
-assert.equal((await qn(`SELECT count(*)::int n FROM aenderung WHERE schluessel = ${neu50}`))[0].n, 0);
-ok('K50', 'Funktion ohne Superuser als Eigentümer protokolliert weiter; nach DELETE steht die Mitgliedsnummer im Protokoll, bis dessen Einträge eigens gelöscht werden');
+const rest50 = await qn(`SELECT vorgang, vorher IS NULL AS v, nachher->>'mitglied_id' AS m
+  FROM aenderung WHERE schluessel = ${neu50} ORDER BY aenderung_id`);
+assert.deepEqual(rest50, [{ vorgang: 'INSERT', v: true, m: '2' }, { vorgang: 'DELETE', v: true, m: null }]);
+ok('K50', 'Funktion ohne Superuser als Eigentümer protokolliert weiter; der Eintrag zum Löschen enthält keine Werte, '
+  + 'ältere Einträge tragen die Mitgliedsnummer, bis der Löschlauf sie entfernt');
 await pn.close();
 
 // K51 bis K54: Vorgaberechte, Fallen des Zeilenschutzes, Mandanten, LIKE.
@@ -691,7 +709,7 @@ try {
   // K16: Abzug, Rückspielen in eine neue Datenbank, Vergleich. Ausgeführt werden die Zeilen des
   // Listings; nur der Dateiname zeigt in den Arbeitsordner.
   const dump = path.join(arbeit, 'bib.dump');
-  const befehle = listing('dump').trim().split('\n').map((z) => z.trim().split(/\s+/));
+  const befehle = listing('dump').trim().split('\n').filter((z) => !z.startsWith('#')).map((z) => z.trim().split(/\s+/));
   assert.deepEqual(befehle.map((b) => b[0]), ['pg_dump', 'createdb', 'pg_restore']);
   for (const [prog, ...args] of befehle) muss(prog, args.map((a) => (a === 'bib.dump' ? dump : a)));
   const soll = sql('bib', ABGLEICH);

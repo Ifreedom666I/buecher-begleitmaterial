@@ -1,7 +1,7 @@
 # Übungen, Kapitel 7: Regeln absichern
 
 Aus kapitel-07.tex des Buchs „Datenbanken richtig entwerfen“ von B.Eng. Arthur Hardy Kotsch, Begleitpaket
-1.1.0 vom 5.12.2026. Automatisch in Markdown umgesetzt: Quellenangaben sind weggelassen,
+1.2.0 vom 7.12.2026. Automatisch in Markdown umgesetzt: Quellenangaben sind weggelassen,
 Abbildungen nur genannt, Verweise mit ihrem Titel wiedergegeben. Maßgeblich ist das Buch.
 
 Die erste Aufgabe ist die Abschlussaufgabe des Kapitels, die übrigen vertiefen einzelne Abschnitte.

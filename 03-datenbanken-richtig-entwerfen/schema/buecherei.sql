@@ -102,11 +102,16 @@ ALTER TABLE ausleihe
     REFERENCES exemplar (exemplar_id, praesenz);
 
 -- R2 (Listing lst:k07-trigger)
+ALTER TABLE mitglied
+  ADD COLUMN sperrversion bigint NOT NULL DEFAULT 0;
+COMMENT ON COLUMN mitglied.sperrversion IS
+  'Zweck: gleichzeitige Ausleihen ordnen (R2)';
+
 CREATE FUNCTION hoechstens_fuenf() RETURNS trigger
   LANGUAGE plpgsql AS $$
 BEGIN
   IF NEW.rueckgabe IS NULL THEN
-    UPDATE mitglied SET name = name
+    UPDATE mitglied SET sperrversion = sperrversion + 1
       WHERE mitglied_id = NEW.mitglied_id;
     IF (SELECT count(*) FROM ausleihe
         WHERE mitglied_id = NEW.mitglied_id

@@ -1,7 +1,7 @@
 # Übungen, Kapitel 8: Abfragen
 
 Aus kapitel-08.tex des Buchs „Datenbanken richtig entwerfen“ von B.Eng. Arthur Hardy Kotsch, Begleitpaket
-1.1.0 vom 5.12.2026. Automatisch in Markdown umgesetzt: Quellenangaben sind weggelassen,
+1.2.0 vom 7.12.2026. Automatisch in Markdown umgesetzt: Quellenangaben sind weggelassen,
 Abbildungen nur genannt, Verweise mit ihrem Titel wiedergegeben. Maßgeblich ist das Buch.
 
 Die Leitung stellt acht Fragen, jeweils zum Stichtag und am Testbestand. Erst das erwartete Ergebnis notieren, dann die Abfrage schreiben. [Prüfung F29]

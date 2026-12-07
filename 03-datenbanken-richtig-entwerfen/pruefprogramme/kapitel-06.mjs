@@ -686,5 +686,31 @@ await alle(async (db) => {
 });
 ok('D26', 'BCNF, aber nicht 4NF: Zerlegung verlustfrei genau bei erfüllter Abhängigkeit');
 
+// D27: Verbundabhängigkeit und 5NF an der Dreierbeziehung aus Kapitel 4
+await alle(async (db) => {
+  await db.exec(`CREATE TABLE mitwirkung (person text, werk text, rolle text, PRIMARY KEY (person, werk, rolle));
+    INSERT INTO mitwirkung VALUES ('Lind','Garten','Text'), ('Lind','Insel','Bild'), ('Roth','Garten','Bild')`);
+  const dreier = `SELECT pw.person, pw.werk, wr.rolle
+    FROM (SELECT DISTINCT person, werk FROM mitwirkung) pw
+    JOIN (SELECT DISTINCT werk, rolle FROM mitwirkung) wr ON wr.werk = pw.werk
+    JOIN (SELECT DISTINCT person, rolle FROM mitwirkung) pr ON pr.person = pw.person AND pr.rolle = wr.rolle`;
+  const anzahl = (q) => eine(db, `SELECT count(*) FROM (${q}) x`);
+  // Regel verletzt: der Verbund erfindet einen Eintrag
+  assert.equal(await anzahl(dreier), 4);
+  assert.equal(await anzahl(`${dreier} EXCEPT SELECT person, werk, rolle FROM mitwirkung`), 1);
+  // Regel erfüllt: der Verbund der drei Paare ist genau die Relation
+  await db.exec("INSERT INTO mitwirkung VALUES ('Lind','Garten','Bild')");
+  assert.equal(await anzahl(dreier), 4);
+  assert.equal(await anzahl(`${dreier} EXCEPT SELECT person, werk, rolle FROM mitwirkung`), 0);
+  // zwei Teile genügen nicht, über keine der drei Spalten
+  for (const [a, b, ueber] of [['person, werk', 'werk, rolle', 'werk'], ['person, werk', 'person, rolle', 'person'],
+    ['person, rolle', 'werk, rolle', 'rolle']]) {
+    assert.ok(await anzahl(`SELECT * FROM (SELECT DISTINCT ${a} FROM mitwirkung) l
+      JOIN (SELECT DISTINCT ${b} FROM mitwirkung) r USING (${ueber})`) > 4);
+  }
+  await db.exec('DROP TABLE mitwirkung');
+});
+ok('D27', '5NF: Der Verbund der drei Paare ist genau dann verlustfrei, wenn die fachliche Regel gilt; zwei Teile genügen nie');
+
 await pg.close();
 lite.close();

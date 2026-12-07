@@ -7,6 +7,17 @@ Inhalte fehlen. Fehler in der aktuellen Fassung nimmt eine spätere Fassung dies
 
 Die Rechtsaussagen des Buchs hat keine Fachperson für Datenschutzrecht geprüft.
 
+## Korrekturen in 1.2.0
+
+| Früher (1.1.0) | Jetzt |
+|---|---|
+| Der Trigger für R2 sperrte über `SET name = name`; nach der Namensmigration aus Kapitel 10 wäre jede neue Ausleihe gescheitert | eigene Spalte `sperrversion` |
+| Das Konto des Löschlaufs durfte jede Gebühr löschen und die Statistik ändern | nur Ausführen einer Funktion |
+| Das Änderungsprotokoll hielt beim Löschen den alten Datensatz fest | beim Löschen keine Werte |
+| Eine in der 3NF-Synthese enthaltene Relation dürfe nur bei passendem Schlüssel entfallen | Sie entfällt im Verfahren; die Durchsetzung in SQL ist eine eigene Entscheidung |
+| 5NF nur über die Zerlegung in drei Teile beschrieben | Definition über Verbundabhängigkeiten und Schlüsselkandidaten |
+| "Lesen blockiert Schreiben nicht" ohne Einschränkung | gilt für gewöhnliches Lesen; sperrendes Lesen und Schemaänderungen warten |
+
 ## Kapitel 1
 
 | Früher | Jetzt |

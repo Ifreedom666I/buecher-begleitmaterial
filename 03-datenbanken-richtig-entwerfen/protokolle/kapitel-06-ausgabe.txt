@@ -1,5 +1,5 @@
-==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
-==== Ergebnis: BESTANDEN; 26 bestanden, 0 übersprungen ====
+==== Schlusslauf vom 7.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Ergebnis: BESTANDEN; 27 bestanden, 0 übersprungen ====
 PostgreSQL 19.0, SQLite 3.51.3
 D1 bestanden: titel -> werk_id galt nur, bis ein zweites Werk gleich hieß
 D2 bestanden: Hülle, Schlüssel und Normalform aller Beispiele nachgerechnet
@@ -30,3 +30,4 @@ D23 bestanden: EXCEPT beidseitig leer, aber 3 statt 5 Zeilen; der Vergleich mit 
 D24 bestanden: zwei verschiedene minimale Überdeckungen derselben Abhängigkeiten
 D25 bestanden: beide Relationen mit Fremdschlüssel setzen beide Regeln durch; Listing ausgeführt
 D26 bestanden: BCNF, aber nicht 4NF: Zerlegung verlustfrei genau bei erfüllter Abhängigkeit
+D27 bestanden: 5NF: Der Verbund der drei Paare ist genau dann verlustfrei, wenn die fachliche Regel gilt; zwei Teile genügen nie

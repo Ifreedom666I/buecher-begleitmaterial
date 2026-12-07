@@ -262,12 +262,12 @@ const schluessel = (bedingung) => `SELECT conrelid::regclass::text AS tabelle, p
   const ziel = await neu();
   await ziel.pg.exec(lies('buecherei.sql'));
   const liste = async (db, sql) => (await db.zeilen(sql)).map((z) => Object.values(z)[0]).sort();
-  // Jede Spalte der Vorstufe steht gleich im Zielschema; dort kommen genau drei hinzu.
+  // Jede Spalte der Vorstufe steht gleich im Zielschema; dort kommen genau vier hinzu.
   const sv = await liste(d.postgres, spalten);
   const sz = await liste(ziel.postgres, spalten);
   assert.deepEqual(sv.filter((s) => !sz.includes(s)), []);
   assert.deepEqual(sz.filter((s) => !sv.includes(s)).map((s) => s.split(' ')[0]),
-    ['ausleihe.belegt', 'ausleihe.praesenz', 'exemplar.praesenz']);
+    ['ausleihe.belegt', 'ausleihe.praesenz', 'exemplar.praesenz', 'mitglied.sperrversion']);
   // Primär- und Eindeutigkeitsschlüssel der Vorstufe stehen alle im Zielschema.
   const pu = `SELECT conrelid::regclass::text || ' ' || pg_get_constraintdef(oid) FROM pg_constraint
     WHERE connamespace = 'public'::regnamespace AND contype IN ('p', 'u')

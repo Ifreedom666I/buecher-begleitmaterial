@@ -1,4 +1,4 @@
-==== Schlusslauf vom 5.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
+==== Schlusslauf vom 7.12.2026 (Server: PostgreSQL 19.0; Node.js v24.15.0) ====
 ==== Ergebnis: BESTANDEN; 44 bestanden, 0 übersprungen ====
 PostgreSQL 19.0, SQLite 3.51.3
 F1 bestanden: Bestand: 4 Werke, 6 Exemplare (M-2 Präsenzexemplar, nicht ausleihbar), 5 Mitglieder, 7 Ausleihen (A7 am selben Tag zurück), 7 Vormerkungen, 4 Gebühren; jede Fälligkeit 28 Tage nach Beginn

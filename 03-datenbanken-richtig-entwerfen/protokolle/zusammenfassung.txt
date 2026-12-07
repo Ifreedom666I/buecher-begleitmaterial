@@ -1,20 +1,20 @@
-Schlusslauf vom 5.12.2026; Server: PostgreSQL 19.0; Node.js v24.15.0
+Schlusslauf vom 7.12.2026; Server: PostgreSQL 19.0; Node.js v24.15.0
 
 Programm             bestanden  übersprungen  Ergebnis
 kapitel-01                  35             0  BESTANDEN
 kapitel-02                  27             0  BESTANDEN
 kapitel-03                  14             0  BESTANDEN
 kapitel-04                  24             0  BESTANDEN
-kapitel-05                  40             0  BESTANDEN
-kapitel-06                  26             0  BESTANDEN
-kapitel-07                  61             0  BESTANDEN
+kapitel-05                  41             0  BESTANDEN
+kapitel-06                  27             0  BESTANDEN
+kapitel-07                  67             0  BESTANDEN
 kapitel-08                  44             0  BESTANDEN
 kapitel-09                  41             0  BESTANDEN
 kapitel-10                  48             0  BESTANDEN
 kapitel-11                  54             0  BESTANDEN
 kapitel-12                  23             0  BESTANDEN
-gesamtablauf                 8             0  BESTANDEN
-uebertragen                  8             0  BESTANDEN
-zusammen                   453             0  BESTANDEN
+gesamtablauf                 9             0  BESTANDEN
+uebertragen                 11             0  BESTANDEN
+zusammen                   465             0  BESTANDEN
 
 Bestanden zählt nur ausgeführte Prüfungen. Übersprungene Prüfungen gelten nicht als bestanden.

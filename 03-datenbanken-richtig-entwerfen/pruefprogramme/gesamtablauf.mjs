@@ -29,7 +29,7 @@ if (!BIN || !fs.existsSync(exe('initdb'))) {
 
 const tex = umgebung.kapitelText(11).replaceAll('\r', '');
 const listing = (name) => {
-  const m = tex.match(new RegExp(`label=\\{lst:k11-${name}\\},float=htb\\]\n([\\s\\S]*?)\\\\end\\{lstlisting\\}`));
+  const m = tex.match(new RegExp(`label=\\{lst:k11-${name}\\},float=htb[^\n]*\\]\n([\\s\\S]*?)\\\\end\\{lstlisting\\}`));
   assert.ok(m, `Listing ${name} fehlt`);
   return m[1];
 };
@@ -170,14 +170,18 @@ try {
 
   // Z5: Zeilenschutz und Löschlauf mit eigenem Konto (Listings Zugriff je Zeile, Frist, Löschkonto).
   const frist = listing('frist').replaceAll('current_date', STICHTAG);
-  const [anlage, loeschlauf] = frist.split(/\n(?=BEGIN;)/);
+  const [anlage] = frist.split(/\n(?=BEGIN;)/);
   skript('bib', `${listing('rls')}\n${anlage}\nALTER TABLE ausleih_statistik OWNER TO bib_besitzer;\n`
     + listing('loeschkonto').replaceAll('current_date', STICHTAG));
   kennwort.bib_loeschlauf = randomBytes(18).toString('base64url');
   sql('postgres', `ALTER ROLE bib_loeschlauf PASSWORD '${kennwort.bib_loeschlauf}'`);
-  assert.equal(alsMuss('bib_loeschlauf', 'SELECT count(*) FROM ausleihe'), '2'); // sieht nur Abgelaufenes
+  abgewiesen('bib_loeschlauf', 'SELECT * FROM ausleihe', /permission denied/);
+  abgewiesen('bib_loeschlauf', 'DELETE FROM gebuehr', /permission denied/);
+  // eine ältere Sicherung von vor dem Löschlauf, für die Probe in Z8
+  const vorher = path.join(arbeit, 'vor-dem-loeschlauf.dump');
+  muss('pg_dump', ['-Fc', '-f', vorher, 'bib']);
   const f = path.join(arbeit, 'loeschlauf.sql');
-  fs.writeFileSync(f, loeschlauf);
+  fs.writeFileSync(f, 'SELECT loesche_abgelaufene();\n');
   const r5 = lauf('psql', [...psql, '-w', '-U', 'bib_loeschlauf', '-d', 'bib', '-f', f],
     { PGPASSWORD: kennwort.bib_loeschlauf });
   assert.equal(r5.code, 0, r5.fehler);
@@ -234,8 +238,37 @@ try {
   abgewiesen('bib_programm', 'SELECT * FROM aenderung', /permission denied/);
   assert.equal(sql('bib', "SELECT string_agg(vorgang || ':' || schluessel, ',' ORDER BY aenderung_id) FROM aenderung WHERE anmeldung = 'bib_programm'"),
     `UPDATE:3,INSERT:${neueId}`);
-  assert.equal(alsMuss('bib_loeschlauf', 'SELECT count(*) FROM ausleihe'), '0');
-  ok('Z8', `im neuen Cluster: alle Tabellen mit gleichen Zeilenzahlen und Prüfsummen; altes Kennwort, Rechte, Trigger R2, Protokoll und Zeilenschutz wirken wie vorher; die neue Ausleihe erhält Nummer ${neueId}, wie im alten Cluster`);
+  assert.equal(alsMuss('bib_loeschlauf', 'SELECT loesche_abgelaufene()'), '0'); // nach dem Zurückspielen erneut
+  // Die ältere Sicherung bringt die gelöschten Ausleihen zurück; vor der Freigabe läuft der Löschlauf wieder.
+  muss('createdb', ['-T', 'template0', 'bib_alt']);
+  muss('pg_restore', ['--exit-on-error', '--single-transaction', '-d', 'bib_alt', vorher]);
+  const geloescht = 'SELECT count(*) FROM ausleihe WHERE ausleihe_id IN (1, 4)';
+  assert.equal(zahl('bib_alt', geloescht), 2);
+  const r8 = lauf('psql', [...psql, '-w', '-U', 'bib_loeschlauf', '-d', 'bib_alt', '-c', 'SELECT loesche_abgelaufene()'],
+    { PGPASSWORD: kennwort.bib_loeschlauf });
+  assert.equal(r8.code, 0, r8.fehler);
+  assert.equal(r8.aus, '2');
+  assert.equal(zahl('bib_alt', geloescht), 0);
+  ok('Z8', `im neuen Cluster: alle Tabellen mit gleichen Zeilenzahlen und Prüfsummen; altes Kennwort, Rechte, Trigger R2, Protokoll und Zeilenschutz wirken wie vorher; die neue Ausleihe erhält Nummer ${neueId}, wie im alten Cluster; eine ältere Sicherung bringt gelöschte Ausleihen zurück, der Löschlauf entfernt sie erneut`);
+
+  // Z9: Namensmigration aus Kapitel 10 auf dem vollständigen Schema; danach wirken Regeln und Rechte weiter.
+  skript('bib', `ALTER TABLE mitglied ADD COLUMN vorname text, ADD COLUMN nachname text;
+    UPDATE mitglied SET vorname = split_part(name, ' ', 1), nachname = split_part(name, ' ', 2);
+    ALTER TABLE mitglied ALTER COLUMN name DROP NOT NULL;
+    ALTER TABLE mitglied DROP COLUMN name;
+    GRANT SELECT (vorname, nachname) ON mitglied TO bib_bericht;`);
+  const offen = () => zahl('bib', 'SELECT count(*) FROM ausleihe WHERE mitglied_id = 2 AND rueckgabe IS NULL');
+  assert.equal(offen(), 5);
+  abgewiesen('bib_programm', leihe(7, '2026-12-05'), /fünf offene Ausleihen/);
+  alsMuss('bib_programm', "UPDATE ausleihe SET rueckgabe = '2026-12-05' WHERE exemplar_id = 4 AND mitglied_id = 2 AND rueckgabe IS NULL");
+  assert.equal(offen(), 4);
+  const frei = zahl('bib', `SELECT min(e.exemplar_id) FROM exemplar e WHERE NOT e.praesenz AND NOT EXISTS (
+    SELECT 1 FROM ausleihe a WHERE a.exemplar_id = e.exemplar_id AND (a.rueckgabe IS NULL OR a.rueckgabe >= DATE '2026-12-05'))`);
+  alsMuss('bib_programm', leihe(frei, '2026-12-05'));
+  assert.equal(offen(), 5);
+  assert.equal(sql('bib', "SET ROLE bib_bericht; SELECT count(*) FROM (SELECT mitglied_id, nachname FROM mitglied) x"), '3');
+  assert.equal(alsMuss('bib_loeschlauf', 'SELECT loesche_abgelaufene()'), '0');
+  ok('Z9', 'Namensmigration auf dem vollständigen Schema: Ausleihen und R2 wirken ohne die Spalte name, Bericht und Löschlauf laufen weiter');
 } finally {
   stopp();
   fs.rmSync(arbeit, { recursive: true, force: true });

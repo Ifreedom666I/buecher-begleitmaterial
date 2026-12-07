@@ -1,5 +1,5 @@
 -- SQL-Listings aus kapitel-07.tex, Buch „Datenbanken richtig entwerfen“ (B.Eng. Arthur Hardy Kotsch),
--- Begleitpaket 1.1.0 vom 5.12.2026. Wortlaut und Reihenfolge wie gedruckt.
+-- Begleitpaket 1.2.0 vom 7.12.2026. Wortlaut und Reihenfolge wie gedruckt.
 -- KEIN Skript zum Durchlaufen: Manche Listings setzen Tabellen oder Daten aus früheren Stellen
 -- voraus, manche zeigen absichtlich Fehler oder verworfene Lösungen. Einzeln und mit dem Buch
 -- daneben ausführen. Die Prüfprogramme zeigen, in welcher Umgebung ein Listing läuft.
@@ -37,11 +37,16 @@ CREATE TABLE belegung (
     EXCLUDE USING gist (exemplar_id WITH =, zeitraum WITH &&));
 
 -- ---- lst:k07-trigger: Höchstens fünf offene Ausleihen je Mitglied
+ALTER TABLE mitglied
+  ADD COLUMN sperrversion bigint NOT NULL DEFAULT 0;
+COMMENT ON COLUMN mitglied.sperrversion IS
+  'Zweck: gleichzeitige Ausleihen ordnen (R2)';
+
 CREATE FUNCTION hoechstens_fuenf() RETURNS trigger
   LANGUAGE plpgsql AS $$
 BEGIN
   IF NEW.rueckgabe IS NULL THEN
-    UPDATE mitglied SET name = name
+    UPDATE mitglied SET sperrversion = sperrversion + 1
       WHERE mitglied_id = NEW.mitglied_id;
     IF (SELECT count(*) FROM ausleihe
         WHERE mitglied_id = NEW.mitglied_id

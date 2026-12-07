@@ -1,0 +1,97 @@
+# Pruefprogramme zu den Buechern auf fremden Rechnern.
+# PostgreSQL 19 ist die Bezugsversion. Aeltere Versionen duerfen scheitern: Einige Beispiele setzen
+# neuere Funktionen voraus (siehe 03-.../kompatibilitaet/MATRIX.md). macOS laeuft ohne eigenen Server;
+# die Pruefungen mit Server zaehlen dort als uebersprungen, nicht als bestanden.
+name: pruefung
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  band1:
+    name: Band 1 auf ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Pruefprogramme
+        shell: bash
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          cd 01-das-internet-verstehen/pruefprogramme
+          for f in kapitel-*.py; do echo "== $f"; python "$f"; done
+
+  band3:
+    name: Band 3, PostgreSQL ${{ matrix.pg }} auf ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    continue-on-error: ${{ matrix.pg != '19' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        pg: ['16', '17', '18', '19']
+        include:
+          - { os: windows-latest, pg: '19', pgvoll: '19.0' }
+          - { os: macos-latest, pg: 'ohne' }
+    defaults:
+      run:
+        working-directory: 03-datenbanken-richtig-entwerfen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+      - name: PGlite in der festgeschriebenen Fassung
+        run: npm ci
+      - name: Pruefsummen und Fachregeln
+        run: |
+          node werkzeuge/pruefsummen-pruefen.mjs
+          node werkzeuge/regeln-pruefen.mjs
+      - name: PostgreSQL unter Ubuntu
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-${{ matrix.pg }}
+          sudo mkdir -p /var/run/postgresql
+          sudo chmod 1777 /var/run/postgresql
+          echo "PGBIN=/usr/lib/postgresql/${{ matrix.pg }}/bin" >> "$GITHUB_ENV"
+      - name: PostgreSQL unter Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $url = "https://get.enterprisedb.com/postgresql/postgresql-${{ matrix.pgvoll }}-1-windows-x64-binaries.zip"
+          Invoke-WebRequest -Uri $url -OutFile "$env:RUNNER_TEMP\pg.zip"
+          Expand-Archive "$env:RUNNER_TEMP\pg.zip" "$env:RUNNER_TEMP\pg"
+          "PGBIN=$env:RUNNER_TEMP\pg\pgsql\bin" >> $env:GITHUB_ENV
+      - name: Alle Pruefprogramme
+        shell: bash
+        run: |
+          export PGLITE_DIR="$PWD/node_modules/@electric-sql/pglite/dist"
+          set +e
+          node pruefprogramme/alle-pruefungen.mjs --protokolle ci-protokolle
+          code=$?
+          set -e
+          # 2 = alles Ausgefuehrte bestanden, aber uebersprungen: nur ohne Server erlaubt
+          if [ "$code" = 2 ] && [ "${{ matrix.pg }}" = ohne ]; then exit 0; fi
+          exit $code
+      - name: Protokolle aufbewahren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: protokolle-${{ matrix.os }}-pg${{ matrix.pg }}
+          path: 03-datenbanken-richtig-entwerfen/ci-protokolle/

@@ -118,5 +118,38 @@ console.log((await (await PGlite.create()).query('SELECT version() v')).rows[0].
   ok('U8', 'Listing freie Plätze: Spanisch A1 12, Töpfern 0 (mit count(*) wären es 11 beim Sprachkurs); Plätze auf 1 verringert: angenommen, -1 frei');
   await pg.close();
 }
+// U9 bis U11: Die Fälle aus "Finde den Fehler" und ihre Korrektur unterscheiden.
+{
+  const pg = await PGlite.create();
+  const wert = async (s) => Object.values((await pg.query(s)).rows[0])[0];
+  const scheitert = (s) => assert.rejects(pg.exec(s));
+  await pg.exec(`CREATE TABLE bestellung_alt (bestellung_id integer PRIMARY KEY, kundenname text,
+    produktname text, produktpreis real, menge integer)`);
+  await pg.exec("INSERT INTO bestellung_alt VALUES (1, NULL, 'Stift', 0.1, -3)"); // wird angenommen
+  assert.equal(await wert('SELECT 0.1::real + 0.2::real = 0.3::real + 0 AND 0.1::float8 + 0.2::float8 = 0.3::float8'), false);
+  await pg.exec(`CREATE TABLE kunde (kunde_id integer PRIMARY KEY);
+    CREATE TABLE bestellung (bestellung_id integer PRIMARY KEY, kunde_id integer NOT NULL REFERENCES kunde,
+      versandkosten numeric(8,2) NOT NULL CHECK (versandkosten >= 0));
+    CREATE TABLE position (bestellung_id integer NOT NULL REFERENCES bestellung, nr integer NOT NULL,
+      betrag numeric(8,2) NOT NULL, menge integer NOT NULL CHECK (menge > 0), PRIMARY KEY (bestellung_id, nr));
+    INSERT INTO kunde VALUES (1);
+    INSERT INTO bestellung VALUES (1, 1, 4.90)`);
+  await scheitert('INSERT INTO position VALUES (1, 1, 1.00, -3)');
+  ok('U9', 'alte Bestelltabelle nimmt Menge -3 ohne Kunde an, Gleitkomma verfehlt 0,3; der Entwurf mit Positionen weist -3 ab');
+  await pg.exec('INSERT INTO position VALUES (1, 1, 1.00, 1), (1, 2, 2.00, 1)');
+  const falsch = 'SELECT sum(b.versandkosten)::text FROM bestellung b JOIN position p USING (bestellung_id)';
+  const richtig = `SELECT sum(b.versandkosten)::text FROM bestellung b
+    JOIN (SELECT bestellung_id, sum(betrag) AS waren FROM position GROUP BY bestellung_id) p USING (bestellung_id)`;
+  assert.equal(await wert(falsch), '9.80');
+  assert.equal(await wert(richtig), '4.90');
+  ok('U10', 'Verbund vor dem Summieren zählt die Versandkosten doppelt (9,80 statt 4,90)');
+  await pg.exec('CREATE TABLE auftrag (auftrag_id integer PRIMARY KEY, kunde_id integer NOT NULL)');
+  await pg.exec('INSERT INTO auftrag VALUES (1, 99)'); // verwaist, wird angenommen
+  await pg.exec('DELETE FROM auftrag; ALTER TABLE auftrag ADD FOREIGN KEY (kunde_id) REFERENCES kunde');
+  await scheitert('INSERT INTO auftrag VALUES (1, 99)');
+  ok('U11', 'ohne Fremdschlüssel entsteht ein verwaister Auftrag, mit ihm nicht');
+  await pg.close();
+}
+
 await new Promise((r) => setTimeout(r, 200));
 process.exit();

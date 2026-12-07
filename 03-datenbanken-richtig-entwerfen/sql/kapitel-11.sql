@@ -1,5 +1,5 @@
 -- SQL-Listings aus kapitel-11.tex, Buch „Datenbanken richtig entwerfen“ (B.Eng. Arthur Hardy Kotsch),
--- Begleitpaket 1.1.0 vom 5.12.2026. Wortlaut und Reihenfolge wie gedruckt.
+-- Begleitpaket 1.2.0 vom 7.12.2026. Wortlaut und Reihenfolge wie gedruckt.
 -- KEIN Skript zum Durchlaufen: Manche Listings setzen Tabellen oder Daten aus früheren Stellen
 -- voraus, manche zeigen absichtlich Fehler oder verworfene Lösungen. Einzeln und mit dem Buch
 -- daneben ausführen. Die Prüfprogramme zeigen, in welcher Umgebung ein Listing läuft.
@@ -23,6 +23,9 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON vormerkung TO bib_programm;
 GRANT SELECT (mitglied_id, name) ON mitglied TO bib_bericht;
 
 -- ---- lst:k11-rls: Jedes Mitglied sieht nur seine Ausleihen
+-- Achtung: Wer in dieser Sitzung beliebiges SQL ausführen kann,
+-- setzt die Mitgliedsnummer selbst. Schutz vor vergessenen
+-- Filtern, keine Grenze gegen ein übernommenes Programm.
 ALTER TABLE ausleihe ENABLE ROW LEVEL SECURITY;
 
 CREATE ROLE bib_portal LOGIN;
@@ -65,7 +68,7 @@ BEGIN
   VALUES (TG_OP,
     CASE WHEN TG_OP = 'DELETE' THEN OLD.ausleihe_id
          ELSE NEW.ausleihe_id END,
-    CASE WHEN TG_OP <> 'INSERT' THEN to_jsonb(OLD) END,
+    CASE WHEN TG_OP = 'UPDATE' THEN to_jsonb(OLD) END,
     CASE WHEN TG_OP <> 'DELETE' THEN to_jsonb(NEW) END);
   RETURN NULL;
 END $$;
@@ -80,6 +83,7 @@ CREATE TABLE IF NOT EXISTS ausleih_statistik (
   monat date, werk_id int REFERENCES werk, anzahl int NOT NULL,
   PRIMARY KEY (monat, werk_id));
 
+-- Achtung: löscht endgültig. Erst an einer Kopie erproben.
 BEGIN;
 DELETE FROM gebuehr z USING ausleihe a
 WHERE z.ausleihe_id = a.ausleihe_id
@@ -101,10 +105,44 @@ ON CONFLICT (monat, werk_id) DO UPDATE
   SET anzahl = ausleih_statistik.anzahl + EXCLUDED.anzahl;
 COMMIT;
 
--- ---- lst:k11-loeschkonto: Eigenes Konto für den Löschlauf bei Zeilenschutz
-CREATE ROLE bib_loeschlauf LOGIN;
-GRANT SELECT, DELETE ON ausleihe, gebuehr TO bib_loeschlauf;
-GRANT SELECT ON exemplar TO bib_loeschlauf;
-GRANT SELECT, INSERT, UPDATE ON ausleih_statistik TO bib_loeschlauf;
-CREATE POLICY loeschlauf ON ausleihe TO bib_loeschlauf
+-- ---- lst:k11-loeschkonto: Löschlauf: das Konto darf nur die Funktion aufrufen
+CREATE ROLE bib_loeschen NOLOGIN;  -- Eigentümer der Funktion
+CREATE ROLE bib_loeschlauf LOGIN;  -- Konto des nächtlichen Laufs
+GRANT SELECT, DELETE ON ausleihe, gebuehr, aenderung TO bib_loeschen;
+GRANT SELECT ON exemplar TO bib_loeschen;
+GRANT SELECT, INSERT, UPDATE ON ausleih_statistik TO bib_loeschen;
+CREATE POLICY loeschen ON ausleihe TO bib_loeschen
   USING (rueckgabe < current_date - 180);
+
+CREATE FUNCTION loesche_abgelaufene() RETURNS int
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path = pg_catalog, public, pg_temp AS $$
+DECLARE ids int[];
+BEGIN
+  DELETE FROM public.gebuehr z USING public.ausleihe a
+  WHERE z.ausleihe_id = a.ausleihe_id
+    AND a.rueckgabe < current_date - 180
+    AND NOT EXISTS (SELECT 1 FROM public.gebuehr o
+        WHERE o.ausleihe_id = a.ausleihe_id AND o.bezahlt IS NULL);
+  WITH weg AS (
+    DELETE FROM public.ausleihe a
+    WHERE a.rueckgabe < current_date - 180
+      AND NOT EXISTS (SELECT 1 FROM public.gebuehr g
+          WHERE g.ausleihe_id = a.ausleihe_id)
+    RETURNING a.ausleihe_id, a.exemplar_id, a.von),
+  gezaehlt AS (
+    INSERT INTO public.ausleih_statistik AS s (monat, werk_id, anzahl)
+    SELECT date_trunc('month', w.von)::date, e.werk_id, count(*)
+    FROM weg w JOIN public.exemplar e USING (exemplar_id)
+    GROUP BY 1, 2
+    ON CONFLICT (monat, werk_id) DO UPDATE
+      SET anzahl = s.anzahl + EXCLUDED.anzahl)
+  SELECT array_agg(ausleihe_id) INTO ids FROM weg;
+  DELETE FROM public.aenderung
+  WHERE (schluessel = ANY (ids) AND vorgang <> 'DELETE')
+     OR zeitpunkt < current_date - 365;
+  RETURN coalesce(cardinality(ids), 0);
+END $$;
+ALTER FUNCTION loesche_abgelaufene() OWNER TO bib_loeschen;
+REVOKE ALL ON FUNCTION loesche_abgelaufene() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION loesche_abgelaufene() TO bib_loeschlauf;

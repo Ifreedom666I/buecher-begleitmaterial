@@ -1,5 +1,25 @@
 # Änderungen am Begleitpaket
 
+## 1.2.0 (7.12.2026)
+
+Erste öffentliche Fassung. Überarbeitung nach einem Gutachten mit 32 Punkten.
+
+### Verhalten geändert
+
+- Der Trigger für R2 erhöht `mitglied.sperrversion` (neue Spalte) statt `name = name` zu setzen.
+- Der Löschlauf ist die Funktion `loesche_abgelaufene()`; das Konto `bib_loeschlauf` hat keine
+  Tabellenrechte mehr. Das Protokoll hält beim Löschen keine Werte fest.
+
+### Neu
+
+Ergänzungen zu Idempotenz, Statusverlauf, Zeitpunkten und ISBN; `AGENTS.md`, `regeln.json`,
+Entwurfsentscheidungen, Aufgaben zum Übertragen und zur Fehlersuche.
+
+### Prüfungen: 453 auf 465
+
+C41, D27, E62 bis E67, Z9, U9 bis U11. Z8 spielt zusätzlich eine ältere Sicherung zurück und
+lässt den Löschlauf erneut laufen; B12 kennt die Spalte `mitglied.sperrversion`. Angepasst: E14, E61, K6, K36, K50, Z5, Z8.
+
 ## 1.1.0 (5.12.2026)
 
 Stand nach der dritten Kritik des Manuskripts. Fachliche Korrekturen am Buch stehen in

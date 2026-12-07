@@ -17,3 +17,5 @@ Erst selbst lösen, dann vergleichen. Die Lösungen sind die des Buchs; andere k
 | [kapitel-11.md](kapitel-11.md) | im Buch | Kapitel 11: Sichern und schützen |
 | [kapitel-12.md](kapitel-12.md) | im Buch | Kapitel 12: Welche Datenbank wofür |
 | [anlage-ablauf.md](anlage-ablauf.md) | im Buch | Anlage VII: Zwei Aufgaben außerhalb der Bücherei |
+
+Über das Buch hinaus: [transfer.md](transfer.md) (sechs Entwurfsaufträge) und [fehlersuche.md](fehlersuche.md).

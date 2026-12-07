@@ -1,10 +1,10 @@
 # Begleitpaket zu „Datenbanken richtig entwerfen“
 
-*Von der ersten Tabelle bis zum laufenden Betrieb* · B.Eng. Arthur Hardy Kotsch · Paketfassung 1.1.0
-vom 5.12.2026
+*Von der ersten Tabelle bis zum laufenden Betrieb* · B.Eng. Arthur Hardy Kotsch · Paketfassung 1.2.0
+vom 7.12.2026
 
-**Stand:** öffentlich unter <https://github.com/Ifreedom666I/buecher-begleitmaterial>. Die Musterlösungen stehen
-im Buch und sind hier nicht enthalten.
+**Stand der Veröffentlichung:** öffentlich unter
+<https://github.com/Ifreedom666I/buecher-begleitmaterial>, ohne Konto abrufbar.
 
 **Nutzungsrechte:** Programmcode unter MIT-Lizenz, alles Übrige vorbehalten ([LIZENZ.md](LIZENZ.md)).
 
@@ -32,17 +32,20 @@ vorher `PGBIN` setzen.
 | `protokolle/` | Protokolle des Schlusslaufs und ältere Messläufe |
 | `kompatibilitaet/` | Kompatibilitätsmatrix PostgreSQL 16 bis 19, Ersatzformulierungen, Protokolle |
 | `werkzeuge/` | Prüfsummen vergleichen |
-| `.github/workflows/` | CI-Konfiguration für ein späteres Repository, **noch nie gelaufen** |
+| `.github/workflows/` | CI-Konfiguration für dieses Paket als eigenes Repository; im öffentlichen Repository liegt die Fassung in dessen Wurzel |
 | `INSTALLATION.md` | Einrichtung Schritt für Schritt |
 | `ERRATA.md` | Korrekturen gegenüber der früheren Manuskriptfassung |
 | `CHANGELOG.md`, `VERSION` | Fassungen des Pakets |
 | `ABHAENGIGKEITEN.md`, `package.json`, `package-lock.json` | festgeschriebene Abhängigkeiten |
+| `AGENTS.md`, `regeln.json` | Regeln für Coding-Agenten; Fachregeln R1 bis R5 und S1 bis S5 maschinenlesbar (`node werkzeuge/regeln-pruefen.mjs`) |
+| `docs/entscheidungen.md` | zehn Entwurfsentscheidungen mit Alternativen und Folgen |
+| `pruefprogramme/ergaenzung-*.sql` | lauffähige Ergänzungen: Idempotenz, Statusverlauf, Zeitpunkte, ISBN-Prüfziffer |
 | `SHA256SUMS` | Prüfsummen aller Dateien |
 
 ## Umfang der Prüfungen
 
-453 Prüfungen: T1–T35, P1–P27, A1–A14, B1–B24, C1–C40, D1–D26, E1–E61, F1–F44, G1–G41, H1–H48,
-K1–K54, M1–M23, Z1–Z8, U1–U8. Ergebnis des Schlusslaufs: `protokolle/zusammenfassung.txt`.
+465 Prüfungen: T1–T35, P1–P27, A1–A14, B1–B24, C1–C41, D1–D27, E1–E67, F1–F44, G1–G41, H1–H48,
+K1–K54, M1–M23, Z1–Z9, U1–U11. Ergebnis des Schlusslaufs: `protokolle/zusammenfassung.txt`.
 
 Eine bestandene Prüfung heißt: Die geprüfte Aussage traf mit den genannten Versionen zu. Sie beweist
 keine allgemeine oder theoretische Aussage, und nicht jedes der Listings wird wörtlich ausgeführt.
@@ -54,7 +57,7 @@ keine allgemeine oder theoretische Aussage, und nicht jedes der Listings wird w�
 | Windows 11, Node.js 24.15.0, PGlite 0.6.1, SQLite 3.51.3, PostgreSQL 19.0 | vollständiger Lauf aus dem entpackten Paket |
 | PostgreSQL 16 bis 18 | siehe `kompatibilitaet/MATRIX.md` (dort steht, welcher Stand der Programme geprüft wurde) |
 | Linux, macOS | **nicht erprobt**, auch die Shell-Skripte nicht |
-| CI-Konfiguration | **nie ausgeführt** |
+| CI | läuft im öffentlichen Repository; Ergebnisse dort unter "Actions" |
 | Einrichtung auf einem fremden, leeren Rechner | nicht erprobt |
 
 ## Bekannte Eigenheiten der Programme

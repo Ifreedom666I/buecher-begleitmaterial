@@ -1,4 +1,4 @@
--- Beispieldaten: Listing lst:k01-schema aus kapitel-01.tex, Begleitpaket 1.1.0. Erfundene Angaben.
+-- Beispieldaten: Listing lst:k01-schema aus kapitel-01.tex, Begleitpaket 1.2.0. Erfundene Angaben.
 -- In eine eigene leere Datenbank laden (nicht zusammen mit schema/buecherei.sql).
 
 CREATE TABLE mitglied (

@@ -1,7 +1,7 @@
 # Übungen, Kapitel 1: Einführung in die Datenbanktheorie
 
 Aus kapitel-01.tex des Buchs „Datenbanken richtig entwerfen“ von B.Eng. Arthur Hardy Kotsch, Begleitpaket
-1.1.0 vom 5.12.2026. Automatisch in Markdown umgesetzt: Quellenangaben sind weggelassen,
+1.2.0 vom 7.12.2026. Automatisch in Markdown umgesetzt: Quellenangaben sind weggelassen,
 Abbildungen nur genannt, Verweise mit ihrem Titel wiedergegeben. Maßgeblich ist das Buch.
 
 1. Die Begriffe Relation, Tupel, Attribut, Domäne, Schlüsselkandidat, Primärschlüssel und Fremdschlüssel an zwei eigenen Tabellen wiederfinden, etwa an einer Liste von Kursen und ihren Anmeldungen.

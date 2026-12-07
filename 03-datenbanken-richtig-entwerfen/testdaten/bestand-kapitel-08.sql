@@ -1,4 +1,4 @@
--- Testbestand aus Kapitel 8 (Tabelle "Der Bestand" und Prüfung F1), Begleitpaket 1.1.0.
+-- Testbestand aus Kapitel 8 (Tabelle "Der Bestand" und Prüfung F1), Begleitpaket 1.2.0.
 -- Alle Personen und Daten sind erfunden. Voraussetzung: schema/buecherei.sql in einer leeren
 -- PostgreSQL-Datenbank. Ausleihe A7 beginnt und endet am selben Tag.
 -- Aufruf etwa: psql -d bib -f schema/buecherei.sql -f testdaten/bestand-kapitel-08.sql
