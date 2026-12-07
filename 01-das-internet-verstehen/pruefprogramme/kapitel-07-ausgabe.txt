@@ -1,0 +1,19 @@
+Python 3.12.3, Linux
+ok   Z1 www.buecherei.example. hat drei Marken; dahinter steht die leere Marke der Wurzel
+ok   Z2 eine Marke darf 63 Byte haben, 64 nicht
+ok   Z3 ein Name passt bis 255 Byte, ein Byte mehr nicht
+ok   Z4 aus bücherei wird für das DNS xn--bcherei-n2a
+ok   Z5 die Wurzel nennt 13 Namensserver, a.root-servers.net. bis m.root-servers.net.
+ok   Z6 die Wurzel antwortet zu www.example.com nicht selbst, sie verweist auf die Server von com.
+ok   Z7 ein Server von com. verweist weiter auf die Server von example.com.
+ok   Z8 ein Server von example.com. antwortet verbindlich (AA gesetzt)
+ok   Z12 der Verweis auf com. legt Adressen der Namensserver bei (13 IPv4)
+ok   Z9 die Wurzel antwortet zu www.denic.de nicht selbst, sie verweist auf die Server von de.
+ok   Z10 ein Server von de. verweist weiter auf die Server von denic.de.
+ok   Z11 ein Server von denic.de. antwortet verbindlich (AA gesetzt)
+ok   Z13 zu einem Namen unter .invalid sagt die Wurzel: gibt es nicht (NXDOMAIN)
+info Liste der IANA, Version 2026120700: 1435 Endungen, davon 248 mit zwei Zeichen, 151 in anderen Schriften
+ok   Z14 DE, BOX und ARPA stehen in der Liste, INTERNAL und EXAMPLE nicht
+info Hosts-Datei vorhanden, 8 Einträge neben 2 Leer- und Kommentarzeilen
+ok   Z15 localhost führt auf den eigenen Rechner
+0 Fehler
