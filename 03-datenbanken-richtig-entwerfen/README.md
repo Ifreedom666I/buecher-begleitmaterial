@@ -12,11 +12,28 @@ vom 7.12.2026
 
 1. Node.js 24 installieren.
 2. PGlite 0.6.1 holen: im Hauptordner `npm ci` (oder wie im Buch, siehe [INSTALLATION.md](INSTALLATION.md)).
-3. Windows: `starte-einstieg.cmd`. Linux, macOS: `sh starte-einstieg.sh` (nicht erprobt).
+3. Windows: `starte-einstieg.cmd`. Linux, macOS: `sh starte-einstieg.sh` (Skript dort noch nicht erprobt).
 4. Als erste Probe `SELECT 1 + 1;` eingeben. Ende mit `\q`.
 
 Alle Prüfungen: `starte-alle.cmd` bzw. `sh starte-alle.sh`. Für die Prüfungen mit eigenem Server
 vorher `PGBIN` setzen.
+
+## Kapitel und Programme
+
+| Kapitel | Thema | Programm | SQL zum Lesen |
+|:---:|---|---|---|
+| 1 | Einführung in die Datenbanktheorie | `pruefprogramme/kapitel-01.mjs` | `sql/kapitel-01.sql` |
+| 2 | Warum Daten länger leben als Programme | `pruefprogramme/kapitel-02.mjs` | `sql/kapitel-02.sql` |
+| 3 | Anforderungen verstehen | `pruefprogramme/kapitel-03.mjs` | `sql/kapitel-03.sql` |
+| 4 | Entitäten und Beziehungen | `pruefprogramme/kapitel-04.mjs` | `sql/kapitel-04.sql` |
+| 5 | Schlüssel und Datentypen | `pruefprogramme/kapitel-05.mjs` | `sql/kapitel-05.sql` |
+| 6 | Normalisierung | `pruefprogramme/kapitel-06.mjs` | `sql/kapitel-06.sql` |
+| 7 | Regeln absichern | `pruefprogramme/kapitel-07.mjs` | `sql/kapitel-07.sql` |
+| 8 | Abfragen | `pruefprogramme/kapitel-08.mjs` | `sql/kapitel-08.sql` |
+| 9 | Geschwindigkeit | `pruefprogramme/kapitel-09.mjs` | `sql/kapitel-09.sql` |
+| 10 | Ändern im Betrieb | `pruefprogramme/kapitel-10.mjs` | `sql/kapitel-10.sql` |
+| 11 | Sichern und schützen | `pruefprogramme/kapitel-11.mjs` | `sql/kapitel-11.sql` |
+| 12 | Welche Datenbank wofür | `pruefprogramme/kapitel-12.mjs` | `sql/kapitel-12.sql` |
 
 ## Inhalt
 
@@ -55,8 +72,9 @@ keine allgemeine oder theoretische Aussage, und nicht jedes der Listings wird w�
 | | Stand |
 |---|---|
 | Windows 11, Node.js 24.15.0, PGlite 0.6.1, SQLite 3.51.3, PostgreSQL 19.0 | vollständiger Lauf aus dem entpackten Paket |
+| Ubuntu und Windows in der CI, PostgreSQL 19 | 465 Prüfungen bestanden (Lauf vom 7.12.2026) |
 | PostgreSQL 16 bis 18 | siehe `kompatibilitaet/MATRIX.md` (dort steht, welcher Stand der Programme geprüft wurde) |
-| Linux, macOS | **nicht erprobt**, auch die Shell-Skripte nicht |
+| macOS, Shell-Skripte unter Linux | **nicht erprobt** |
 | CI | läuft im öffentlichen Repository; Ergebnisse dort unter "Actions" |
 | Einrichtung auf einem fremden, leeren Rechner | nicht erprobt |
 

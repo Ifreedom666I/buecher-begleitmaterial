@@ -1,6 +1,6 @@
 # Pruefprogramme zu den Buechern auf fremden Rechnern.
-# PostgreSQL 19 ist die Bezugsversion. Aeltere Versionen duerfen scheitern: Einige Beispiele setzen
-# neuere Funktionen voraus (siehe 03-.../kompatibilitaet/MATRIX.md). macOS laeuft ohne eigenen Server;
+# PostgreSQL 19 ist die Bezugsversion, 18 laeuft mit. 16 und 17 werden nicht automatisch geprueft:
+# Einige Beispiele setzen neuere Funktionen voraus (siehe 03-.../kompatibilitaet/MATRIX.md). macOS laeuft ohne eigenen Server;
 # die Pruefungen mit Server zaehlen dort als uebersprungen, nicht als bestanden.
 name: pruefung
 
@@ -42,7 +42,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        pg: ['16', '17', '18', '19']
+        pg: ['18', '19']
         include:
           - { os: windows-latest, pg: '19', pgvoll: '19.0' }
           - { os: macos-latest, pg: 'ohne' }

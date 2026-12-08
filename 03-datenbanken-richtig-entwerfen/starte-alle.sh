@@ -1,6 +1,6 @@
 #!/bin/sh
 # Alle Prüfprogramme nacheinander; Protokolle nach protokolle/.
-# NICHT ERPROBT unter Linux und macOS (dort ist kein einziger Lauf ausgeführt worden).
+# Dieses Startskript ist unter Linux und macOS noch NICHT ERPROBT.
 # Aufruf: sh starte-alle.sh [nummer ...]
 # Vorher setzen: export PGBIN=<Ordner mit initdb, PostgreSQL 19>
 cd "$(dirname "$0")" || exit 1

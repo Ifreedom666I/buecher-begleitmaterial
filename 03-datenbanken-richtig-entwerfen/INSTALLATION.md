@@ -1,7 +1,7 @@
 # Installation für Einsteiger
 
-Ausgeführt wurden die Befehle nur unter Windows. **Die Angaben für Linux und macOS sind nicht
-erprobt.** Auch auf einem fremden, leeren Rechner wurde die Einrichtung noch nicht durchgespielt.
+Von Hand ausgeführt wurden die Befehle nur unter Windows. Unter Ubuntu laufen die Prüfprogramme in der
+automatischen Prüfung. **Die Schritte für Linux und macOS in dieser Anleitung sind nicht erprobt.** Auch auf einem fremden, leeren Rechner wurde die Einrichtung noch nicht durchgespielt.
 
 Es gibt zwei Stufen:
 
