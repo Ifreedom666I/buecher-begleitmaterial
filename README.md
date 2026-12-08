@@ -51,12 +51,15 @@ Einzelheiten stehen in der [Installationsanleitung](03-datenbanken-richtig-entwe
 | Band 3, PostgreSQL 19 | ✅ | ✅ | nicht erprobt |
 | Band 3, PostgreSQL 18 | ✅ ¹ | nicht erprobt | nicht erprobt |
 | Band 3, PostgreSQL 16 und 17 | ❌ ² | nicht erprobt | nicht erprobt |
+| Band 3 ohne eigenen Server | | | ✅ ³ |
 
 ¹ Nur die Prüfungen mit eigenem Server laufen gegen Version 18. Die übrigen benutzen PGlite, das auf
 PostgreSQL 19 beruht.<br>
 ² 457 Prüfungen bestanden, eine übersprungen, die Programme zu Kapitel 10 und 11 brechen ab. Einige
 Beispiele setzen neuere Funktionen voraus, siehe
-[Kompatibilitätsmatrix](03-datenbanken-richtig-entwerfen/kompatibilitaet/MATRIX.md). Stand 7.12.2026.
+[Kompatibilitätsmatrix](03-datenbanken-richtig-entwerfen/kompatibilitaet/MATRIX.md). Stand 7.12.2026.<br>
+³ 375 Prüfungen bestanden, 88 übersprungen, weil sie einen PostgreSQL-Server brauchen. Übersprungene
+zählen nicht als bestanden. Stand 8.12.2026.
 
 Eine bestandene Prüfung heißt: Die geprüfte Aussage traf mit den genannten Versionen zu. Sie beweist
 keine allgemeine oder theoretische Aussage.

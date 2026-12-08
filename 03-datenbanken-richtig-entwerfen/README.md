@@ -74,7 +74,8 @@ keine allgemeine oder theoretische Aussage, und nicht jedes der Listings wird w�
 | Windows 11, Node.js 24.15.0, PGlite 0.6.1, SQLite 3.51.3, PostgreSQL 19.0 | vollständiger Lauf aus dem entpackten Paket |
 | Ubuntu und Windows in der CI, PostgreSQL 19 | 465 Prüfungen bestanden (Lauf vom 7.12.2026) |
 | PostgreSQL 16 bis 18 | siehe `kompatibilitaet/MATRIX.md` (dort steht, welcher Stand der Programme geprüft wurde) |
-| macOS, Shell-Skripte unter Linux | **nicht erprobt** |
+| macOS in der CI, ohne eigenen Server | 375 bestanden, 88 übersprungen (Lauf vom 8.12.2026) |
+| macOS mit PostgreSQL-Server; Shell-Skripte unter Linux und macOS | **nicht erprobt** |
 | CI | läuft im öffentlichen Repository; Ergebnisse dort unter "Actions" |
 | Einrichtung auf einem fremden, leeren Rechner | nicht erprobt |
 
